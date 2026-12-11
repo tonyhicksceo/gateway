@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Member Gate — NIBVOK (Redesign v1)</title>
+<style>
+  :root{
+    --paper:#FAF8F2; --card:#FFFDF8; --ink:#191611; --muted:#9A927C; --muted-2:#6F695B;
+    --line:#3A362C; --accent:#2B57E8; --accent-soft:#8FA3E8; --allow:#6FBF8E;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    font-family:var(--serif);background:var(--ink);color:#EDE9DC;font-size:16px;line-height:1.6;
+    display:grid;place-items:center;padding:16px;overflow-y:auto;
+  }
+  /* soft cobalt glow, echoing the boundary arch */
+  .glow{position:fixed;inset:0;pointer-events:none;background:radial-gradient(52% 42% at 50% 0%,rgba(44,197,208,.14),transparent 70%)}
+  .gate{position:relative;width:100%;max-width:460px}
+  .brand{display:block;text-align:center;font-size:24px;font-weight:700;letter-spacing:.06em;color:#EDE9DC;text-decoration:none;margin-bottom:24px}
+  .brand span{color:var(--accent-soft)}
+  .kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#A8A092}
+  .card{margin-top:10px;background:#211E18;border:1px solid var(--line);border-radius:6px;padding:28px 32px 24px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+  h1{font-size:26px;font-weight:600;margin:10px 0 8px;text-wrap:pretty}
+  .lede{color:#B3AB9B;font-size:15px;max-width:38ch;margin-bottom:22px}
+  label{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#B3AB9B;margin:14px 0 6px}
+  input{
+    width:100%;background:#191611;border:1px solid var(--line);border-radius:4px;color:#EDE9DC;
+    font-family:var(--mono);font-size:14px;padding:12px 15px;
+  }
+  input:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:var(--accent)}
+  input::placeholder{color:#8A8272}
+  .btn{
+    display:block;width:100%;text-align:center;margin-top:20px;font-family:var(--mono);font-size:13px;letter-spacing:.04em;
+    padding:13px;border-radius:4px;border:1px solid var(--accent);cursor:pointer;text-decoration:none;
+    transition:transform .12s ease,background .12s ease;
+  }
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{background:#1F49D6;transform:translateY(-1px)}
+  .btn-ghost{background:transparent;color:var(--accent-soft);margin-top:12px;border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--accent-soft);transform:translateY(-1px)}
+  .divider{display:flex;align-items:center;gap:14px;margin:18px 0 0;color:#A8A092}
+  .divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
+  .divider span{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+  .ledger-note{margin-top:18px;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:#B3AB9B;text-align:center}
+  .ledger-note .ok{color:var(--allow)}
+  .foot{margin-top:20px;text-align:center;font-family:var(--mono);font-size:10.5px;line-height:2;color:#8A8272}
+  .foot b{color:var(--muted);font-weight:400}
+  @media (prefers-reduced-motion: reduce){*{transition:none!important}}
+  @media (max-width:520px){.card{padding:26px 22px}}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<div class="gate">
+  <a class="brand" href="homepage-v13.html">NIB<span>VOK</span></a>
+
+  <p class="kicker" style="text-align:center">Member gate</p>
+
+  <div class="card">
+    <h1>Sign in to your console</h1>
+    <p class="lede">The chat where you run the company — and the agents. Roster, projects, plugins and purchases in one governed place.</p>
+
+    <form action="console-v4.html" method="get" autocomplete="on">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" placeholder="you@company.com" autocomplete="email" required>
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" placeholder="••••••••••" autocomplete="current-password" required>
+      <button class="btn btn-primary" type="submit">Sign in to the console</button>
+    </form>
+
+    <div class="divider"><span>or</span></div>
+    <a class="btn btn-ghost" href="console-v4.html">Enter the demo workspace</a>
+
+    <p class="ledger-note">every session logged to the <span class="ok">SHA-256 ledger</span> · fail-closed</p>
+  </div>
+
+  <p class="foot">
+    demo console · nothing leaves your browser · governed boundary <b>$3,588/yr</b><br>
+    <b>the brain is not the boundary</b>
+  </p>
+</div>
+</body>
+</html>

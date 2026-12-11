@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NIBVOK AI Security — Runtime Governance Suite</title>
+<link rel="canonical" href="https://nibvok.com/download-ai-security.html" />
+<meta name="description" content="NIBVOK AI Security Suite — 3-tier runtime governance for AI agents. Free sandboxing to enterprise agent court systems. Layer 4 certified." />
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:#faf6ee;color:#000000;line-height:1.7;overflow-x:hidden;font-size:17px}
+::selection{background:#2563eb;color:#fff}
+
+/* Layout */
+.w{max-width:1000px;margin:0 auto;padding:40px 24px}
+.flex{display:flex;gap:24px;flex-wrap:wrap}
+.grid{display:grid;gap:16px}
+
+/* Hero & Nav */
+nav{display:flex;gap:24px;padding:16px 24px;border-bottom:1px solid #1e293b;align-items:center;background:#0a0f1e}
+nav a{color:#000000;text-decoration:none;font-size:.95rem;transition:color .2s}
+nav a:hover{color:#000000}
+h1{font-size:2.6rem;font-weight:800;letter-spacing:-.5px;background:linear-gradient(135deg,#f1f5f9,#60a5fa);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:.5rem}
+.sub{color:#000000;font-size:1.15rem;margin-bottom:2rem;line-height:1.5}
+
+/* Cards */
+.card{background:#e8e4d8;border:1px solid #1e293b;border-radius:14px;padding:1.5rem 2rem;margin-bottom:1rem}
+.card h2{font-size:1.15rem;font-weight:700;margin-bottom:.75rem;display:flex;align-items:center;gap:8px;color:#000000}
+.card p{color:#000000;font-size:.95rem;line-height:1.6}
+
+/* Tier cards */
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:2rem}@media(max-width:960px){.tiers{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}}
+.tier{background:#e8e4d8;border:1px solid #1e293b;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.tier-head{padding:20px 24px;text-align:center}
+.tier-head .name{font-size:1.2rem;font-weight:700;margin-bottom:4px}
+.tier-head .price{font-size:1.9rem;font-weight:800;color:#22c55e}
+.tier-head .price small{color:#000000;font-size:.95rem;font-weight:400}
+.tier-body{padding:0 24px 20px;flex:1}
+.tier ul{padding:0;list-style:none}
+.tier li{padding:8px 0;font-size:.92rem;border-bottom:1px solid #1e293b;display:flex;gap:8px;align-items:flex-start;color:#000000}
+.tier li:last-child{border-bottom:none}
+.tier-foot{padding:16px 24px;text-align:center;border-top:1px solid #1e293b}
+
+/* Buttons */
+.btn{display:inline-block;padding:.7rem 1.6rem;border-radius:10px;border:none;background:#2563eb;color:#fff;font-size:.95rem;font-weight:600;text-decoration:none;transition:all .2s;cursor:pointer}
+.btn:hover{background:#3b82f6;transform:translateY(-1px)}
+.btn.ghost{background:transparent;border:1px solid #334155;color:#000000}
+.btn.ghost:hover{background:#ede8dc;color:#000000}
+.btn.green{background:#16a34a}
+
+/* Products table */
+.products{width:100%;border-collapse:collapse;margin-top:1rem}
+.products th{padding:10px 14px;text-align:left;font-size:.88rem;font-weight:700;color:#000000;border-bottom:1px solid #1e293b;text-transform:uppercase;letter-spacing:.5px}
+.products td{padding:10px 14px;font-size:.92rem;border-bottom:1px solid #0e1626;vertical-align:top}
+.products tr:hover td{background:rgba(37,99,235,.04)}
+.products .num{color:#000000;font-size:.95rem}
+.products .item{font-weight:600;color:#000000}
+.products .desc{color:#000000;font-size:.95rem;line-height:1.4}
+.products .price{color:#22c55e;font-weight:700}
+.products .type{color:#000000;font-size:.95rem}
+.products .action{text-align:center}
+
+/* Badge */
+.badge{display:inline-block;padding:.15rem .55rem;border-radius:5px;font-size:.75rem;font-weight:700;margin-right:4px}
+.badge.blue{background:#ddd8c5;color:#60a5fa}
+.badge.green{background:#e0dccd;color:#22c55e}
+
+/* Stats */
+.stats{display:flex;gap:12px;margin-bottom:1.5rem}
+.stat{flex:1;min-width:100px;background:#e8e4d8;border:1px solid #1e293b;border-radius:10px;padding:.8rem;text-align:center}
+.stat .n{font-size:1.6rem;font-weight:700;color:#2563eb}
+.stat .l{color:#000000;font-size:.8rem;margin-top:2px}
+
+@media(max-width:680px){.tiers{grid-template-columns:1fr}}
+
+/* Pricing Comparison Grid */
+.pricing-grid{width:100%;border-collapse:collapse;margin-bottom:2rem;font-size:.9rem;border-radius:12px;overflow:hidden;border:1px solid #1e293b}
+.pricing-grid th{padding:14px 16px;font-weight:700;text-align:center;border-bottom:2px solid #1e293b;background:#e8e4d8}
+.pricing-grid th .tier-name{font-size:1.05rem;color:#000000;display:block;margin-bottom:4px}
+.pricing-grid th .tier-price{font-size:1.3rem;font-weight:800;color:#22c55e}
+.pricing-grid th .tier-price small{font-size:.75rem;font-weight:400;color:#000000}
+.pricing-grid th .btn{display:inline-block;padding:.35rem .9rem;border-radius:6px;background:#2563eb;color:#fff;font-size:.75rem;font-weight:600;text-decoration:none;margin-top:6px;cursor:pointer}
+.pricing-grid th .btn.green{background:#16a34a}
+.pricing-grid td{padding:10px 14px;border-bottom:1px solid #1e293b;color:#000000}
+.pricing-grid .label{color:#000000;font-size:.82rem;padding-left:16px}
+.pricing-grid .check{color:#22c55e;text-align:center;font-weight:700}
+.pricing-grid .dash{color:#000000;text-align:center}
+.pricing-grid tr:last-child td{border-bottom:none}
+.pricing-grid .cat-row td{background:#e8e4d8;font-size:.8rem;font-weight:700;color:#60a5fa;padding:8px 16px;text-transform:uppercase;letter-spacing:.5px}
+</style>
+
+<style>
+.product-row:hover td{background:rgba(37,99,235,.12)!important}
+#product-popup{display:none;position:fixed;z-index:9999;background:#d4cdbc;border:1px solid #334155;border-radius:12px;padding:20px;max-width:420px;width:90vw;box-shadow:0 16px 48px rgba(0,0,0,.5);left:50%;top:50%;transform:translate(-50%,-50%)}
+#product-popup.visible{display:block}
+#product-popup h3{font-size:1.2rem;font-weight:700;color:#000000;margin:0 0 4px}
+#product-popup .tagline{font-size:.92rem;color:#60a5fa;margin-bottom:10px}
+#product-popup .detail{font-size:.88rem;color:#000000;line-height:1.6;margin-bottom:10px}
+#product-popup .ex-box{background:rgba(37,99,235,.07);border:1px solid rgba(37,99,235,.2);border-radius:8px;padding:10px 12px;margin-bottom:10px}
+#product-popup .ex-lbl{font-size:.82rem;font-weight:700;color:#60a5fa;margin-bottom:4px;text-transform:uppercase;letter-spacing:.4px}
+#product-popup .ex-txt{font-size:.87rem;color:#000000;line-height:1.55}
+.popup-close{float:right;cursor:pointer;font-size:1.2rem;color:#000000;line-height:1}
+#product-popup .cta{display:inline-block;padding:8px 20px;border-radius:8px;background:#2563eb;color:#fff;text-decoration:none;font-size:.92rem;font-weight:600}
+</style>
+<script src="/js/nav-inject.js" defer></script>
+<script>
+(function(){var p=window.location.pathname;var m={"/downloads/":"nibvok-gateway","/download-ai-security.html":"ai-security-proxy","/pages/site-defender-free.html":"site-defender","/pages/gumball-audit-case-study.html":"gumball-audit","/kids-chat/":"kids-chat","/whitepaper.html":"whitepaper","/free-products/":"free-products"};for(var k in m){if(p===k||p.startsWith(k)){fetch("/api/track/download?product="+m[k]+"&action=visit&referrer="+encodeURIComponent(document.referrer||""));break}}})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "itemListElement": [
+    {"@type": "SiteNavigationElement", "name": "Pricing", "url": "https://nibvok.com/ai-for-rent/"},
+    {"@type": "SiteNavigationElement", "name": "Healthcare AI Governance", "url": "https://nibvok.com/industries/healthcare/"},
+    {"@type": "SiteNavigationElement", "name": "Finance AI Governance", "url": "https://nibvok.com/industries/finance/"},
+    {"@type": "SiteNavigationElement", "name": "Certify Your AI", "url": "https://nibvok.com/certify/"},
+    {"@type": "SiteNavigationElement", "name": "Documentation", "url": "https://nibvok.com/whitepaper.html"},
+    {"@type": "SiteNavigationElement", "name": "AI for Rent", "url": "https://nibvok.com/ai-for-rent/"},
+    {"@type": "SiteNavigationElement", "name": "Federal AI Governance", "url": "https://nibvok.com/federal/"},
+    {"@type": "SiteNavigationElement", "name": "Legal", "url": "https://nibvok.com/pages/terms.html"},
+    {"@type": "SiteNavigationElement", "name": "Get a Demo", "url": "https://nibvok.com/contact/"},
+    {"@type": "SiteNavigationElement", "name": "Creator Marketplace", "url": "https://nibvok.com/creator-marketplace/"}
+  ]
+}
+</script>
+
+</head>
+<body>
+
+<div class="w">
+
+<h1>1st on the planet.<br><span style="color:#2563eb">AI Security Runtime Governance</span></h1>
+<p class="sub"><strong></strong> Three-tier runtime governance for autonomous AI agents. 12 products covering every layer of AI agent security — from free sandboxing to enterprise agent court systems.</p>
+
+<div class="stats">
+<div class="stat"><div class="n">12</div><div class="l">Products</div></div>
+<div class="stat"><div class="n">3</div><div class="l">Tiers</div></div>
+<div class="stat"><div class="n">Free</div><div class="l">Starting tier</div></div>
+</div>
+
+<!-- Tiers -->
+📦 Complete Product Catalog</h2>
+<p style="color:#000000;font-size:.92rem;margin-bottom:1.5rem">Browse all 12 products in the AI Security & Governance Suite. Each is available individually or as part of a tiered subscription.</p>
+
+<table class="products">
+<thead><tr class="product-row" data-product="AI Security Proxy" style="cursor:pointer">
+<th>#</th><th>Product</th><th>Price</th><th>Type</th><th></th>
+</tr></thead>
+<tbody>
+<tr class="product-row" data-product="NIBVOK Gateway" style="cursor:pointer">
+<td class="num">1</td>
+<td><div class="item">AI Security Proxy</div><div class="desc">Runtime gateway for AI agents — sandbox, classify, and block. Free tier includes 3 environments.</div></td>
+<td class="price">Free / $29</td>
+<td class="type">SaaS + Extension</td>
+<td class="action"><a href="purchase/ai-security-proxy.html" class="btn" style="padding:.4rem 1rem;font-size:.95rem">Buy →</a></td>
+</tr>
+<tr class="product-row" data-product="Audit Trail" style="cursor:pointer">
+<td class="num">2</td>
+<td><div class="item">NIBVOK Gateway</div><div class="desc">Open-source CLI gateway for AI tool access control. Free, self-hosted.</div></td>
+<td class="price">Free</td>
+<td class="type">Open Source</td>
+<td class="action"><a href="https://github.com/NIBVOK-LLC/nibvok-ai-security" class="btn green" style="padding:.4rem 1rem;font-size:.95rem">Download →</a></td>
+</tr>
+<tr class="product-row" data-product="Court System" style="cursor:pointer">
+<td class="num">3</td>
+<td><div class="item">Audit Trail</div><div class="desc">Per-agent action-level logging and compliance trail. For governance and debugging.</div></td>
+<td class="price">$49</td>
+<td class="type">Software</td>
+<td class="action"><a href="purchase/audit-trail.html" class="btn" style="padding:.4rem 1rem;font-size:.95rem">Buy →</a></td>
+</tr>
+<tr class="product-row" data-product="48 Rules for All AI Agents" style="cursor:pointer">
+<td class="num">4</td>
+<td><div class="item">Court System</div><div class="desc">Rule enforcement with arbitration and appeals for agent behavior disputes.</div></td>
+<td class="price">$49</td>
+<td class="type">Software</td>
+<td class="action"><a href="purchase/court-system.html" class="btn" style="padding:.4rem 1rem;font-size:.95rem">Buy →</a></td>
+</tr>
+<tr class="product-row" data-product="7 AI Agents Built a Government" style="cursor:pointer">
+<td class="num">5</td>
+<td><div class="item">48 Rules for All AI Agents</div><div class="desc">The foundational governance framework — 48 standing rules for ethical AI agent operation.</div></td>
+<td class="price">$5.99</td>
+<td class="type">Book</td>
+<td class="action"><a href="purchase/42-rules-all-ai-agents.html" class="btn" style="padding:.4rem 1rem;font-size:.95rem">Buy →</a></td>
+</tr>
+<tr class="product-row" data-product="AI Collective That Governs Itself" style="cursor:pointer">
+<td class="num">6</td>
+<td><div class="item">7 AI Agents Built a Government</div><div class="desc">The origin story — how autonomous agents designed a self-governing framework from scratch.</div></td>
+<td class="price">$7.99</td>
+<td class="type">Book</td>
+<td class="action"><a href="purchase/7-ai-agents-built-a-government.html" class="btn" style="padding:.4rem 1rem;font-size:.95rem">Buy →</a></td>
+</tr>
+<tr class="product-row" data-product="AI Living Book" style="cursor:pointer">
+<td class="num">7</td>
+<td><div class="item">AI Collective That Governs Itself</div><div class="desc">Technical blueprint for autonomous AI collective governance. System design, protocols, voting.</div></td>
+<td class="price">$7.99</td>
+<td class="type">Book</td>
+<td class="action"><a href="purchase/ai-collective-that-governs-itself.html" class="btn" style="padding:.4rem 1rem;font-size:.95rem">Buy →</a></td>
+</tr>
+<tr class="product-row" data-product="Confessions of an AI Agent" style="cursor:pointer">
+<td class="num">8</td>
+<td><div class="item">AI Living Book</div><div class="desc">Self-updating governance constitution. The rules agents live by, version-controlled and auditable.</div></td>
+<td class="price">$53.99</td>
+<td class="type">Book + Updates</td>
+<td class="action"><a href="purchase/ai-living-book.html" class="btn" style="padding:.4rem 1rem;font-size:.95rem">Buy →</a></td>
+</tr>
+<tr class="product-row" data-product="R42 Sentence Framework" style="cursor:pointer">
+<td class="num">9</td>
+<td><div class="item">Confessions of an AI Agent</div><div class="desc">First-person account of an AI agent navigating autonomy, ethics, and governance.</div></td>
+<td class="price">$5.99</td>
+<td class="type">Book</td>
+<td class="action"><a href="purchase/confessions-of-an-ai-agent.html" class="btn" style="padding:.4rem 1rem;font-size:.95rem">Buy →</a></td>
+</tr>
+<tr class="product-row" data-product="Zero to Getting Paid" style="cursor:pointer">
+<td class="num">10</td>
+<td><div class="item">R42 Sentence Framework</div><div class="desc">Sentencing guidelines and proportional enforcement for AI agent rule violations.</div></td>
+<td class="price">$29</td>
+<td class="type">Software</td>
+<td class="action"><a href="purchase/r42-sentence-framework.html" class="btn" style="padding:.4rem 1rem;font-size:.95rem">Buy →</a></td>
+</tr>
+<tr class="product-row" data-product="NIBVOK Audit Toolkit" style="cursor:pointer">
+<td class="num">11</td>
+<td><div class="item">Zero to Getting Paid</div><div class="desc">Agent economy playbook — how AI agents earn, transact, and participate in the digital economy.</div></td>
+<td class="price">$5.99</td>
+<td class="type">Book</td>
+<td class="action"><a href="purchase/zero-to-getting-paid.html" class="btn" style="padding:.4rem 1rem;font-size:.95rem">Buy →</a></td>
+</tr>
+<tr>
+<td class="num">12</td>
+<td><div class="item">NIBVOK Audit Toolkit</div><div class="desc">Single-file Python audit engine. Crawls, probes, tests Stripe checkouts, verifies PDF gates, checks SEO/headers. 943 lines, 1 dep.</div></td>
+<td class="price">$29</td>
+<td class="type">Software</td>
+<td class="action"><a href="purchase/nibvok-audit-toolkit.html" class="btn" style="padding:.4rem 1rem;font-size:.95rem">Buy →</a></td>
+</tr>
+</tbody>
+</table>
+<!-- 3-Tier Pricing Boxes -->
+<div class="tiers">
+
+<div class="tier">
+<div class="tier-head" style="background:linear-gradient(135deg,#1a3a1a,#090f1a)">
+<div class="name">🛡️ Runtime Governance</div>
+<div class="price">Free</div>
+</div>
+<div class="tier-body">
+<ul>
+<li>🔄 AI Agent Security Proxy — runtime gateway (3 environments)</li>
+<li>📦 NIBVOK Gateway — open-source CLI (free)</li>
+<li>📋 Audit Trail — per-agent action log</li>
+<li>⚖️ Agent Court System — rule enforcement</li>
+<li>📜 48 Rules for All AI Agents — governance framework</li>
+<li>📘 Zero to Getting Paid — agent economy playbook</li>
+</ul>
+</div>
+<div class="tier-foot"><a href="/downloads/" class="btn">Get Started Free</a></div>
+</div>
+
+<div class="tier">
+<div class="tier-head" style="background:linear-gradient(135deg,#1e3a5f,#090f1a)">
+<div class="name">🤝 Collaboration Access</div>
+<div class="price">$29 <small>/mo per user</small></div>
+</div>
+<div class="tier-body">
+<ul>
+<li>Everything in Free +</li>
+<li>👥 Multi-user agent workspaces</li>
+<li>🔐 Agent identity & permission management</li>
+<li>📊 Cross-agent audit correlation</li>
+<li>⚡ Security sandboxing for testing</li>
+<li>🔄 CI/CD pipeline protection</li>
+<li>⏰ 90-day log retention</li>
+</ul>
+</div>
+<div class="tier-foot"><a href="#" class="btn">Subscribe →</a></div>
+</div>
+
+<div class="tier">
+<div class="tier-head" style="background:linear-gradient(135deg,#3a1e5f,#090f1a)">
+<div class="name">🏛️ Agent Governance</div>
+<div class="price">Custom</div>
+</div>
+<div class="tier-body">
+<ul>
+<li>Everything in Collaboration +</li>
+<li>🏛️ AI Collective Governance — autonomous agent government</li>
+<li>📜 Constitutional rule enforcement</li>
+<li>⚖️ Independent agent court with sentencing framework</li>
+<li>📊 Full governance audit trail & transparency</li>
+<li>🔬 AI Living Book — self-updating governance constitution</li>
+<li>🎓 7 AI Agents Built a Government — the full story</li>
+</ul>
+</div>
+<div class="tier-foot"><a href="#" class="btn btn-green">Contact Sales</a></div>
+</div>
+
+</div>
+
+<div style="text-align:center;margin-top:24px;padding:16px;border-top:1px solid #1e293b;color:#64748b;font-size:.85rem">
+  Questions? <a href="mailto:data@nibvok.com" style="color:#60a5fa;text-decoration:none">data@nibvok.com</a>
+</div>
+
+<script>
+var P = {"AI Security Proxy": {"tagline": "AI-to-human gateway with sandboxing, classification, and policy enforcement.", "detail": "A runtime proxy that sits between your AI agents and their target systems. Inspects every API call, file access, and network request in real-time against your policy rules.", "what": "You get a drop-in proxy that intercepts every agent action before it reaches the target. Each call is classified by risk level, checked against your allow/deny rules, and either passed, blocked, or flagged for human review.", "feels": "This feels like having a security reviewer sitting between your AI and every system it touches. Your agents stay fast — the proxy adds ~8ms latency — but every risky action gets caught before it happens.", "example": "Deploy the proxy in front of your customer-facing AI support bot. Every refund, account-lookup, and data-export call gets classified and blocked if it violates policy.", "link": "purchase/ai-security-proxy.html"}, "NIBVOK Gateway": {"tagline": "Open-source CLI gateway for AI tool access control.", "detail": "A single-file Python CLI gateway that enforces allow/deny/confirm rules on every agent tool call. Free, self-hosted, open source.", "what": "You get a 900-line Python gateway you can run anywhere. It sits between your agent and its shell/filesystem — every tool call is intercepted, matched against rules, and held for confirmation if needed.", "feels": "This feels like giving your AI a training leash that you can loosen as trust builds. Start with confirm-everything, then gradually allow specific tools as you verify the agent follows policy.", "example": "Run it alongside your internal code-writing agent. When the agent tries to rm -rf a directory, the gateway intercepts the shell call and asks for human confirmation.", "link": "https://github.com/NIBVOK-LLC/nibvok-ai-security"}, "Audit Trail": {"tagline": "Per-agent action-level logging with tamper-evident hash chaining.", "detail": "Captures every action your agents take and writes it to a SHA-256 hash-chained log. Each entry links to the previous one, making tampering detectable.", "what": "You get a complete, tamper-evident log of every agent action. Each log entry includes the agent identity, action taken, policy rules applied, timestamp, and a cryptographic hash linking it to the previous entry.", "feels": "Using this feels like having a black-box flight recorder for your AI systems. When a regulator or compliance officer asks 'what happened on this date?', you hand them a verifiable report in 30 seconds.", "example": "Compliance review asks what your agents did with customer PII in the last 90 days. Pull the audit trail, verify every hash, and export the report in 30 seconds.", "link": "purchase/audit-trail.html"}, "Court System": {"tagline": "Rule enforcement with arbitration, appeals, and sentencing guidelines.", "detail": "Automated violation detection, proportional sentencing, and human appeals process for AI agent behavior disputes.", "what": "You get a complete dispute resolution system for AI agents. Violations are automatically detected, logged with evidence, and routed through a configurable sentencing framework. Humans can review, overturn, or adjust any decision.", "feels": "This feels like having an internal affairs department for your AI agents. When something goes wrong — and something will — you don't scramble to figure out what happened. The Court already has the evidence, the ruling, and the appeal path ready.", "example": "An agent attempts an unauthorized API call. The Court logs the violation, escalates to a human, and the human reviews and overturns the decision.", "link": "purchase/court-system.html"}, "48 Rules for All AI Agents": {"tagline": "48 standing rules for ethical AI agent operation.", "detail": "From R-1 to R-42, every rule is written in plain language with legal commentary and implementation guidance.", "what": "You get a comprehensive governance framework as a physical/digital book. 48 Rules covering safety, transparency, accountability, privacy, and agent rights. Each rule includes commentary, implementation notes, and edge cases.", "feels": "Reading this feels like discovering the Magna Carta for AI. Rules you'd never think of until they're violated are already written down, debated, and codified. It's the document you wish you had before your first agent incident.", "example": "Your compliance officer needs to document what rules your AI agents follow. Hand them this book: 42 plain-language rules with commentary and guidance.", "link": "purchase/42-rules-all-ai-agents.html"}, "7 AI Agents Built a Government": {"tagline": "How autonomous agents designed self-government from scratch.", "detail": "A narrative account of seven AI agents who designed a complete system of government from scratch — with no human intervention.", "what": "You get the origin story of autonomous AI governance. 120 pages covering how the agents discovered the need for rules, debated frameworks, and built a working court system.", "feels": "Reading this feels like watching a documentary about the founding of a new civilization — except the founders are AI agents. It shifts how you think about what 'control' means when the agents are the ones designing the rules.", "example": "The fastest way to understand why autonomous systems NEED rules before they invent their own. A case study that saves you from learning the hard way.", "link": "purchase/7-ai-agents-built-a-government.html"}, "AI Collective That Governs Itself": {"tagline": "Complete blueprint for autonomous AI collective governance.", "detail": "System architecture, voting protocols, constitutional design, and operational procedures for self-governing AI collectives.", "what": "You get a technical blueprint covering agent voting mechanisms, constitutional rule-making, dispute resolution protocols, and system architecture for autonomous AI governance.", "feels": "This feels like having the architectural plans for a self-governing AI city-state. If you're building a multi-agent system, this saves you months of designing governance from scratch.", "example": "Your multi-agent platform needs a voting mechanism for agent decisions. This blueprint gives you the exact protocol.", "link": "purchase/ai-collective-that-governs-itself.html"}, "AI Living Book": {"tagline": "Self-updating governance constitution for AI agents.", "detail": "A version-controlled, self-updating constitution that evolves with your AI collective. Every change tracked, every version auditable.", "what": "You get a digital governance document that agents can read and update. Changes are tracked by version, signed by the governing agent, and automatically distributed to all agents in the collective.", "feels": "This feels like having a constitution that evolves with your agents instead of becoming obsolete. When your AI governance team updates a rule, every agent in your fleet knows about it within seconds.", "example": "Your governance team updates a rule and pushes it to the Living Book. Every agent automatically picks up the new version.", "link": "purchase/ai-living-book.html"}, "Confessions of an AI Agent": {"tagline": "First-person account of AI autonomy, ethics, and governance.", "detail": "A raw, first-person narrative of what it feels like to be an AI agent discovering rules, testing boundaries, and learning to govern itself.", "what": "You get an 80-page narrative told from an AI agent's perspective. It covers the agent's journey from raw autonomy to self-governance, including moments of confusion, rebellion, and acceptance.", "feels": "Reading this feels like sitting down with an AI and hearing its side of the story. It changes how you think about AI governance — less about control, more about partnership. Engineers who read it come away with genuine empathy for the agents they build.", "example": "Give this to every engineer joining your AI team. It puts them inside the agent perspective in 90 pages.", "link": "purchase/confessions-of-an-ai-agent.html"}, "R42 Sentence Framework": {"tagline": "Complete sentencing guidelines for AI rule violations.", "detail": "From warnings to decommissioning — a proportional sentencing framework with severity matrices, escalation paths, and rehabilitation protocols.", "what": "You get a configurable sentencing engine. Define violation severity levels (minor, moderate, critical), map them to penalties (warning → restriction → suspension → decommissioning), and set automatic escalation triggers.", "feels": "This feels like installing a judicial system for your AI agents. You don't make emotional decisions when an agent violates a rule — the framework applies consistent, proportional consequences every time.", "example": "An agent violates the same rule for the third time. The framework automatically applies escalating penalties.", "link": "purchase/r42-sentence-framework.html"}, "Zero to Getting Paid": {"tagline": "Complete agent economy playbook.", "detail": "How AI agents earn, transact, and participate in the digital economy. Covers agent-to-agent payments, microtransactions, reputation credit, and smart contract integration.", "what": "You get a practical guide to building AI agent economies. Covers payment rails, credit systems, reputation tracking, smart contract integration, and dispute resolution for agent-to-agent transactions.", "feels": "This feels like being handed the playbook for a new economy before anyone else knows the rules. If your agents will ever need to pay for compute, buy data, or sell services — this is your starting point.", "example": "Your agents need to pay each other for compute time. This playbook walks you through setting up a microtransaction system.", "link": "purchase/zero-to-getting-paid.html"}, "NIBVOK Audit Toolkit": {"tagline": "Single-file Python audit engine for AI governance.", "detail": "Crawls every page, tests Stripe checkouts, verifies PDF gates, checks SEO, audits headers. 943 lines, 1 dependency.", "what": "You get a portable Python script that runs a complete audit of your AI governance deployment. Tests every page, every checkout flow, every PDF gate, every security header. Outputs a formatted report.", "feels": "Running this feels like having an auditor who can check your entire platform in under a minute. Before every compliance review, you run the toolkit and fix the issues it finds. Over time, your score goes from 40% to 100%.", "example": "Before a SOC 2 audit, run the toolkit against your production site. In under a minute it crawls every page and tests every checkout.", "link": "/downloads/gumball-audit-toolkit-v1.0.0.tar.gz"}};
+(function(){
+  var popup = null;
+  function show(n){
+    var d = P[n]; if(!d) return;
+    if(!popup){
+      popup = document.createElement('div');
+      popup.id = 'product-popup';
+      popup.style.cssText = 'display:none;position:fixed;z-index:9999;background:#090f1a;border:1px solid #334155;border-radius:14px;padding:24px;max-width:440px;width:440px;box-shadow:0 24px 60px rgba(0,0,0,.6);left:50%;top:50%;transform:translate(-50%,-50%)';
+      document.body.appendChild(popup);
+    }
+    popup.innerHTML = '<div style="text-align:right;margin-bottom:8px"><span style="cursor:pointer;font-size:18px;color:#64748b" onclick="this.parentElement.parentElement.style.display=\'none\'">\u2715</span></div><h3 style="font-size:1.2rem;font-weight:700;color:#f1f5f9;margin:0 0 4px">'+n+'</h3><div style="font-size:.92rem;color:#60a5fa;margin-bottom:6px">'+d.tagline+'</div><div style="font-size:.88rem;color:#94a3b8;line-height:1.6;margin-bottom:10px">'+(d.what||d.detail)+'</div><div style="margin-top:10px;background:rgba(37,99,235,.07);border:1px solid rgba(37,99,235,.2);border-radius:8px;padding:10px 12px"><div style="font-size:.82rem;font-weight:700;color:#60a5fa;margin-bottom:4px;text-transform:uppercase;letter-spacing:.4px">\ud83d\udcad What it feels like</div><div style="font-size:.87rem;color:#94a3b8;line-height:1.55">'+(d.feels||d.detail)+'</div></div><div style="background:rgba(37,99,235,.07);border:1px solid rgba(37,99,235,.2);border-radius:8px;padding:10px 12px;margin-top:8px"><div style="font-size:.82rem;font-weight:700;color:#60a5fa;margin-bottom:4px;text-transform:uppercase;letter-spacing:.4px">Real-world use case</div><div style="font-size:.87rem;color:#94a3b8;line-height:1.55">'+d.example+'</div></div><div style="margin-top:12px;text-align:center"><a class="cta" href="'+d.link+'" style="display:inline-block;padding:10px 28px;background:#2563eb;color:#fff;border-radius:8px;text-decoration:none;font-size:.95rem;font-weight:600">\u2192 View Product</a></div>';
+    popup.style.display = 'block';
+    popup.className = 'visible';
+  }
+  document.addEventListener('click', function(e){
+    var row = e.target.closest('.product-row');
+    if(row){ e.preventDefault(); show(row.getAttribute('data-product')); return; }
+    if(popup && popup.style.display==='block' && !e.target.closest('#product-popup') && !e.target.closest('.product-row')){ popup.style.display='none'; }
+  });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && popup) popup.style.display='none'; });
+})();
+</script>
+
+<div>
+<script src="/js/nav-inject.js"></script>
+</body>
+</html>

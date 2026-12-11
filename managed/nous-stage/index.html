@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NIBVOK — Open AI Agent Governance</title>
+<style>
+  :root{
+    --paper:#FAF8F2; --paper-2:#F2EEE4; --card:#FFFDF8;
+    --ink:#191611; --muted:#6F695B; --line:#E2DCCC; --line-2:#C9C0AA;
+    --accent:#1F49D6; --accent-ink:#17328F;
+    --allow:#1D7A46; --block:#C03325; --confirm:#9C6A00;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    --max:1080px; --pad:clamp(20px,5vw,64px);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:var(--serif); font-size:17px; line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--accent);color:#fff}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+  .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .kicker b{color:var(--accent-ink);font-weight:600}
+  a{color:inherit}
+  h1,h2,h3{font-weight:600;line-height:1.12;text-wrap:pretty}
+  p{text-wrap:pretty}
+  .measure{max-width:62ch}
+
+  /* ---------- Buttons: one system ---------- */
+  .btn{
+    display:inline-block;font-family:var(--mono);font-size:13px;letter-spacing:.04em;
+    padding:13px 22px;border-radius:3px;border:1px solid var(--accent);
+    text-decoration:none;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease,background .12s ease;
+  }
+  .btn-primary{background:var(--accent);color:#fff;box-shadow:0 1px 0 rgba(23,50,143,.25)}
+  .btn-primary:hover{background:var(--accent-ink);border-color:var(--accent-ink);transform:translateY(-1px)}
+  .btn-ghost{background:transparent;color:var(--accent-ink)}
+  .btn-ghost:hover{background:#fff;transform:translateY(-1px)}
+  .btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+  /* ---------- Nav ---------- */
+  header{
+    position:sticky;top:0;z-index:50;background:rgba(250,248,242,.92);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;gap:28px;height:64px}
+  .brand{font-size:20px;font-weight:700;letter-spacing:.06em;text-decoration:none}
+  .brand span{color:var(--accent)}
+  .nav-links{display:flex;gap:26px;margin-left:12px}
+  .nav-links a{font-family:var(--mono);font-size:12.5px;letter-spacing:.02em;text-decoration:none;color:#575146}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-item{position:relative}
+  .nav-item .trigger{display:inline-flex;align-items:center;gap:5px}
+  .nav-item .trigger .chev{transition:transform .15s ease;color:#575146}
+  .nav-item:hover .chev{transform:rotate(180deg)}
+  .mega{position:absolute;top:100%;left:0;display:none;grid-template-columns:repeat(4,1fr);width:840px;background:var(--card);border:1px solid var(--line);border-radius:4px;box-shadow:0 20px 48px -16px rgba(25,22,17,.28);z-index:60;text-align:left}
+  .nav-item:hover .mega,.nav-item:focus-within .mega{display:grid}
+  .mega-col{padding:18px 18px 20px}
+  .mega-col + .mega-col{border-left:1px solid var(--line)}
+  .mega .all{display:block;margin-top:10px;padding:8px 10px 0;border-top:1px solid var(--line);font-family:var(--mono);font-size:11px;color:var(--accent-ink);white-space:nowrap;text-decoration:none}
+  .mega .all:hover{text-decoration:underline}
+  .mega h5{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+  .mega ul{list-style:none;display:grid;gap:1px;margin:0}
+  .mega a{display:block;padding:8px 10px;margin:0 -10px;border-radius:3px;font-size:14.5px;color:var(--ink);text-decoration:none;line-height:1.3}
+  .mega a:hover{background:var(--paper-2);color:var(--accent-ink)}
+  .mega .desc{display:block;font-size:11.5px;color:var(--muted)}
+  .nav-cta{margin-left:auto}
+  .nav-signin{font-family:var(--mono);font-size:12.5px;letter-spacing:.02em;color:#575146;text-decoration:none}
+  .nav-signin:hover{color:var(--ink)}
+  .nav-signin::after{content:" →"}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:clamp(56px,9vh,96px) 0 40px;position:relative}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,10fr) minmax(0,9fr);gap:clamp(32px,5vw,72px);align-items:start}
+  .hero h1{font-size:clamp(40px,5.6vw,68px);margin:18px 0 20px;letter-spacing:-.01em}
+  .hero h1 em{font-style:italic;color:var(--accent-ink)}
+  .hero .lede{font-size:clamp(18px,1.5vw,21px);color:#3C382E;max-width:34ch}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+  .hero-note{margin-top:26px;font-family:var(--mono);font-size:12px;color:var(--muted);border-left:2px solid var(--line-2);padding-left:14px}
+
+  /* ---------- Diagram ---------- */
+  .diagram{
+    background:var(--card);border:1px solid var(--line);border-radius:6px;
+    padding:26px 26px 22px;box-shadow:0 1px 0 rgba(0,0,0,.03), 0 12px 32px -18px rgba(25,22,17,.18);
+  }
+  .diagram .d-title{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink);text-align:center}
+  .diagram .d-sub{font-family:var(--mono);font-size:10.5px;color:var(--muted);text-align:center;margin:4px 0 14px}
+  .d-legend{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:14px;font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+  .d-legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+  .d-legend .l-allow i{background:var(--allow)} .d-legend .l-block i{background:var(--block)} .d-legend .l-ledger i{background:var(--accent)}
+
+  /* ---------- Proof bar ---------- */
+  .proof{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:56px;background:var(--paper-2)}
+  .proof .wrap{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;padding-top:26px;padding-bottom:26px}
+  .proof h2{font-size:clamp(20px,2.2vw,26px);margin:6px 0 10px}
+  .proof p{color:var(--muted);max-width:50ch;font-size:15.5px}
+  .stats{display:grid;grid-template-columns:repeat(3,minmax(110px,1fr));gap:8px;text-align:right}
+  .stat{border-left:1px solid var(--line-2);padding-left:18px}
+  .stat b{display:block;font-size:clamp(26px,2.6vw,34px);font-weight:600;letter-spacing:-.01em}
+  .stat span{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+  .stat.allow b{color:var(--allow)} .stat.block b{color:var(--block)} .stat.accent b{color:var(--accent-ink)}
+  .proof-link{font-family:var(--mono);font-size:12.5px;color:var(--accent-ink);text-decoration:none;white-space:nowrap}
+  .proof-link:hover{text-decoration:underline}
+
+  /* ---------- Section scaffolding ---------- */
+  section{padding:clamp(56px,9vh,88px) 0}
+  .sec-head{max-width:64ch;margin-bottom:clamp(28px,4vh,44px)}
+  .sec-head h2{font-size:clamp(28px,3.6vw,42px);margin:14px 0 16px}
+  .sec-head p{color:#3C382E}
+
+  /* ---------- How it works: pipeline, not tiles ---------- */
+  .pipeline{display:grid;grid-template-columns:repeat(3,1fr);gap:0;counter-reset:step}
+  .step{position:relative;padding:26px 30px 26px 0;counter-increment:step}
+  .step + .step{border-left:1px solid var(--line);padding-left:30px}
+  .step::before{
+    content:counter(step,decimal-leading-zero);display:block;
+    font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.1em;margin-bottom:14px;
+  }
+  .step h3{font-size:20px;margin-bottom:10px}
+  .step p{color:var(--muted);font-size:15px}
+  .verdicts{display:flex;gap:10px;margin-top:34px;padding-top:24px;border-top:1px solid var(--line);flex-wrap:wrap;align-items:center}
+  .verdicts .v-note{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-left:auto}
+  .verdict{
+    font-family:var(--mono);font-size:11px;letter-spacing:.08em;padding:6px 12px;border-radius:3px;
+    border:1px solid currentColor;
+  }
+  .v-allow{color:var(--allow)} .v-confirm{color:var(--confirm)} .v-deny{color:var(--block)}
+
+  /* ---------- Doctrine quote ---------- */
+  .doctrine{background:var(--ink);color:#EDE9DC;border-radius:6px;padding:clamp(36px,6vh,64px) clamp(28px,5vw,72px)}
+  .doctrine .kicker{color:#9A927C}
+  .doctrine blockquote{font-size:clamp(24px,3vw,36px);line-height:1.3;font-style:italic;font-weight:500;max-width:24ch;text-wrap:balance}
+  .doctrine .attr{font-family:var(--mono);font-size:12px;color:#9A927C;margin-top:22px}
+  .doctrine a{color:#AFC2FF;font-family:var(--mono);font-size:13px;text-decoration:none}
+  .doctrine a:hover{text-decoration:underline}
+
+  /* ---------- Pricing (Compare surface) ---------- */
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+  .plan{
+    background:var(--card);border:1px solid var(--line);border-radius:6px;padding:30px 28px;
+    display:flex;flex-direction:column;transition:transform .15s ease,box-shadow .15s ease;
+  }
+  .plan:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(25,22,17,.25)}
+  .plan.featured{box-shadow:0 0 0 1.5px var(--accent),0 14px 34px -16px rgba(31,73,214,.28)}
+  .plan .tier{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .plan.featured .tier{color:var(--accent-ink)}
+  .plan .price{font-size:40px;font-weight:600;margin:10px 0 4px;letter-spacing:-.01em}
+  .plan .price small{font-size:15px;color:var(--muted);font-weight:400}
+  .plan .for{color:var(--muted);font-size:14.5px;margin-bottom:22px}
+  .plan ul{list-style:none;margin:0 0 28px;display:grid;gap:11px}
+  .plan li{font-size:15px;padding-left:24px;position:relative;color:#2E2A21}
+  .plan li::before{content:"";position:absolute;left:2px;top:9px;width:9px;height:5px;border-left:1.5px solid var(--allow);border-bottom:1.5px solid var(--allow);transform:rotate(-45deg)}
+  .plan .btn{margin-top:auto;text-align:center}
+
+  /* ---------- Library band (books quarantined here) ---------- */
+  .library{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .catalog{width:100%;border-collapse:collapse;font-size:15px}
+  .catalog th{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:left;padding:10px 14px;border-bottom:1px solid var(--line-2)}
+  .catalog td{padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:baseline}
+  .catalog tr:last-child td{border-bottom:none}
+  .catalog tbody tr:hover td{background:#F6F2E8}
+  .catalog .num{font-family:var(--mono);font-size:12px;color:var(--muted)}
+  .catalog .pname{font-weight:600}
+  .catalog .pdesc{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+  .catalog .ptype{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+  .catalog .price{font-family:var(--mono);font-size:13.5px;text-align:right;white-space:nowrap}
+  .catalog .price.free{color:var(--allow)}
+  .catalog .act{text-align:right;white-space:nowrap}
+  .catalog .act a{font-family:var(--mono);font-size:12px;letter-spacing:.03em;color:var(--accent-ink);text-decoration:none}
+  .catalog .act a:hover{text-decoration:underline}
+  .library-cta{margin-top:26px}
+
+  /* ---------- Footer ---------- */
+  footer{padding:56px 0 40px;color:var(--muted);font-size:14px}
+  .foot{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px}
+  .foot h4{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-bottom:14px}
+  .foot ul{list-style:none;display:grid;gap:9px}
+  .foot a{text-decoration:none}
+  .foot a:hover{color:var(--ink)}
+  .foot .brandline{font-size:15px;color:var(--ink)}
+  .copyright{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);font-family:var(--mono);font-size:11.5px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+  /* ---------- Motion ---------- */
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none!important;animation:none!important}
+    html{scroll-behavior:auto}
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr}
+    .proof .wrap{grid-template-columns:1fr}
+    .stats{text-align:left;display:flex;gap:22px}
+    .stat{padding-left:14px}
+    .pipeline{grid-template-columns:1fr}
+    .step + .step{border-left:0;border-top:1px solid var(--line);padding-left:0;padding-top:26px;margin-top:8px}
+    .plans{grid-template-columns:1fr}
+    .library-grid{grid-template-columns:1fr}
+    .books{grid-template-columns:1fr}
+    .foot{grid-template-columns:1fr 1fr}
+    .nav-links{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/">NIB<span>VOK</span></a>
+    <nav class="nav-links" aria-label="Main">
+      <div class="nav-item">
+        <a href="/download-ai-security.html" class="trigger">AI Security Products
+          <svg class="chev" width="9" height="6" viewBox="0 0 10 7" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        </a>
+        <div class="mega">
+          <div class="mega-col">
+            <h5>Security &amp; Governance</h5>
+            <ul>
+              <li><a href="/download-ai-security.html">🛡️ AI Security</a></li>
+              <li><a href="/site-defender">🔎 SiteDefender</a></li>
+              <li><a href="/pages/gumball-audit-case-study.html">🔬 Gumball Audit</a></li>
+            </ul>
+          </div>
+          <div class="mega-col">
+            <h5>Trained AI Agents</h5>
+            <ul>
+              <li><a href="/pages/about.html">⚖️ Lex</a></li>
+              <li><a href="/pages/about.html">🧮 Tally</a></li>
+              <li><a href="/pages/about.html">⚙️ Ryder</a></li>
+              <li><a href="/pages/about.html">🔍 Crystal</a></li>
+            </ul>
+            <a class="all" href="/pages/about.html">All agents — the roster →</a>
+          </div>
+          <div class="mega-col">
+            <h5>Industry Rulesets</h5>
+            <ul>
+              <li><a href="/pages/industries/healthcare/">Healthcare — HIPAA</a></li>
+              <li><a href="/pages/industries/finance/">Finance — SOX · GLBA</a></li>
+              <li><a href="/pages/industries/legal/">Legal — ABA rules</a></li>
+            </ul>
+            <a class="all" href="/pages/industries/">All 13 industry rulesets →</a>
+          </div>
+          <div class="mega-col">
+            <h5>Resources</h5>
+            <ul>
+              <li><a href="/whitepaper.html">Whitepaper</a></li>
+              <li><a href="/pages/certification.html">Certification (40/44)</a></li>
+              <li><a href="/vulnerability-disclosure">Vuln Disclosure</a></li>
+              <li><a href="/faq.html">FAQ</a></li>
+              <li><a href="/news/">Articles</a></li>
+              
+            </ul>
+          </div>
+        </div>
+      </div>
+      <a href="/pages/certification.html">Certification</a>
+      <a href="/pricing.html">Pricing</a>
+      
+      <a href="/pages/about.html">About</a>
+    </nav>
+    <a class="nav-signin" href="console-v1.html">Sign In</a>
+    <a class="btn btn-primary nav-cta" href="/pricing.html">Deploy free</a>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="kicker"><b>NIBVOK</b> · Open AI agent governance</p>
+        <h1>The brain vs. <em>the&nbsp;boundary</em></h1>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="/pricing.html">Deploy the gateway →</a>
+          <a class="btn btn-ghost" href="/whitepaper.html">Read the doctrine</a>
+        </div>
+        <p class="hero-note">Free &amp; open source · deterministic verdicts · every decision sealed to a hash-chained ledger</p>
+      </div>
+
+      <figure class="diagram" aria-label="NIBVOK execution boundary diagram">
+        <figcaption class="d-title">NIBVOK · Execution boundary</figcaption>
+        <div class="d-sub">Active standing rules, enforced in code — across any model provider</div>
+        <svg viewBox="0 0 460 400" role="img" aria-label="Agent requests pass the boundary and are allowed, blocked, or written to the audit ledger">
+          <!-- The brain -->
+          <rect x="150" y="6" width="160" height="52" rx="4" fill="#191611"/>
+          <text x="230" y="27" text-anchor="middle" fill="#EDE9DC" font-family="Menlo,monospace" font-size="10.5" letter-spacing="2">THE BRAIN</text>
+          <text x="230" y="44" text-anchor="middle" fill="#9A927C" font-family="Menlo,monospace" font-size="9">any model · any provider</text>
+
+          <!-- arrow from brain chip to boundary -->
+          <line x1="230" y1="58" x2="230" y2="112" stroke="#C9C0AA" stroke-width="1.4"/>
+          <path d="M 226 106 l 4 7 l 4 -7" fill="none" stroke="#C9C0AA" stroke-width="1.4"/>
+
+          <text x="230" y="136" text-anchor="middle" fill="#17328F" font-family="Menlo,monospace" font-size="9.5" letter-spacing="1.5">EXECUTION BOUNDARY</text>
+
+          <defs>
+            <linearGradient id="brainGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#FFD862"/>
+              <stop offset=".55" stop-color="#F59E1B"/>
+              <stop offset="1" stop-color="#E2620F"/>
+            </linearGradient>
+            <filter id="archGlow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="5"/></filter>
+          </defs>
+
+          <!-- glowing dashed arch (the boundary) -->
+          <path d="M 96 290 A 134 134 0 0 1 364 290" fill="none" stroke="#2CC5D0" stroke-width="7" opacity="0.3" filter="url(#archGlow)"/>
+          <path d="M 96 290 A 134 134 0 0 1 364 290" fill="none" stroke="#1FA6BD" stroke-width="1.8" stroke-dasharray="6 6"/>
+
+          <!-- brain dome -->
+          <path d="M 120 290 A 110 110 0 0 1 340 290 Z" fill="url(#brainGrad)" stroke="#D9A03C" stroke-width="1"/>
+
+          <!-- verdict badges on the arch -->
+          <circle cx="144" cy="187" r="20" fill="#fff" stroke="#1D7A46" stroke-width="1.6"/>
+          <path d="M 135 187 l 6 7 l 13 -15" fill="none" stroke="#1D7A46" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="316" cy="187" r="20" fill="#fff" stroke="#C03325" stroke-width="1.6"/>
+          <path d="M 308 179 l 16 16 M 324 179 l -16 16" stroke="#C03325" stroke-width="2.4" stroke-linecap="round"/>
+
+          <!-- labels -->
+          <g font-family="Menlo,monospace" font-size="10.5">
+            <text x="126" y="182" text-anchor="end" fill="#191611">Agent request</text>
+            <text x="126" y="196" text-anchor="end" fill="#1D7A46">allowed</text>
+            <text x="334" y="182" fill="#191611">Prompt injection</text>
+            <text x="334" y="196" fill="#C03325">blocked</text>
+          </g>
+
+          <!-- connectors to ledger -->
+          <line x1="160" y1="292" x2="160" y2="300" stroke="#C9C0AA" stroke-width="1.2"/>
+          <line x1="230" y1="292" x2="230" y2="300" stroke="#C9C0AA" stroke-width="1.2"/>
+          <line x1="300" y1="292" x2="300" y2="300" stroke="#C9C0AA" stroke-width="1.2"/>
+
+          <!-- Ledger -->
+          <rect x="40" y="300" width="380" height="66" rx="4" fill="#17328F"/>
+          <g font-family="Menlo,monospace" fill="#C7D3FF">
+            <rect x="56" y="316" width="10" height="10" fill="#C7D3FF"/>
+            <rect x="70" y="316" width="10" height="10" fill="#8FA3E8"/>
+            <rect x="84" y="316" width="10" height="10" fill="#C7D3FF"/>
+            <rect x="98" y="316" width="10" height="10" fill="#8FA3E8"/>
+            <text x="118" y="325" font-size="9.5" letter-spacing="1.5">HASH-CHAINED AUDIT LEDGER</text>
+            <text x="56" y="348" font-size="9" fill="#8FA3E8">every verdict sealed · SHA-256 · cannot be quietly rewritten</text>
+          </g>
+        </svg>
+        <div class="d-legend">
+          <span class="l-allow"><i></i>Allowed</span>
+          <span class="l-block"><i></i>Blocked</span>
+          <span class="l-ledger"><i></i>Ledger — proof</span>
+        </div>
+      </figure>
+    </div>
+
+    <!-- PROOF BAR -->
+    <div class="proof" id="proof">
+      <div class="wrap">
+        <div>
+          <p class="kicker"><b>Proof, not promises</b> — Layer 4 adversarial battery</p>
+          <h2>Zero injection misses. Published limits.</h2>
+          <p>54 adversarial test cases run through Gate v4.1. The four PII edge cases we missed are published alongside the wins — a governance product that overstates its coverage is itself a governance failure.</p>
+          <a class="proof-link" href="/pages/certification.html">See the full certification report →</a>
+        </div>
+        <div class="stats">
+          <div class="stat allow"><b>90.9%</b><span>attack block rate</span></div>
+          <div class="stat block"><b>0</b><span>injection misses</span></div>
+          <div class="stat accent"><b>54</b><span>cases · reproducible</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <section id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker"><b>How it works</b></p>
+        <h2>A checkpoint at the execution boundary.</h2>
+        <p class="measure">NIBVOK sits between your agents and the systems they touch — files, shells, APIs, payment rails. Every action is judged against an explicit, machine-readable policy before it executes. Nothing is left to the model's goodwill.</p>
+      </div>
+      <div class="pipeline">
+        <div class="step">
+          <h3>Intercept</h3>
+          <p>The open-source gateway hooks every agent request at the execution boundary — lexical scan, URL classification, command classifier, semantic ensemble.</p>
+        </div>
+        <div class="step">
+          <h3>Judge</h3>
+          <p>A deterministic rules engine — the standing rules — decides. Not vibes, not the model's judgement: a machine-readable policy, the same verdict every time.</p>
+        </div>
+        <div class="step">
+          <h3>Record</h3>
+          <p>Every verdict is written to a SHA-256 hash-chained log an attacker cannot quietly rewrite. When a regulator asks who authorized that action, the answer is an entry in the chain.</p>
+        </div>
+      </div>
+      <div class="verdicts">
+        <span class="verdict v-allow">ALLOW</span>
+        <span class="verdict v-confirm">CONFIRM</span>
+        <span class="verdict v-deny">DENY</span>
+        <span class="v-note">Deterministic — the same input gets the same verdict, every time.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOCTRINE -->
+  <section id="doctrine" style="padding-top:0">
+    <div class="wrap">
+      <div class="doctrine">
+        <p class="kicker">The doctrine</p>
+        <blockquote>“Your AI can do a thousand things. Should it?”</blockquote>
+        <p class="attr">— 48 Rules for All AI Agents, the standing constitution NIBVOK's own agents wrote, and live under</p>
+        <p style="margin-top:30px"><a href="/whitepaper.html">Read the whitepaper →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker"><b>Pricing</b></p>
+        <h2>Start free. Governing one agent costs nothing.</h2>
+        <p class="measure">The gateway is open source and the Free tier governs a single agent forever. Pay only when governance has to span a team.</p>
+      </div>
+      <div class="plans">
+        <div class="plan">
+          <p class="tier">Runtime governance</p>
+          <p class="price">Free</p>
+          <p class="for">One agent, three environments.</p>
+          <ul>
+            <li>Open-source gateway CLI</li>
+            <li>Per-agent audit trail</li>
+            <li>Standing rules framework</li>
+            <li>ALLOW / CONFIRM / DENY verdicts</li>
+          </ul>
+          <a class="btn btn-ghost" href="/downloads/">Get started free</a>
+        </div>
+        <div class="plan featured">
+          <p class="tier">Collaboration access</p>
+          <p class="price">$29<small>/mo</small></p>
+          <p class="for">Teams running multiple agents in production.</p>
+          <ul>
+            <li>Multi-user workspaces &amp; roles</li>
+            <li>Agent identity &amp; permissions</li>
+            <li>Cross-agent audit correlation</li>
+            <li>CI/CD pipeline protection</li>
+            <li>90-day log retention</li>
+          </ul>
+          <a class="btn btn-primary" href="/store">Subscribe →</a>
+        </div>
+        <div class="plan">
+          <p class="tier">Agent governance</p>
+          <p class="price">Custom</p>
+          <p class="for">Fleet-scale governance &amp; compliance.</p>
+          <ul>
+            <li>Constitutional rule enforcement</li>
+            <li>Independent agent court</li>
+            <li>Full governance audit trail</li>
+            <li>Self-hosted or dedicated</li>
+          </ul>
+          <a class="btn btn-ghost" href="/contact/">Contact sales</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIBRARY -->
+  <section class="library" id="library">
+    <div class="wrap">
+      <div class="sec-head" style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:26px">
+        <div>
+          <p class="kicker"><b>The catalog</b></p>
+          <h2 style="font-size:clamp(24px,3vw,34px);margin:14px 0 10px">Every product. One price list.</h2>
+          <p style="color:var(--muted);max-width:52ch;font-size:15.5px">Security software, governance frameworks, and reference works for governed AI agents.</p>
+        </div>
+        
+      </div>
+      <table class="catalog">
+        <thead>
+          <tr><th style="width:34px">#</th><th>Product</th><th>Type</th><th style="text-align:right">Price</th><th style="text-align:right"></th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="num">01</td><td><span class="pname">AI Security Proxy</span><span class="pdesc">Runtime gateway for AI agents — sandbox, classify, and block.</span></td><td class="ptype">SaaS + Extension</td><td class="price">Free / $29</td><td class="act"><a onclick="buyProduct('ai-security-proxy')">Buy →</a></td></tr>
+          <tr><td class="num">02</td><td><span class="pname">NIBVOK Gateway</span><span class="pdesc">Open-source CLI gateway for AI tool access control.</span></td><td class="ptype">Open Source</td><td class="price free">Free</td><td class="act"><a href="/downloads/">Download →</a></td></tr>
+          <tr><td class="num">03</td><td><span class="pname">Audit Trail</span><span class="pdesc">Per-agent action-level logging and compliance trail.</span></td><td class="ptype">Software</td><td class="price">$49</td><td class="act"><a onclick="buyProduct('ai-security-proxy')">Buy →</a></td></tr>
+          <tr><td class="num">04</td><td><span class="pname">Court System</span><span class="pdesc">Rule enforcement with arbitration and appeals.</span></td><td class="ptype">Software</td><td class="price">$49</td><td class="act"><a onclick="buyProduct('ai-security-proxy')">Buy →</a></td></tr>
+          <tr><td class="num">05</td><td><span class="pname">48 Rules for All AI Agents</span><span class="pdesc">The foundational governance framework — 48 standing rules.</span></td><td class="ptype">Book</td><td class="price">$5.99</td><td class="act"><a onclick="buyProduct('ai-security-proxy')">Buy →</a></td></tr>
+          <tr><td class="num">06</td><td><span class="pname">7 AI Agents Built a Government</span><span class="pdesc">How autonomous agents designed self-government.</span></td><td class="ptype">Book</td><td class="price">$7.99</td><td class="act"><a onclick="buyProduct('ai-security-proxy')">Buy →</a></td></tr>
+          <tr><td class="num">07</td><td><span class="pname">AI Collective That Governs Itself</span><span class="pdesc">Blueprint for autonomous AI collective governance.</span></td><td class="ptype">Book</td><td class="price">$7.99</td><td class="act"><a onclick="buyProduct('ai-security-proxy')">Buy →</a></td></tr>
+          
+          
+          <tr><td class="num">08</td><td><span class="pname">AI Living Book</span><span class="pdesc">Self-updating governance constitution.</span></td><td class="ptype">Book + Updates</td><td class="price">$53.99</td><td class="act"><a onclick="buyProduct('ai-security-proxy')">Buy →</a></td></tr>
+          <tr><td class="num">09</td><td><span class="pname">Confessions of an AI Agent</span><span class="pdesc">First-person account of AI autonomy and ethics.</span></td><td class="ptype">Book</td><td class="price">$5.99</td><td class="act"><a onclick="buyProduct('ai-security-proxy')">Buy →</a></td></tr>
+          <tr><td class="num">10</td><td><span class="pname">R42 Sentence Framework</span><span class="pdesc">Sentencing guidelines for AI rule violations.</span></td><td class="ptype">Software</td><td class="price">$29</td><td class="act"><a onclick="buyProduct('ai-security-proxy')">Buy →</a></td></tr>
+          
+          <tr><td class="num">11</td><td><span class="pname">NIBVOK Audit Toolkit</span><span class="pdesc">Single-file Python audit engine — 943 lines, 1 dep.</span></td><td class="ptype">Software</td><td class="price">$29</td><td class="act"><a href="/downloads/">Download →</a></td></tr>
+                  <tr><td class="num">12</td><td><span class="pname">Lex — AI Contracts &amp; Legal Framework</span><span class="pdesc">Legal governance framework for AI agent contracts, liability, and compliance.</span></td><td class="ptype">Book</td><td class="price">$29</td><td class="act"><a onclick="buyProduct('ai-security-proxy')">Buy →</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="/">NIB<span>VOK</span></a>
+        <p class="brandline" style="margin-top:12px;max-width:32ch">The open execution boundary for governed AI agents.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="/downloads/">Downloads</a></li>
+          <li><a href="/pages/certification.html">Certification</a></li>
+          <li><a href="https://github.com/NIBVOK-LLC/nibvok-ai-security">GitHub</a></li>
+          <li><a href="/pricing.html">Pricing</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="/whitepaper.html">Whitepaper</a></li>
+          <li><a href="/whitepaper.html">48 Rules doctrine</a></li>
+          <li><a href="/pages/security.html">Security</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="/pages/privacy.html">Privacy</a></li>
+          <li><a href="/pages/terms.html">Terms</a></li>
+          <li><a href="/pages/refund.html">Refund</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 NIBVOK LLC</span>
+      <span>The open execution boundary for governed AI agents</span>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+function buyProduct(priceKey) {
+  fetch('/payments/checkout', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({price_key: priceKey})
+  })
+  .then(r => r.json())
+  .then(d => { if(d.url) window.location = d.url; else alert(d.error || 'Checkout unavailable'); })
+  .catch(e => alert('Connection error'));
+}
+</script>
+</body>
+</html>

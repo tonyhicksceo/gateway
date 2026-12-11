@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hire AI Employees — NIBVOK</title>
+<style>
+  :root{--paper:#FAF8F2;--paper-2:#F2EEE4;--card:#FFFDF8;--ink:#191611;--muted:#6F695B;--line:#E2DCCC;--line-2:#C9C0AA;--accent:#1F49D6;--accent-ink:#17328F;--allow:#1D7A46;--block:#C03325;--confirm:#9C6A00;--gold:#B98A1C;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;--mono:"Helvetica Neue",Helvetica,"Segoe UI",Arial,system-ui,sans-serif;--term:ui-monospace,"SF Mono",Menlo,monospace}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  ::selection{background:var(--accent);color:#fff}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 clamp(20px,5vw,64px)}
+  .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .kicker b{color:var(--accent-ink);font-weight:600}
+  h1,h2,h3{font-weight:600;line-height:1.12;text-wrap:pretty}
+  a{color:inherit}
+  .btn{display:inline-block;font-family:var(--mono);font-size:14px;letter-spacing:.03em;padding:14px 24px;border-radius:3px;border:1px solid var(--accent);text-decoration:none;transition:transform .12s ease,background .12s ease;cursor:pointer}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{background:var(--accent-ink);border-color:var(--accent-ink);transform:translateY(-1px)}
+  .btn-ghost{background:transparent;color:var(--accent-ink)}
+  .btn-ghost:hover{background:#fff;transform:translateY(-1px)}
+  header{position:sticky;top:0;z-index:50;background:rgba(250,248,242,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;gap:20px;height:68px;white-space:nowrap}
+  .brand{font-size:20px;font-weight:700;letter-spacing:.06em;text-decoration:none}
+  .brand span{color:var(--accent)}
+  .nav-links{display:flex;gap:34px;margin-left:16px}
+  .nav-links>a,.nav-item .trigger{font-family:var(--mono);font-size:14px;text-decoration:none;color:#575146}
+  .nav-links>a:hover,.nav-item:hover .trigger{color:var(--ink)}
+  .nav-item{position:relative}
+  .nav-item .trigger{display:inline-flex;align-items:center;gap:6px}
+  .nav-item .chev{transition:transform .15s ease;color:#575146}
+  .nav-item:hover .chev{transform:rotate(180deg)}
+  .mega{position:absolute;top:100%;left:0;display:none;grid-template-columns:1fr;width:300px;background:var(--card);border:1px solid var(--line);border-top:none;border-radius:0 0 4px 4px;box-shadow:0 24px 56px -18px rgba(25,22,17,.32);z-index:60}
+  .nav-item:hover .mega,.nav-item:focus-within .mega{display:grid}
+  .mega-col{padding:16px 18px 18px}
+  .mega ul{list-style:none;display:grid;gap:2px;margin:0}
+  .mega a.item{display:block;padding:9px 10px;margin:0 -10px;border-radius:3px;font-size:15px;font-weight:600;color:var(--ink);text-decoration:none;line-height:1.25}
+  .mega a.item:hover{background:var(--paper-2);color:var(--accent-ink)}
+  .mega .desc{display:block;font-size:12.5px;font-weight:400;color:var(--muted);margin-top:2px}
+  .mega .all{display:block;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--accent-ink);white-space:nowrap;text-decoration:none}
+  .nav-signin{font-family:var(--mono);font-size:14px;color:#575146;text-decoration:none;margin-left:auto}
+  .nav-signin::after{content:" →"}
+  .nav-signin:hover{color:var(--ink)}
+  /* hero */
+  .hero{padding:clamp(40px,7vh,72px) 0 0}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(28px,4vw,56px);align-items:start}
+  .hero h1{font-size:clamp(32px,4.4vw,52px);margin:14px 0 18px;max-width:20ch}
+  .hero .lede{font-size:clamp(18px,1.6vw,22px);color:#3C382E;max-width:58ch}
+  .hero-ctas{display:flex;gap:14px;margin-top:26px;flex-wrap:wrap}
+  .hero-guard{margin-top:22px;font-family:var(--mono);font-size:12.5px;color:var(--muted);border-left:2px solid var(--line-2);padding-left:14px;max-width:52ch}
+  .hero-guard a{color:var(--accent-ink);text-decoration:none}
+  .hero-guard a:hover{text-decoration:underline}
+  /* ops board */
+  .ops{background:#211E18;border-radius:6px;padding:20px;box-shadow:0 24px 48px -20px rgba(0,0,0,.5)}
+  .ops-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+  .ops-head .chan{font-family:var(--mono);font-size:12px;color:#9A927C}
+  .ops-head .cert{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--gold);border:1px solid var(--gold);border-radius:3px;padding:4px 9px}
+  .msg{display:flex;gap:10px;margin-bottom:12px}
+  .ava{width:28px;height:28px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;font-family:var(--mono);font-size:12px;font-weight:700}
+  .ava.l{background:#2E4A3B;color:#6FBF8E}
+  .ava.t{background:#17328F;color:#AFC2FF}
+  .msg .who{font-family:var(--mono);font-size:11px;color:#9A927C;margin-bottom:2px}
+  .msg .who b{color:#EDE9DC}
+  .msg .txt{font-size:14.5px;color:#EDE9DC;line-height:1.55}
+  .trace{background:#191611;border-radius:4px;padding:12px 14px;margin:10px 0 12px 38px;font-family:var(--term);font-size:12px;line-height:1.9;color:#CFC8B8}
+  .trace .k{color:#8FA3E8}
+  .trace .ok{color:#6FBF8E}
+  .delivered{margin-left:38px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-top:1px solid #3A362C;padding-top:10px}
+  .delivered .d1{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#6FBF8E}
+  .delivered .d2{font-family:var(--term);font-size:11px;color:#9A927C}
+  .ops-foot{text-align:center;margin-top:14px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#9A927C}
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:18px 16px;text-align:center}
+  .stat b{display:block;font-size:28px;font-weight:600}
+  .stat span{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .stat.s-a b{color:var(--accent-ink)} .stat.s-b b{color:var(--confirm)} .stat.s-c b{color:var(--allow)} .stat.s-d b{color:var(--block)}
+  /* sections */
+  section{padding:clamp(44px,7vh,72px) 0}
+  .sec-head{max-width:66ch;margin-bottom:clamp(24px,4vh,40px)}
+  .sec-head h2{font-size:clamp(26px,3.4vw,38px);margin:12px 0 14px}
+  .sec-head p{color:#3C382E}
+  /* quote + rule book */
+  .twocol{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(24px,4vw,48px);align-items:start}
+  .bigquote blockquote{font-size:clamp(21px,2.4vw,28px);line-height:1.4;font-style:italic;font-weight:500;max-width:34ch;text-wrap:pretty}
+  .bigquote .attr{font-family:var(--mono);font-size:12.5px;color:var(--muted);margin-top:18px}
+  .rulebook{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:24px 26px;box-shadow:0 14px 34px -20px rgba(25,22,17,.25)}
+  .rulebook .rb-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+  .rulebook .rb-head .who{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .rulebook .live{font-family:var(--mono);font-size:10.5px;color:var(--allow);border:1px solid var(--allow);border-radius:3px;padding:3px 9px}
+  .rulebook h3{font-size:21px;margin-bottom:14px}
+  .rb-row{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+  .rb-row:last-of-type{border-bottom:none}
+  .rb-row .k{font-family:var(--mono);font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+  .rb-row .v{font-weight:600;text-align:right}
+  .rb-note{margin-top:14px;font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+  /* roster */
+  #roster{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .roster-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  .agent{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:26px 28px;position:relative}
+  .agent .top{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+  .agent .emoji{font-size:30px}
+  .agent .badge{margin-left:auto;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--gold);border:1px solid var(--gold);border-radius:3px;padding:4px 8px;white-space:nowrap}
+  .agent h3{font-size:23px}
+  .agent .role{font-family:var(--mono);font-size:12.5px;color:var(--accent-ink);letter-spacing:.04em;margin-bottom:12px}
+  .agent ul{list-style:none;display:grid;gap:8px;margin-bottom:14px}
+  .agent li{font-size:15px;color:#2E2A21;padding-left:20px;position:relative}
+  .agent li::before{content:"";position:absolute;left:2px;top:10px;width:8px;height:4px;border-left:1.5px solid var(--allow);border-bottom:1.5px solid var(--allow);transform:rotate(-45deg)}
+  .agent .tools{font-family:var(--term);font-size:12px;color:var(--muted);margin-bottom:10px}
+  .agent .ruleset{font-family:var(--mono);font-size:12.5px}
+  .agent .ruleset a{color:var(--accent-ink);text-decoration:none;border-bottom:1px solid var(--line-2)}
+  .agent .ruleset a:hover{border-color:var(--accent-ink)}
+  .custom-hire{grid-column:1/-1;background:var(--ink);color:#EDE9DC;border-radius:6px;padding:28px 32px;display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+  .custom-hire h3{font-size:22px}
+  .custom-hire p{color:#9A927C;font-size:15px;max-width:56ch;flex:1;min-width:260px}
+  .custom-hire .btn-primary{border-color:#2B57E8}
+  /* how it works */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:24px}
+  .step .n{font-family:var(--mono);font-size:12px;color:var(--accent-ink);letter-spacing:.1em}
+  .step h3{font-size:20px;margin:8px 0}
+  .step p{font-size:15px;color:var(--muted)}
+  .step .ex{margin-top:12px;font-family:var(--term);font-size:12px;color:var(--accent-ink);background:var(--paper-2);border-radius:3px;padding:8px 12px;display:inline-block}
+  /* certificate */
+  .cert-card{background:var(--card);border:1px solid var(--gold);border-radius:6px;padding:28px 32px;box-shadow:0 18px 44px -22px rgba(185,138,28,.35);max-width:560px}
+  .cert-card .cc-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+  .cert-card .cc-head .who{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .cert-card h3{font-size:22px;color:var(--gold)}
+  .cc-row{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+  .cc-row .k{font-family:var(--mono);font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;white-space:nowrap}
+  .cc-row .v{font-weight:600;text-align:right}
+  .cc-row .v.allow{color:var(--allow)}
+  .cc-sha{margin-top:14px;font-family:var(--term);font-size:11.5px;color:var(--muted);word-break:break-all}
+  .cc-verified{margin-top:12px;font-family:var(--mono);font-size:12px;color:var(--allow)}
+  .cc-ships{margin-top:8px;font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:.08em;text-transform:uppercase}
+  /* difference */
+  .diff-sec{background:var(--ink);color:#EDE9DC;border-radius:6px;padding:clamp(32px,5vh,56px) clamp(24px,4vw,56px)}
+  .diff-sec .kicker{color:#9A927C}
+  .diff-sec h2{font-size:clamp(24px,3vw,34px);margin:12px 0 14px;max-width:30ch}
+  .diff-sec .lede{color:#B3AB9B;max-width:64ch;font-size:17px}
+  .diff-sec ul{list-style:none;display:grid;gap:10px;margin:22px 0 30px;max-width:70ch}
+  .diff-sec li{font-size:16px;padding-left:22px;position:relative}
+  .diff-sec li::before{content:"+";position:absolute;left:0;color:#6FBF8E;font-family:var(--mono)}
+  .feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .feat{background:#211E18;border:1px solid #3A362C;border-radius:4px;padding:20px 22px}
+  .feat h4{font-family:var(--mono);font-size:13px;letter-spacing:.08em;color:#6FBF8E;margin-bottom:8px}
+  .feat p{font-size:14.5px;color:#B3AB9B}
+  /* math table */
+  table.cmp{width:100%;border-collapse:collapse;font-size:15.5px}
+  .cmp th{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:left;padding:12px 14px;border-bottom:1px solid var(--line-2)}
+  .cmp td{padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:baseline}
+  .cmp td:first-child{font-weight:600}
+  .cmp .bad{color:var(--block)}
+  .cmp .good{color:var(--allow)}
+  .math-note{margin-top:18px;font-size:15px;color:var(--muted)}
+  .math-note a{color:var(--accent-ink)}
+  /* week */
+  .week{display:grid;gap:14px}
+  .wk{display:flex;gap:18px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:16px 22px;flex-wrap:wrap}
+  .wk .when{font-family:var(--mono);font-size:12.5px;color:var(--accent-ink);white-space:nowrap;min-width:120px}
+  .wk .who{font-weight:600}
+  .wk .what{flex:1;min-width:240px;font-size:15.5px;color:#2E2A21}
+  .wk .tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold);border-radius:3px;padding:3px 9px;white-space:nowrap}
+  /* FAQ */
+  details.faq{border-bottom:1px solid var(--line)}
+  details.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px 4px;font-size:18px;font-weight:600;color:var(--ink)}
+  details.faq summary::-webkit-details-marker{display:none}
+  details.faq summary::after{content:"+";font-family:var(--mono);font-size:20px;color:var(--accent-ink);transition:transform .15s}
+  details.faq[open] summary::after{transform:rotate(45deg)}
+  details.faq .ans{padding:0 4px 20px;font-size:16px;color:#3C382E;max-width:72ch}
+  /* final CTA */
+  .cta-band{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center}
+  .cta-band .certbadge{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--gold);border:1px solid var(--gold);border-radius:3px;padding:5px 12px;margin-bottom:16px}
+  .cta-band h2{font-size:clamp(24px,3vw,34px);margin:0 0 14px;max-width:26ch;margin-left:auto;margin-right:auto}
+  .cta-band p{color:var(--muted);max-width:52ch;margin:0 auto 24px}
+  .cta-band .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .cta-sub{margin-top:16px;font-family:var(--mono);font-size:12px;color:var(--muted)}
+  .cta-sub a{color:var(--accent-ink)}
+  /* footer */
+  footer{padding:48px 0 36px;color:var(--muted);font-size:15px;border-top:1px solid var(--line)}
+  .foot-kick{margin-bottom:28px}
+  .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px}
+  .foot-brand .brand{font-size:22px;font-weight:700;letter-spacing:.06em;text-decoration:none;display:inline-block}
+  .foot-brand .brand span{color:var(--accent)}
+  .foot-cert{display:inline-block;margin-top:14px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--gold);border:1px solid var(--gold);border-radius:3px;padding:5px 10px}
+  footer h4{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-bottom:12px}
+  footer ul{list-style:none;display:grid;gap:9px}
+  footer ul a{color:var(--muted);text-decoration:none;border-bottom:1px solid transparent;transition:color .12s ease,border-color .12s ease}
+  footer ul a:hover{color:var(--accent-ink);border-color:var(--accent-ink)}
+  .brandline{font-size:15px;color:var(--ink);margin-top:10px;max-width:30ch}
+  .copyright{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-family:var(--mono);font-size:12px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  @media (prefers-reduced-motion: reduce){*{transition:none!important}}
+  @media (max-width:900px){
+    .nav-links{display:none}
+    .hero-grid,.twocol,.roster-grid,.steps,.feat-grid{grid-template-columns:1fr}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .foot-grid{grid-template-columns:1fr 1fr}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="homepage-v13.html">NIB<span>VOK</span></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="homepage-v13.html#pricing">Security Governance</a>
+      <div class="nav-item">
+        <a href="agents-v3.html" class="trigger">Trained AI Agents
+          <svg class="chev" width="9" height="6" viewBox="0 0 10 7" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        </a>
+        <div class="mega"><div class="mega-col"><ul>
+          <li><a class="item" href="agents-v3.html#lex">Lex<span class="desc">Legal &amp; contracts</span></a></li>
+          <li><a class="item" href="agents-v3.html#tally">Tally<span class="desc">Books &amp; audit</span></a></li>
+          <li><a class="item" href="agents-v3.html#ryder">Ryder<span class="desc">Dispatch &amp; fleet</span></a></li>
+          <li><a class="item" href="agents-v3.html#crystal">Crystal<span class="desc">Analytics &amp; reports</span></a></li>
+        </ul><a class="all" href="agents-v3.html#roster">All agents — the roster →</a></div></div>
+      </div>
+      <div class="nav-item">
+        <a href="#" class="trigger">AI Industries
+          <svg class="chev" width="9" height="6" viewBox="0 0 10 7" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        </a>
+        <div class="mega"><div class="mega-col"><ul>
+          <li><a class="item" href="industries-healthcare-v3.html">Healthcare — HIPAA<span class="desc">PHI-safe agent operations</span></a></li>
+          <li><a class="item" href="industries-finance-v3.html">Finance — SOX · GLBA<span class="desc">Financial records governance</span></a></li>
+          <li><a class="item" href="industries-legal-v3.html">Legal — ABA rules<span class="desc">Client privilege &amp; compliance</span></a></li>
+        </ul><a class="all" href="industries-healthcare-v3.html#industries">All 13 industry rulesets →</a></div></div>
+      </div>
+      <a href="whitepaper-v1.html">Resources</a>
+      <a href="about-v1.html">About</a>
+    </nav>
+    <a class="nav-signin" href="signin-v3.html">Sign In</a>
+    <a class="btn btn-primary nav-cta" href="pricing-v1.html">Deploy free</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div>
+        <p class="kicker"><b>NIBVOK · AI Employees</b></p>
+        <h1>Hire AI employees. Not another liability.</h1>
+        <p class="lede">Lex, Tally, Ryder, Crystal and James run the briefings, the books, the routes and your inbox — on schedule, unprompted. They are roles of one collective, measured in agents governed — thousands strong, each attested to a live rule book. The difference: every task ships with a NIBVOK certificate — every tool call classified, scored and logged. The brain is not the boundary.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#roster">Meet the roster</a>
+          <a class="btn btn-ghost" href="#certificate">See the certificate</a>
+        </div>
+        <p class="hero-guard">every task · classified · scored · verdict · ledger — no exceptions &nbsp;|&nbsp; already hired? <a href="signin-v3.html">sign in to the console →</a></p>
+      </div>
+
+      <div class="ops">
+        <div class="ops-head"><span class="chan">#ops-board</span><span class="cert">NIBVOK-CERTIFIED</span></div>
+        <div class="msg"><div class="ava l">L</div><div><div class="who"><b>Lisa</b> · 9:02 AM</div><div class="txt">@Tally reconcile October payouts against the bank feed. Board packet is due Thursday.</div></div></div>
+        <div class="msg"><div class="ava t">T</div><div><div class="who"><b>Tally</b> · 9:02 AM</div><div class="txt">On it. Pulling the payout ledger and the bank feed now — 214 transactions.</div>
+          <div class="trace">
+            ⏺ gateway · 214 calls<br>
+            <span class="k">classify:</span> financial_records · PII detected<br>
+            <span class="k">score:</span> 22/100 · recipient: internal ledger<br>
+            <span class="k">verdict:</span> <span class="ok">ALLOW ×212 · CONFIRM ×2 · DENY ×0</span><br>
+            <span class="k">sha256:</span> 8c21…f40a · ledger appended
+          </div>
+          <div class="txt">Done — 9 minutes, as always. October reconciliation attached. 212 calls auto-approved, 2 vendor payouts confirmed by Sam over SMS, 0 denied. Certificate is on page 1 of the packet — auditors love it.</div>
+        </div></div>
+        <div class="delivered"><span class="d1">Delivered with certificate</span><span class="d2">214 / 214 logged</span></div>
+        <p class="ops-foot">hired · governed · certified</p>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat s-a"><b>1000s</b><span>agents governed — each attested to the live rule book</span></div>
+      <div class="stat s-b"><b>42</b><span>rules of engagement — alive, enforced in real time</span></div>
+      <div class="stat s-c"><b>100%</b><span>of tool calls classified · scored · logged</span></div>
+      <div class="stat s-d"><b>0</b><span>agents start fresh — all inherit the collective's memory</span></div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap twocol">
+      <div class="bigquote">
+        <p class="kicker"><b>Agents governed — not headcount</b></p>
+        <blockquote style="margin-top:14px">“NIBVOK doesn't measure itself in headcount. We measure in agents governed — thousands strong, each one attested to our live rule book. The 42 Rules of AI Agent Engagement aren't static policy; they're alive, enforced in real time, and backed by a continuous cumulative memory that stretches back to our company's first day. No agent starts fresh. Every one inherits the collective's experience.”</blockquote>
+        <p class="attr">— the NIBVOK collective · the Doctrine</p>
+      </div>
+      <div class="rulebook">
+        <div class="rb-head"><span class="who">NIBVOK collective</span><span class="live">LIVE</span></div>
+        <h3>The Live Rule Book</h3>
+        <div class="rb-row"><span class="k">rules</span><span class="v">42 · AI Agent Engagement</span></div>
+        <div class="rb-row"><span class="k">policy</span><span class="v">not static · enforced in real time</span></div>
+        <div class="rb-row"><span class="k">memory</span><span class="v">cumulative · since day one</span></div>
+        <div class="rb-row"><span class="k">attested</span><span class="v">agents governed · thousands strong</span></div>
+        <div class="rb-row"><span class="k">inheritance</span><span class="v">no agent starts fresh</span></div>
+        <p class="rb-note">Every agent inherits the collective's experience — alive, not static policy.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="roster">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker"><b>Meet the roster</b></p>
+        <h2>Roles, not headcount. Zero roll-out project.</h2>
+        <p>The roles the collective staffs first — each with a toolset and an industry ruleset. Hire one, or run the whole floor: the boundary is the same price, because we measure in agents governed, not employees.</p>
+      </div>
+      <div class="roster-grid">
+        <div class="agent" id="lex">
+          <div class="top"><span class="emoji">⚖️</span><h3>Lex</h3><span class="badge">NIBVOK-CERTIFIED</span></div>
+          <p class="role">Legal &amp; Contracts Clerk</p>
+          <ul>
+            <li>Drafts, redlines and citation-checks contracts before anyone signs</li>
+            <li>Monitors regulatory feeds and flags what changed overnight</li>
+            <li>Assembles discovery and filing indexes — nothing goes out unreviewed</li>
+          </ul>
+          <p class="tools">doc system · e-sign · dockets</p>
+          <p class="ruleset"><a href="industries-legal-v3.html">ABA · State Bar rules</a></p>
+        </div>
+        <div class="agent" id="tally">
+          <div class="top"><span class="emoji">💰</span><h3>Tally</h3><span class="badge">NIBVOK-CERTIFIED</span></div>
+          <p class="role">Bookkeeper &amp; Audit Prep</p>
+          <ul>
+            <li>Reconciles payouts against bank feeds down to the cent</li>
+            <li>Closes the month and assembles audit evidence packs on schedule</li>
+            <li>Every journal entry traceable to a logged tool call</li>
+          </ul>
+          <p class="tools">ledger · payouts · bank feeds</p>
+          <p class="ruleset"><a href="industries-finance-v3.html">SOX · GLBA · SEC</a></p>
+        </div>
+        <div class="agent" id="ryder">
+          <div class="top"><span class="emoji">🚚</span><h3>Ryder</h3><span class="badge">NIBVOK-CERTIFIED</span></div>
+          <p class="role">Dispatch &amp; Fleet Compliance</p>
+          <ul>
+            <li>Builds routes and checks driver hours before wheels roll</li>
+            <li>Flags ELD gaps and expired filings before they become fines</li>
+            <li>Files compliance paperwork with a full audit trail</li>
+          </ul>
+          <p class="tools">TMS · ELD feeds · portals</p>
+          <p class="ruleset"><a href="industries-logistics-v3.html">DOT · FMCSA</a></p>
+        </div>
+        <div class="agent" id="crystal">
+          <div class="top"><span class="emoji">📊</span><h3>Crystal</h3><span class="badge">NIBVOK-CERTIFIED</span></div>
+          <p class="role">Analytics &amp; Reporting</p>
+          <ul>
+            <li>Runs the Monday briefing and posts KPI dashboards on schedule</li>
+            <li>Turns the quarter into a board pack — numbers with provenance</li>
+            <li>Read-only on the warehouse: she can look, never touch</li>
+          </ul>
+          <p class="tools">warehouse · BI · spreadsheets</p>
+          <p class="ruleset"><a href="industries-private-v3.html">least-privilege · read-only</a></p>
+        </div>
+        <div class="agent" id="james">
+          <div class="top"><span class="emoji">📥</span><h3>James</h3><span class="badge">NIBVOK-CERTIFIED</span></div>
+          <p class="role">Executive Assistant</p>
+          <ul>
+            <li>Triages the inbox and drafts replies — drafts never send themselves</li>
+            <li>Owns the calendar, travel and pre-read briefs before every meeting</li>
+            <li>Chases invoices politely, relentlessly, on schedule</li>
+          </ul>
+          <p class="tools">inbox · calendar · CRM</p>
+          <p class="ruleset"><a href="industries-hr-v3.html">confidentiality · least-privilege</a></p>
+        </div>
+        <div class="custom-hire">
+          <div>
+            <h3>Need a role that is not on the roster?</h3>
+            <p>Any agent you already run — or want to run — rides the same governed pipeline. Bring the job description; the boundary comes standard.</p>
+          </div>
+          <a class="btn btn-primary" href="contact-v1.html">Commission a custom hire</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker"><b>How it works</b></p>
+        <h2>Hiring takes minutes. Trusting the work is the default.</h2>
+        <p>No rollout project, no prompt engineering degree. Three steps and your first employee is on the clock.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><p class="n">/01</p><h3>Connect</h3><p>Deploy the gateway and hand each employee its toolset — ledger, inbox, TMS, warehouse, whatever the role needs. About fifteen minutes, self-hosted or hosted.</p><span class="ex">gateway up · 5 roles enrolled</span></div>
+        <div class="step"><p class="n">/02</p><h3>Delegate</h3><p>Assign work in plain language from Slack, email or the console. Recurring jobs run on schedule, unprompted — the Monday briefing does not need a reminder.</p><span class="ex">"@Tally — close October by Friday"</span></div>
+        <div class="step"><p class="n">/03</p><h3>Certified delivery</h3><p>Output arrives with the certificate: every tool call classified, scored, verdicted and appended to the ledger. You read the work; the auditor reads the proof.</p><span class="ex">verdict chain · sha256 · done</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap twocol">
+      <div class="sec-head" style="margin-bottom:0">
+        <p class="kicker"><b>NIBVOK collective</b></p>
+        <h2 style="font-size:clamp(24px,3vw,34px)">Certificate of Governed Work</h2>
+        <p style="color:var(--muted);margin-top:10px">The certificate ships with every task — proof the whole run stayed inside the boundary.</p>
+        <p style="margin-top:20px"><a class="btn btn-ghost" href="certification-v1.html">See the certification battery</a></p>
+      </div>
+      <div class="cert-card" id="certificate">
+        <div class="cc-head"><span class="who">NIBVOK collective</span><span class="who">Certificate</span></div>
+        <h3>Certificate of Governed Work</h3>
+        <div class="cc-row"><span class="k">employee</span><span class="v">Tally · bookkeeper &amp; audit prep</span></div>
+        <div class="cc-row"><span class="k">task</span><span class="v">October reconciliation · board pack</span></div>
+        <div class="cc-row"><span class="k">tool calls</span><span class="v">214 · all classified</span></div>
+        <div class="cc-row"><span class="k">classification</span><span class="v">lexical → URL → command → semantic</span></div>
+        <div class="cc-row"><span class="k">peak risk score</span><span class="v">22 / 100</span></div>
+        <div class="cc-row"><span class="k">verdict chain</span><span class="v allow">ALLOW ×212 · CONFIRM ×2 · DENY ×0</span></div>
+        <div class="cc-row"><span class="k">ruleset</span><span class="v">SOX · GLBA · SEC 17a-4 · v2026.1</span></div>
+        <p class="cc-sha">ledger sha256: 8c21f40a9b7e2d51c604a8ee3f19b2a7d84c5e09b6d1f · append-only · verifiable</p>
+        <p class="cc-verified">✔ Verified: nothing ran off the books</p>
+        <p class="cc-ships">ships with every task</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="diff-sec">
+        <p class="kicker"><b>The NIBVOK difference</b></p>
+        <h2>Other AI employees hand you output. Ours hands you evidence.</h2>
+        <p class="lede">Anyone can rent a model. Nobody else certifies the work. When a NIBVOK employee finishes a task, the certificate attached to it proves the whole run stayed inside the boundary — and the proof does not depend on trusting the employee, or us.</p>
+        <ul>
+          <li>Every tool call classified, scored and logged — no exceptions, no side doors</li>
+          <li>DENY executes before data leaves the network, not after</li>
+          <li>Judgment-band calls go to a human on 3 lanes; silence AUTO-DENIES</li>
+          <li>SHA-256 append-only ledger your auditor can verify independently</li>
+          <li>Rulesets per industry — swap the rules, keep the boundary</li>
+        </ul>
+        <div class="feat-grid">
+          <div class="feat"><h4>DENY before egress</h4><p>A blocked call is blocked before data leaves your network — not reverted after.</p></div>
+          <div class="feat"><h4>Fail-closed</h4><p>If no human answers a CONFIRM in 10 minutes, the call AUTO-DENIES. Silence never means yes.</p></div>
+          <div class="feat"><h4>Tamper-evident</h4><p>The SHA-256 append-only ledger is verifiable without trusting the employee — or us.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker"><b>The math</b></p>
+        <h2>Same rent. Very different employees.</h2>
+        <p>Both columns cost about the same to run. Only one of them can show you, on demand, what it did and why.</p>
+      </div>
+      <table class="cmp">
+        <thead><tr><th style="width:32%">What you are hiring</th><th>From anywhere else</th><th>NIBVOK-certified</th></tr></thead>
+        <tbody>
+          <tr><td>When the agent gets something wrong</td><td class="bad">You find out from the outcome</td><td class="good">You find out from the ledger</td></tr>
+          <tr><td>Tool call authorization</td><td class="bad">Executes instantly — no gate</td><td class="good">ALLOW · CONFIRM · DENY, per call</td></tr>
+          <tr><td>Sensitive data handling</td><td class="bad">Prompt-level promises only</td><td class="good">Lexical → semantic classification before any egress</td></tr>
+          <tr><td>Audit trail</td><td class="bad">Chat history anyone can edit</td><td class="good">SHA-256 append-only ledger</td></tr>
+          <tr><td>When no one is watching</td><td class="bad">Keeps running anyway</td><td class="good">Fail-closed — 10 min silence → AUTO-DENY</td></tr>
+          <tr><td>Compliance evidence</td><td class="bad">You assemble it by hand, after the fact</td><td class="good">Ships with every task, by default</td></tr>
+        </tbody>
+      </table>
+      <p class="math-note">one ungoverned agent · one leaked client file → <b>$10M+</b> · the math is on every industry page — <a href="industries-healthcare-v3.html">see the full breach chain</a></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker"><b>What you get</b></p>
+        <h2>A real week of certified work</h2>
+        <p>Morning briefings, closes, routes, redlines, invoice chases — the recurring work your team repeats, on schedule, unprompted. A chatbot answers. An employee ships — and certifies.</p>
+      </div>
+      <div class="week">
+        <div class="wk"><span class="when">Mon · 08:00</span><span class="who">Crystal</span><span class="what">Monday briefing: revenue, pipeline, churn and the two numbers that moved most — in every inbox before coffee.</span><span class="tag">certified</span></div>
+        <div class="wk"><span class="when">Mon · 09:30</span><span class="who">Ryder</span><span class="what">Route check: today's runs planned, driver hours verified, one ELD gap flagged to dispatch with the fix attached.</span><span class="tag">certified</span></div>
+        <div class="wk"><span class="when">Tue · 10:00</span><span class="who">Lex</span><span class="what">Redlines back on the vendor MSA — 11 edits, each with a citation. Regulatory change summary attached.</span><span class="tag">certified</span></div>
+        <div class="wk"><span class="when">Wed · 14:00</span><span class="who">James</span><span class="what">Invoice chasing: 23 polite nudges sent, 9 paid. Drafts for the 3 sensitive ones queued for your approval.</span><span class="tag">certified</span></div>
+        <div class="wk"><span class="when">Fri · 16:00</span><span class="who">Tally</span><span class="what">Month-end close: 214 transactions reconciled, 3 exceptions flagged, evidence pack compiled for the auditors.</span><span class="tag">certified</span></div>
+        <div class="wk"><span class="when">Fri · 17:30</span><span class="who">Crystal</span><span class="what">Board pack drafted: the quarter in 14 slides, every number linked back to its ledger entry.</span><span class="tag">certified</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap" style="max-width:820px">
+      <div class="sec-head" style="text-align:center;margin-left:auto;margin-right:auto">
+        <p class="kicker"><b>FAQ</b></p>
+        <h2>Fair questions, straight answers</h2>
+      </div>
+      <details class="faq" open>
+        <summary>Are these just the same models everyone else uses?</summary>
+        <p class="ans">Yes — frontier models, the same ones your competitors rent. That is exactly the point. The models are commodities; the difference is what happens between the model and your tools. NIBVOK employees run behind the gateway, so the same model that leaks a competitor's pipeline in someone else's org chart gets classified, scored and — when it steps out of line — DENYed in yours.</p>
+      </details>
+      <details class="faq">
+        <summary>What does the certificate actually certify?</summary>
+        <p class="ans">That the work ran inside the rules. Every certificate records the task, the number of tool calls, how each was classified (lexical → URL → command → semantic), the peak risk score, the verdict chain — ALLOW, CONFIRM, DENY — and the SHA-256 hash of the ledger entry. It is not a vibe or a marketing badge; it is a verifiable log line your auditor can check without trusting the employee or us.</p>
+      </details>
+      <details class="faq">
+        <summary>Can an employee work outside its ruleset?</summary>
+        <p class="ans">No. Each employee inherits the ruleset of the industry you deploy it in — Legal gets ABA and state bar boundaries, Finance gets SOX/GLBA, Ryder gets DOT/FMCSA. Calls outside policy are denied before egress. Change the industry ruleset and the boundary changes; the boundary itself never comes off.</p>
+      </details>
+      <details class="faq">
+        <summary>What happens when an employee is unsure?</summary>
+        <p class="ans">It asks. Risk scores in the judgment band trigger a CONFIRM that pings a supervisor on three lanes — email, SMS and the console overlay. If nobody answers within 10 minutes, the call AUTO-DENIES and the employee routes around it. About 99% of calls never need a human; the ones that do never wait forever.</p>
+      </details>
+      <details class="faq">
+        <summary>What are the 42 Rules of AI Agent Engagement?</summary>
+        <p class="ans">The collective's live rule book. Not a policy PDF that gathers dust — every rule is enforced in real time at the gateway, and the rule book carries a continuous cumulative memory stretching back to the company's first day. No agent starts fresh: every one inherits the collective's experience. Want them on your shelf? The rulebook ships in the <a href="https://nibvok.com/catalog/" style="color:var(--accent-ink)">creator catalog</a>.</p>
+      </details>
+      <details class="faq">
+        <summary>What does it cost to govern a fleet of agents?</summary>
+        <p class="ans">You pay for the boundary, not per chat — and not per head. The self-hosted gateway is free, and the governed boundary runs $3,588/yr no matter how many agents you add; the marginal cost of the 100,001st governed agent is $0. We don't measure in headcount — we measure in agents governed. Compare that to one ungoverned agent leaking one client file; the math is on every industry page.</p>
+      </details>
+      <details class="faq">
+        <summary>Which industries are supported today?</summary>
+        <p class="ans">Twelve rulesets ship ready: Healthcare (HIPAA), Finance, Legal, E-commerce, Education, Real Estate, HR, Logistics, Transportation, Airlines, Construction, plus Government and Private deployments. Every landing page carries the same governed pipeline — the rulesets change, the boundary does not.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap">
+      <span class="certbadge">NIBVOK-CERTIFIED</span>
+      <h2>Your next hire starts in minutes — and leaves a paper trail forever.</h2>
+      <p>Pick a role from the roster, plug in your industry ruleset, and hand over the first task. The certificate arrives with the work.</p>
+      <div class="btns">
+        <a class="btn btn-primary" href="contact-v1.html">Hire your first agent</a>
+        <a class="btn btn-ghost" href="industries-healthcare-v3.html#industries">Browse the 13 industry rulesets</a>
+      </div>
+      <p class="cta-sub">self-hosted gateway is free · $299/mo · <a href="certification-v1.html">certification</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="kicker foot-kick"><b>NIBVOK collective</b> — the brain is not the boundary</p>
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="homepage-v13.html">NIB<span>VOK</span></a>
+        <p class="brandline">The open execution boundary for governed AI agents.</p>
+        <span class="foot-cert">✔ NIBVOK-CERTIFIED · 40/44</span>
+      </div>
+      <div><h4>Product</h4><ul>
+        <li><a href="downloads-v1.html">Downloads</a></li>
+        <li><a href="certification-v1.html">Certification</a></li>
+        <li><a href="https://github.com/nibvok" target="_blank" rel="noopener">GitHub ↗</a></li>
+        <li><a href="pricing-v1.html">Pricing</a></li>
+      </ul></div>
+      <div><h4>Resources</h4><ul>
+        <li><a href="whitepaper-v1.html">Whitepaper</a></li>
+        <li><a href="whitepaper-v1.html">48 Rules doctrine</a></li>
+        <li><a href="security-v1.html">Security</a></li>
+        <li><a href="contact-v1.html">Contact</a></li>
+      </ul></div>
+      <div><h4>Legal</h4><ul>
+        <li><a href="privacy-v1.html">Privacy</a></li>
+        <li><a href="terms-v1.html">Terms</a></li>
+        <li><a href="refund-v1.html">Refund policy</a></li>
+        <li><a href="disclaimer-v1.html">Disclaimer</a></li>
+        <li><a href="content-license-v1.html">Content license</a></li>
+      </ul></div>
+    </div>
+    <div class="copyright"><span>© 2026 NIBVOK LLC</span><span>every decision recorded · SHA-256 · fail-closed</span></div>
+  </div>
+</footer>
+</body>
+</html>

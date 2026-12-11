@@ -1,0 +1,2 @@
+{"ts":"2026-12-05T19:44:35.196Z","tool":"read_file","args":{"path":"/var/www/staging/business-suite/README.md"},"role":"developer","verdict":"DENY","score":10,"reason":"","hash":"02ac57181ef0552fadbfd76756448789104fe1789626818a40f7d3ab57fc87c2"}
+{"ts":"2026-12-05T19:44:38.936Z","tool":"read_file","args":{"path":"/tmp/safe.txt"},"role":"test","verdict":"DENY","score":10,"reason":"","hash":"ad3e72058aa23ee6a1b6fdc827233212012e06e664456c9af860c3235478bee0"}

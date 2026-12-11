@@ -1,0 +1,5 @@
+{"ts":"2026-12-08T20:02:25.876Z","team_id":"test-team","tool":"exec","verdict":"allow","reason":null,"latency_ms":8,"cmd_summary":"ls -la","result_status":"allowed","id":"log-1796760145880"}
+{"ts":"2026-12-08T20:13:51.503Z","team_id":"test-team","tool":"exec","verdict":"allow","reason":null,"latency_ms":9,"cmd_summary":"ls","result_status":"allowed","id":"log-1796760831508"}
+{"ts":"2026-12-08T20:13:51.525Z","action":"subscription_cancelled","team_id":"test-team","stripe_subscription_id":null}
+{"ts":"2026-12-11T19:41:41.295Z","team_id":"owner","tool":"exec","verdict":"allow","reason":null,"latency_ms":8,"cmd_summary":"ls","result_status":"allowed","id":"log-1797018101302"}
+{"ts":"2026-12-11T19:43:14.958Z","team_id":"owner","tool":"exec","verdict":"allow","reason":null,"latency_ms":8,"cmd_summary":"ls -la","result_status":"allowed","id":"log-1797018194961"}

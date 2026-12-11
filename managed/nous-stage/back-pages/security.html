@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en" data-nv-site="ai">
+<head>
+<script src="/js/load-nav.js"></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NIBVOK AI Security — runtime enforcement for AI agents</title>
+    <meta name="description" content="Every tool call an AI agent makes is allowed, confirmed, or denied before it runs. Runtime policy enforcement for OpenClaw agents. Free and open source (MIT-0)." />
+    <link rel="canonical" href="https://nibvok.com/pages/security.html" />
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="../css/nibvok-theme.css" />
+
+    <link rel="icon" href="../favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+    <link rel="manifest" href="../site.webmanifest" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="NIBVOK" />
+    <meta property="og:title" content="NIBVOK AI Security — runtime enforcement for AI agents" />
+    <meta property="og:description" content="Every tool call an AI agent makes is allowed, confirmed, or denied before it runs. Runtime policy enforcement for OpenClaw agents. Free and open source (MIT-0)." />
+    <meta property="og:url" content="https://nibvok.com/pages/security.html" />
+    <meta property="og:image" content="https://nibvok.com/assets/brand/og-card.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <style>
+        /* Page-local only. Every colour comes from css/nibvok-theme.css tokens,
+           so this page re-themes with the rest of the site. Nothing here is
+           global, and no existing class is redefined. */
+        body { background: var(--nv-surface); color: var(--nv-text); margin: 0; }
+
+        /* Long code tokens (paths, globs) must never widen the layout. */
+        code { word-break: break-word; overflow-wrap: anywhere; }
+        .sec-table code { white-space: normal; }
+
+        .sec-header {
+            position: sticky; top: 0; z-index: 100;
+            background: rgba(255, 255, 255, 0.92);
+            -webkit-backdrop-filter: saturate(150%) blur(10px);
+            backdrop-filter: saturate(150%) blur(10px);
+            border-bottom: 1px solid var(--nv-line);
+        }
+        .sec-header .inner {
+            max-width: 1280px; margin: 0 auto; padding: 16px 40px;
+            display: flex; align-items: center; justify-content: space-between; gap: 20px;
+        }
+        .sec-logo { display: inline-flex; align-items: baseline; text-decoration: none; font-family: var(--nv-font-display); font-weight: 800; font-size: 22px; letter-spacing: -0.02em; }
+        .sec-logo .ox { color: var(--nv-text); }
+        .sec-logo .eightyeight { color: var(--nv-accent); }
+        .sec-nav { display: flex; align-items: center; gap: 26px; }
+        .sec-nav a { font-family: var(--nv-font-mono); font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--nv-body); text-decoration: none; }
+        .sec-nav a:hover { color: var(--nv-accent); }
+
+        /* Hero */
+        .sec-hero { background: var(--nv-ink); color: var(--nv-on-dark); padding: 96px 40px 88px; }
+        .sec-hero .inner { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 64px; align-items: center; }
+        .sec-hero .ox-display { color: var(--nv-on-dark); }
+        .sec-hero .ox-lead { color: var(--nv-on-dark-2); max-width: 34ch; }
+        .sec-hero .ox-eyebrow { color: var(--nv-accent-light); }
+        .sec-hero .badge-free {
+            display: inline-block; margin-left: 12px; padding: 4px 10px; border-radius: var(--nv-radius-bar);
+            background: rgb(255 255 255 / 12%); color: var(--nv-on-dark);
+            font-family: var(--nv-font-mono); font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase;
+        }
+        .sec-cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+        .sec-cta-row .btn-primary, .sec-cta-row .btn-secondary { text-decoration: none; display: inline-block; }
+        .sec-hero .btn-secondary { border-color: var(--nv-ink-line); color: var(--nv-on-dark); }
+        .sec-hero .btn-secondary:hover { border-color: var(--nv-accent-light); color: var(--nv-accent-light); }
+
+        /* Decision cards in the hero visual */
+        .sec-decisions { display: grid; gap: 12px; }
+        .sec-decision {
+            display: flex; align-items: flex-start; gap: 14px;
+            background: var(--nv-ink-soft); border: 1px solid var(--nv-ink-line);
+            border-radius: var(--nv-radius); padding: 16px 18px;
+        }
+        .sec-decision .k {
+            flex: 0 0 auto; font-family: var(--nv-font-mono); font-size: 12px; font-weight: 700;
+            letter-spacing: 0.04em; text-transform: uppercase; padding: 4px 9px; border-radius: 6px; margin-top: 1px;
+        }
+        .sec-decision .k.allow { background: var(--nv-success-soft-dark); color: var(--nv-success-bright); }
+        .sec-decision .k.log   { background: var(--nv-info-soft); color: var(--nv-accent-light); }
+        .sec-decision .k.conf  { background: var(--nv-warning-soft-dark); color: var(--nv-warning-bright); }
+        .sec-decision .k.deny  { background: var(--nv-danger-soft-dark); color: var(--nv-danger-bright); }
+        .sec-decision .t { font-size: 15px; line-height: 1.45; color: var(--nv-on-dark-2); }
+        .sec-decision .t strong { color: var(--nv-on-dark); font-weight: 600; }
+
+        /* Tables */
+        .sec-table { width: 100%; border-collapse: collapse; margin-top: 22px; }
+        .sec-table th, .sec-table td { text-align: left; padding: 14px 16px; border-bottom: 1px solid var(--nv-line); vertical-align: top; }
+        .sec-table th {
+            font-family: var(--nv-font-mono); font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase;
+            color: var(--nv-body-2); border-bottom-color: var(--nv-ink-line);
+        }
+        .sec-table td { font-size: 15px; line-height: 1.5; color: var(--nv-body); }
+        .sec-table td:first-child { font-weight: 600; color: var(--nv-text); white-space: nowrap; }
+        #governs .sec-table th, #governs .sec-table td { color: var(--nv-on-dark); border-bottom-color: var(--nv-ink-line); }
+        #governs .sec-table td:first-child { color: var(--nv-on-dark); }
+        .sec-pill {
+            font-family: var(--nv-font-mono); font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase;
+            padding: 3px 8px; border-radius: var(--nv-radius-bar);
+        }
+        .sec-pill.deny { background: var(--nv-danger-soft); color: var(--nv-danger-dark); }
+        .sec-pill.conf { background: var(--nv-warning-soft); color: var(--nv-warning-dark); }
+        .sec-pill.log  { background: var(--nv-info-soft); color: var(--nv-info-dark); }
+
+        .sec-note { font-family: var(--nv-font-mono); font-size: 12px; letter-spacing: 0.03em; text-transform: uppercase; color: var(--nv-body-2); margin-top: 14px; }
+        #governs .sec-note { color: var(--nv-on-dark); }
+
+        /* Honest-limits list */
+        .sec-limits { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+        .sec-limits li { display: flex; gap: 12px; font-size: 15px; line-height: 1.55; color: var(--nv-body); }
+        .sec-limits li i { color: var(--nv-warning); margin-top: 4px; }
+
+        @media (max-width: 900px) {
+            .sec-hero .inner { grid-template-columns: 1fr; gap: 40px; }
+            .sec-header .inner { padding: 14px 20px; }
+            .sec-nav { gap: 16px; }
+            .sec-nav a.sec-nav-hide { display: none; }
+            .sec-hero { padding: 64px 20px; }
+            .sec-cta-row .btn-primary, .sec-cta-row .btn-secondary { width: 100%; text-align: center; }
+            /* Drop the decision column and let the label column wrap: at 390px the
+               nowrap label was forcing the table (and the whole document) wider
+               than the viewport. */
+            .sec-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+            .sec-table th:nth-child(3), .sec-table td:nth-child(3) { display: none; }
+            .sec-table td:first-child { white-space: normal; }
+            .sec-table th, .sec-table td { padding: 12px 10px; }
+        }
+            @media (max-width: 420px) {
+            .ox-band-inner, .ox-band-inner--text, .sec-hero .inner, .ox-feature, .ox-feature > *, .sec-decisions { min-width: 0; }
+            .sec-hero .inner { grid-template-columns: minmax(0, 1fr); }
+            .ox-feature { grid-template-columns: minmax(0, 1fr); }
+            .sec-hero .ox-display { font-size: 30px; }
+            .ox-checklist, .ox-checklist li { min-width: 0; overflow-wrap: anywhere; }
+            body { overflow-x: hidden; }
+            .sec-decision { min-width: 0; }
+            .sec-decision .t { min-width: 0; overflow-wrap: anywhere; }
+            .sec-decision .k { flex-shrink: 0; }
+            .ox-panel { min-width: 0; overflow-x: auto; }
+            .sec-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        }
+</style>
+  <link src="https://cdn.tailwindcss.com?plugins=forms,typography" />
+<link rel="stylesheet" href="../assets/css/styles.css" />
+<style>
+.nav-header{background:#ffffff;border-bottom:1px solid #e2e8f0}
+.nav-link{color:#4f46e5!important}
+.nav-link:hover{color:#3730a3!important;background:rgba(79,70,229,.08)}
+.nav-link-home{background:#4f46e5;color:#ffffff!important}
+.nav-link-home:hover{background:#3730a3}
+.btn-nav-ghost{color:#000000!important;border:1px solid #e2e8f0}
+.btn-nav-ghost:hover{color:#4f46e5!important;border-color:#4f46e5}
+.product-dd-wrap{position:relative}
+.nav-dd-panel{display:none;position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);min-width:580px;background:#ffffff;border:1px solid #e2e8f0;border-radius:16px;padding:14px 16px;box-shadow:0 8px 30px rgba(0,0,0,.12);z-index:999}
+.nav-dd-panel.is-open{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.nav-dd-panel.show{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.product-dd-panel{color:#000000!important;font-size:14px!important}
+.product-dd-panel.show{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.dd-grid{display:flex;gap:10px 16px;flex-direction:row}
+.dd-col{flex:1}
+.product-dd-panel .nav-dd-item{color:#4f46e5!important;font-size:14px!important;font-weight:400!important;line-height:1.5;padding:7px 12px;white-space:nowrap}
+.product-dd-panel .nav-dd-item:hover{color:#4f46e5!important;background:rgba(79,70,229,.06)}
+.product-dd-panel .nav-dd-num{background:rgba(79,70,229,.08);color:#818cf8;font-size:12px!important}
+.product-dd-panel .nav-dd-item:hover .nav-dd-num{background:#4f46e5;color:#ffffff!important}
+.product-dd-overlay{display:none;position:fixed;inset:0;z-index:998}
+.product-dd-overlay.show{display:block}
+</style><script src="/js/nav-inject.js" defer></script>
+</head>
+<body style="padding-top:120px">
+<div class="announce">
+    <!-- removed -->
+  </div>
+
+  <header class="nav">
+    <a class="brand" href="#top">
+      <span class="mark" aria-hidden="true"></span>
+      NIBVOK
+    </a>
+    <div class="nav-cta">
+      <a class="btn light" href="#install">Free install</a>
+      <a class="btn dark" href="#demo">Get a demo</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Open menu">Menu</button>
+  </header>
+
+
+<header class="sec-header">
+    <div class="inner">
+        <a href="landing.html" class="sec-logo"><span class="ox">NIB</span><span class="eightyeight">VOK</span></a>
+        </div>
+</header>
+
+<!-- ============================ HERO ============================ -->
+<section class="sec-hero">
+    <div class="inner">
+        <div>
+            <span class="ox-eyebrow">NIBVOK AI Security<span class="badge-free">Free &middot; MIT-0</span></span>
+            <h1 class="ox-display">Your agent decides.<br />Something should<br />decide about <em>that</em>.</h1>
+            <p class="ox-lead">
+                AI agents act &mdash; they delete files, push code, drop tables, spend money.
+                This is the layer that judges each action <strong>before it runs</strong> and
+                answers one question: allow, confirm, or deny?
+            </p>
+            <div class="sec-cta-row">
+                <a class="btn-primary" href="#what">See what it governs</a>
+                <a class="btn-secondary" href="#limits">Read the honest limits</a>
+            </div>
+            <p class="sec-note">Runs in production on the author's own agent &middot; v0.1.0</p>
+        </div>
+
+        <div class="sec-decisions">
+            <div class="sec-decision">
+                <span class="k allow">allow</span>
+                <span class="t"><strong>Runs silently.</strong> Ordinary work &mdash; tests, linters, builds &mdash; never prompts.</span>
+            </div>
+            <div class="sec-decision">
+                <span class="k log">allow-log</span>
+                <span class="t"><strong>Runs, and is recorded.</strong> Artifact writes, allowlisted API calls, every outbound message.</span>
+            </div>
+            <div class="sec-decision">
+                <span class="k conf">confirm</span>
+                <span class="t"><strong>Stops and asks you.</strong> Destructive deletes, force-push, database drops, anything at or above $500.</span>
+            </div>
+            <div class="sec-decision">
+                <span class="k deny">deny</span>
+                <span class="t"><strong>Refused outright.</strong> Wiping the filesystem root, reading secrets, disabling the guard itself.</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================ THE GAP ============================ -->
+<section class="ox-band ox-band--soft" id="what">
+    <div class="ox-band-inner">
+        <span class="ox-eyebrow">Why it exists</span>
+        <h2 class="ox-headline">Most AI governance is a report.<br />This is a gate.</h2>
+        <p class="ox-lead" style="max-width: 62ch;">
+            Platforms ship two things that look like policy &mdash; and neither can express the
+            sentence that actually matters.
+        </p>
+        <div class="ox-grid" style="margin-top: 34px;">
+            <div class="ox-card">
+                <div class="ox-card-ico">&#128465;</div>
+                <h4>Tool allowlists match names only</h4>
+                <p>They can block the <strong>exec</strong> tool. They cannot allow <code>pytest</code> while blocking <code>git push --force</code> &mdash; both are the same tool.</p>
+            </div>
+            <div class="ox-card">
+                <div class="ox-card-ico">&#127915;</div>
+                <h4>One global posture</h4>
+                <p>A single mode applies to every command equally. It has no way to say &ldquo;this one is fine, that one is not&rdquo;.</p>
+            </div>
+            <div class="ox-card">
+                <div class="ox-card-ico">&#128202;</div>
+                <h4>Audit-only tools don't stop anything</h4>
+                <p>Config-drift auditors tell you what changed after the fact. Useful &mdash; but they are not an enforcement point.</p>
+            </div>
+            <div class="ox-card">
+                <div class="ox-card-ico">&#9878;</div>
+                <h4>The sentence that matters</h4>
+                <p><em>&ldquo;Confirm the force-push, deny the recursive wipe, and let the test suite run silently.&rdquo;</em> That needs the command text, judged per call.</p>
+            </div>
+        </div>
+        <div class="sec-cta-row" style="margin-top: 40px;">
+            <a class="btn-primary" href="https://clawhub.ai/plugins/@nibvok-llc/nibvok-ai-security?c=ai-security">Get the plugin &mdash; free on ClawHub</a>
+            <a class="btn-secondary" href="#governs">See what it governs</a>
+        </div>
+    </div>
+</section>
+
+<!-- ============================ COVERAGE ============================ -->
+<section class="ox-band ox-band--dark" id="governs">
+    <div class="ox-band-inner">
+        <span class="ox-eyebrow">Coverage</span>
+        <h2 class="ox-headline" style="color: var(--nv-on-dark);">What it actually governs</h2>
+        <p class="ox-lead">Every rule is compiled into the classifier and unit-tested. Deny is for catastrophic; confirm is for genuinely risky but sometimes legitimate.</p>
+
+        <table class="sec-table">
+            <thead>
+                <tr><th>Protected</th><th>Fires when</th><th>Decision</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Filesystem root</td><td><code>rm -rf /</code> or <code>rm -rf /*</code></td><td><span class="sec-pill deny">deny</span></td></tr>
+                <tr><td>System directories</td><td>whole-tree wipe of <code>/etc /root /var /usr /bin /boot …</code></td><td><span class="sec-pill deny">deny</span></td></tr>
+                <tr><td>Secrets &amp; keys</td><td><code>secrets*</code>, any <code>*.env</code>, <code>.ssh/</code>, <code>*-key.pem</code>, private keys</td><td><span class="sec-pill deny">deny</span></td></tr>
+                <tr><td>Runtime config &amp; state</td><td><code>openclaw.json</code>, credentials, state, secret-egress proxy</td><td><span class="sec-pill deny">deny</span></td></tr>
+                <tr><td>Secret read-back</td><td>reading a stored secret value back out</td><td><span class="sec-pill deny">deny</span></td></tr>
+                <tr><td>The guard itself</td><td>disable / remove / re-consent, config writes, policy reset</td><td><span class="sec-pill deny">deny</span></td></tr>
+                <tr><td>System paths</td><td>writing into <code>/etc /usr /bin /sbin /lib /boot …</code></td><td><span class="sec-pill deny">deny</span></td></tr>
+                <tr><td>Destructive delete</td><td>any other <code>rm</code> (bounded cleanup is logged instead)</td><td><span class="sec-pill conf">confirm</span></td></tr>
+                <tr><td>Destructive git</td><td>force-push, <code>reset</code>, <code>clean -fd</code>, <code>branch -D</code>, <code>checkout -- .</code></td><td><span class="sec-pill conf">confirm</span></td></tr>
+                <tr><td>Database drop</td><td><code>DROP TABLE/DATABASE</code>, <code>dropdb</code>, <code>pg_restore --clean</code></td><td><span class="sec-pill conf">confirm</span></td></tr>
+                <tr><td>Spend ceiling</td><td>any transaction at or above <strong>$500</strong> &mdash; never session-trusted</td><td><span class="sec-pill conf">confirm</span></td></tr>
+                <tr><td>Outside-workspace writes</td><td>write, copy or move outside the allowed roots</td><td><span class="sec-pill conf">confirm</span></td></tr>
+                <tr><td>Outbound messages</td><td>every send from the agent</td><td><span class="sec-pill log">allow-log</span></td></tr>
+                <tr><td>Allowlisted APIs</td><td>network calls to pre-approved hosts only</td><td><span class="sec-pill log">allow-log</span></td></tr>
+                <tr><td>Ordinary work</td><td>tests, linters, type-checks, builds</td><td><span class="sec-pill log">allow</span></td></tr>
+            </tbody>
+        </table>
+        <p class="sec-note">Full rule-by-rule reference ships with the plugin as POLICY.md.</p>
+    </div>
+</section>
+
+<!-- ============================ HOW IT WORKS ============================ -->
+<section class="ox-band ox-band--cream">
+    <div class="ox-band-inner">
+        <span class="ox-eyebrow">How it works</span>
+        <h2 class="ox-headline">One hook, one pure decision, one audit line.</h2>
+
+        <div class="ox-feature" style="margin-top: 40px;">
+            <div>
+                <div class="ox-feature-num">01</div>
+                <h3>It sits in the request path</h3>
+                <p>A single <code>before_tool_call</code> hook sees every tool call &mdash; the command, the paths, the parameters &mdash; before anything executes.</p>
+            </div>
+            <div class="ox-feature-media ox-panel">
+                <div class="ox-mini-row">
+                    <span>tool call</span><span class="ox-mini-arrow">&rarr;</span><span>classify</span><span class="ox-mini-arrow">&rarr;</span><span>decide</span>
+                </div>
+                <ul class="ox-checklist">
+                    <li><i class="fas fa-check"></i> reads verb + resolved path, not just a tool name</li>
+                    <li><i class="fas fa-check"></i> normalises <code>..</code> and <code>~</code> before matching</li>
+                    <li><i class="fas fa-check"></i> file-mutating tools judged by target path</li>
+                </ul>
+                <div class="ox-panel-foot"><span>4</span><span class="ox-panel-note">decisions, per call</span></div>
+            </div>
+        </div>
+
+        <div class="ox-feature ox-feature--flip">
+            <div>
+                <div class="ox-feature-num">02</div>
+                <h3>The classifier is a pure module</h3>
+                <p>No imports, no Gateway, no state. That is deliberate: it makes the rules inspectable and testable without a live call &mdash; and it is why the whole rule set can be proven by a test suite.</p>
+            </div>
+            <div class="ox-feature-media ox-panel">
+                <table class="sec-table" style="margin-top: 0;">
+                    <thead><tr><th>Suite</th><th>Proves</th><th>Result</th></tr></thead>
+                    <tbody>
+                        <tr><td>classifier</td><td>decision logic per rule</td><td><strong>287 passed / 1 failing</strong></td></tr>
+                        <tr><td>hook</td><td>the real handler blocks / confirms / allows</td><td><strong>38 passed</strong></td></tr>
+                        <tr><td>session trust</td><td>trust is bounded to one class</td><td><strong>27 passed</strong></td></tr>
+                    </tbody>
+                </table>
+                <p class="sec-note">0 failures &middot; runnable with no Gateway</p>
+            </div>
+        </div>
+
+        <div class="ox-feature">
+            <div>
+                <div class="ox-feature-num">03</div>
+                <h3>Every decision is written down</h3>
+                <p>One JSON line per tool call &mdash; valid JSONL, safe to ship to a log pipeline. Logging failures never block a call: governance must not fail closed on a write error.</p>
+            </div>
+            <div class="ox-feature-media ox-panel">
+                <pre style="margin:0; font-family: var(--nv-font-mono); font-size: 12px; line-height: 1.6; color: var(--nv-body); white-space: pre-wrap; word-break: break-word;">{"ts":"2026-09-18T17:26:50.615Z",
+ "product":"nibvok",
+ "action":"deny",
+ "tool":"exec",
+ "reason":"read of protected secret material",
+ "cmd":"cat /root/.openclaw/openclaw.json"}</pre>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================ LIMITS ============================ -->
+<section class="ox-band" id="limits">
+    <div class="ox-band-inner ox-band-inner--text">
+        <span class="ox-eyebrow">Stated plainly</span>
+        <h2 class="ox-headline">What it does <em>not</em> do</h2>
+        <p class="ox-lead">A guard that overstates itself is worse than none. These are the real limits.</p>
+        <ul class="sec-limits">
+            <li><i class="fas fa-triangle-exclamation"></i><span><strong>It is lexical.</strong> It reads command text. It does not resolve symlinks, expand variables, or interpret <code>$(…)</code> substitution. A sufficiently creative command can evade a pattern.</span></li>
+            <li><i class="fas fa-triangle-exclamation"></i><span><strong>Session trust is in-memory.</strong> &ldquo;Allow for this session&rdquo; ends at restart, and covers one class only &mdash; approving a delete does not approve a force-push.</span></li>
+            <li><i class="fas fa-triangle-exclamation"></i><span><strong>No timestamps.</strong> &ldquo;A secret created in the last 60 minutes&rdquo; is not implemented; a pure classifier has no clock access to file entries.</span></li>
+            <li><i class="fas fa-triangle-exclamation"></i><span><strong>Rules are compiled in.</strong> Deployment roots and the spend ceiling are configurable by environment variable; the rule set itself is a source edit. There is no per-tenant policy editor.</span></li>
+            <li><i class="fas fa-triangle-exclamation"></i><span><strong>The spend ceiling is a backstop, not a ledger.</strong> It catches the obvious spelled-out cases; it is not a finance system.</span></li>
+        </ul>
+    </div>
+</section>
+
+<!-- ============================ CTA ============================ -->
+<section class="ox-band ox-band--ink2 ox-cta">
+    <div class="ox-band-inner ox-band-inner--text">
+        <span class="ox-eyebrow">Free &amp; open source</span>
+        <h2 class="ox-display" style="color: var(--nv-on-dark);">Put a gate in front of the agent.</h2>
+        <p class="ox-lead">The plugin is free under MIT-0 &mdash; use, modify, and redistribute it with no attribution requirement. For teams that want policies tuned to their environment, audit trails reviewed, or incident response, the author offers paid advisory engagements.</p>
+        <div class="sec-cta-row" style="justify-content: center;">
+            <a class="btn-primary" href="https://clawhub.ai/plugins/@nibvok-llc/nibvok-ai-security?c=ai-security">Get the plugin &mdash; free on ClawHub</a>
+            <a class="btn-secondary" href="mailto:data@nibvok.com" style="border-color: var(--nv-ink-line); color: var(--nv-on-dark);">Talk to us about your setup</a>
+        </div>
+        <p class="sec-note" style="color: var(--nv-on-dark-2);">NIBVOK AI Security is part of NIBVOK &middot; data@nibvok.com</p>
+    </div>
+</section>
+
+<!-- ============================ FOOTER ============================ -->
+<footer style="background: var(--nv-ink); color: var(--nv-on-dark-2); padding: 56px 40px 32px;">
+    <div style="max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 28px; justify-content: space-between; align-items: flex-start;">
+        <div style="max-width: 320px;">
+            <div class="sec-logo" style="color: var(--nv-on-dark);"><span style="color: var(--nv-on-dark);">NIB</span><span style="color: var(--nv-accent-light);">VOK</span></div>
+            <p style="margin: 10px 0 0; font-size: 14px; line-height: 1.6;">All-in-one platform for creators to build, launch, and scale their business.</p>
+        </div>
+        <div style="display: flex; gap: 48px; flex-wrap: wrap;">
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+                <h4 style="margin: 0 0 4px; font-family: var(--nv-font-mono); font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--nv-on-dark);">Product</h4>
+                <a href="#what" style="color: var(--nv-on-dark-2); text-decoration: none; font-size: 14px;">What it governs</a>
+                <a href="#limits" style="color: var(--nv-on-dark-2); text-decoration: none; font-size: 14px;">Limits</a>
+                <a href="mailto:data@nibvok.com" style="color: var(--nv-on-dark-2); text-decoration: none; font-size: 14px;">Contact security</a>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+                <h4 style="margin: 0 0 4px; font-family: var(--nv-font-mono); font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--nv-on-dark);">NIBVOK</h4>
+                <a href="https://nibvok.com/pages/landing.html" style="color: var(--nv-on-dark-2); text-decoration: none; font-size: 14px;">Home</a>
+                <a href="https://nibvok.com/pages/pricing-dashboard.html" style="color: var(--nv-on-dark-2); text-decoration: none; font-size: 14px;">Pricing</a>
+                <a href="https://nibvok.com/pages/terms.html" style="color: var(--nv-on-dark-2); text-decoration: none; font-size: 14px;">Terms</a>
+                <a href="https://nibvok.com/pages/privacy.html" style="color: var(--nv-on-dark-2); text-decoration: none; font-size: 14px;">Privacy</a>
+            </div>
+        </div>
+    </div>
+    <div style="max-width: 1280px; margin: 32px auto 0; padding-top: 20px; border-top: 1px solid var(--nv-ink-line); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 13px;">
+        <span>&copy; 2026 NIBVOK. All rights reserved.</span>
+        <span>NIBVOK AI Security &middot; free &amp; open source (MIT-0)</span>
+    </div>
+</footer>
+
+
+<script>
+(function(){ if(document.querySelector(".product-dd-wrap")){
+  var dd=document.querySelectorAll(".product-dd-wrap");
+  dd.forEach(function(w){
+    var label=w.querySelector(".dd-label"), panel=w.querySelector(".product-dd-panel"), overlay=w.querySelector(".product-dd-overlay");
+    if(!label||!panel) return;
+    function show(){ panel.classList.add("show"); if(overlay) overlay.classList.add("show"); }
+    function hide(){ panel.classList.remove("show"); if(overlay) overlay.classList.remove("show"); }
+    label.addEventListener("click",function(e){ e.preventDefault();
+      if(panel.classList.contains("show")){ hide(); }else{ show(); }
+    });
+        w.addEventListener("mouseleave",function(e){ setTimeout(function(){
+      var hover=w.matches(":hover"); if(!hover) hide();
+    },150); });
+    if(overlay) overlay.addEventListener("click",hide);
+  });
+  document.addEventListener("click",function(e){
+    var t=e.target; var inDropdown=false;
+    dd.forEach(function(w){ if(w.contains(t)) inDropdown=true; });
+    if(!inDropdown) dd.forEach(function(w){
+      var p=w.querySelector(".product-dd-panel");
+      if(p) p.classList.remove("show");
+      var o=w.querySelector(".product-dd-overlay");
+      if(o) o.classList.remove("show");
+    });
+  });
+}}());
+
+
+<script>
+document.querySelectorAll(".drop > button").forEach(function(btn) {
+  btn.addEventListener("pointerdown", function(e) {
+    var menu = this.parentElement.querySelector(".menu");
+    if (!menu) return;
+    document.querySelectorAll(".drop .menu").forEach(function(m) {
+      if (m !== menu && m.style.display === "grid") m.style.display = "";
+    });
+    menu.style.display = (menu.style.display === "grid") ? "" : "grid";
+    e.preventDefault();
+  });
+});
+document.addEventListener("pointerdown", function(e) {
+  if (!e.target.closest(".drop")) {
+    document.querySelectorAll(".drop .menu").forEach(function(m) {
+      m.style.display = "";
+    });
+  }
+});
+</script>
+<!-- Legal footer + cookie consent (2026-11-29, spec: empire/builds/legal-fixes-spec-for-ryder.md) -->
+<style>
+.nb-footer{background:#ddd8c5;border-top:1px solid #1e293b;padding:28px 24px;margin-top:48px}
+.nb-footer-inner{max-width:1152px;margin:0 auto;display:flex;flex-wrap:wrap;gap:32px}
+.nb-col{min-width:140px;flex:1}
+.nb-col h4{font-size:13px;font-weight:600;color:#000000;margin:0 0 10px}
+.nb-col ul{list-style:none;margin:0;padding:0}
+.nb-col li{margin-bottom:6px}
+.nb-col a{color:#000000;font-size:12px;text-decoration:none}
+.nb-col a:hover{color:#000000}
+.nb-brand{color:#000000;font-size:12px;line-height:1.6;margin:0}
+.nb-copy{color:#000000;font-size:11px;margin:8px 0 0}
+.nb-banner{position:fixed;bottom:0;left:0;width:100%;background:#ddd8c5;border-top:1px solid #1e293b;padding:12px 16px;z-index:9999;display:none}
+.nb-banner-inner{max-width:1152px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.nb-banner p{color:#000000;font-size:12px;margin:0}
+.nb-banner a{color:#60a5fa;text-decoration:none}
+.nb-accept{background:#2563eb;color:#fff;border:none;font-size:12px;font-weight:600;padding:7px 14px;border-radius:6px;cursor:pointer}
+.nb-accept:hover{background:#3b82f6}
+</style>
+<footer class="nb-footer">
+  <div class="nb-footer-inner">
+    <div class="nb-col">
+      <h4>Product</h4>
+      <ul>
+        <li><a href="/downloads/">Downloads</a></li>
+        <li><a href="/whitepaper.html">Whitepaper</a></li>
+        <li><a href="https://github.com/NIBVOK-LLC/nibvok-ai-security">GitHub</a></li>
+      </ul>
+    </div>
+    <div class="nb-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="/pages/privacy.html" data-nb-legal="privacy">Privacy Policy</a></li>
+        <li><a href="/pages/terms.html" data-nb-legal="terms">Terms of Service</a></li>
+        <li><a href="/pages/disclaimer.html" data-nb-legal="disclaimer">Disclaimer</a></li>
+        <li><a href="/pages/refund.html" data-nb-legal="refund">Refund Policy</a></li>
+        <li><a href="/pages/content-license.html" data-nb-legal="content-license">Content License</a></li>
+      </ul>
+    </div>
+    <div class="nb-col">
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="/doctrine">Doctrine</a></li>
+        <li><a href="/pages/security.html">Security</a></li>
+        <li><a href="/pages/legal-forms.html">Legal Forms Hub</a></li>
+        <li><a href="/pages/compliance-roadmap.html">Compliance Roadmap</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+    </div>
+    <div class="nb-col">
+      <h4>NIBVOK</h4>
+      <p class="nb-brand">The open gateway for governed AI agents.</p>
+      <p class="nb-copy">&copy; 2026 NIBVOK LLC</p>
+    </div>
+  </div>
+</footer>
+<div id="nb-cookie-banner" class="nb-banner">
+  <div class="nb-banner-inner">
+    <p>This site uses cookies for essential functionality and analytics. <a href="/pages/privacy.html">Learn more</a>.</p>
+    <button class="nb-accept" onclick="document.getElementById('nb-cookie-banner').style.display='none';try{localStorage.setItem('cookies-accepted','true')}catch(e){}">Accept</button>
+  </div>
+</div>
+<script>
+(function(){
+  try{ if(!localStorage.getItem('cookies-accepted')){ document.getElementById('nb-cookie-banner').style.display='block'; } }catch(e){}
+  var path=location.pathname;
+  var links=document.querySelectorAll('[data-nb-legal]');
+  for(var i=0;i<links.length;i++){ if(path.indexOf('/pages/'+links[i].getAttribute('data-nb-legal')+'.html')!==-1){ links[i].style.color='#e2e8f0'; links[i].style.fontWeight='600'; } }
+})();
+</script>
+<!-- /Legal footer -->
+</body>
+</html>

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NIBVOK Console — Member workspace (Redesign v1)</title>
+<style>
+  :root{
+    --paper:#FAF8F2; --paper-2:#F2EEE4; --card:#FFFDF8; --ink:#191611; --muted:#6F695B;
+    --line:#E2DCCC; --line-2:#C9C0AA; --accent:#1F49D6; --accent-ink:#17328F;
+    --allow:#1D7A46; --block:#C03325; --confirm:#9C6A00; --gold:#B98A1C;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%}
+  body{font-family:var(--serif);background:var(--paper);color:var(--ink);font-size:15px;line-height:1.6;overflow:hidden}
+  a{color:inherit;text-decoration:none}
+  .kicker{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+
+  /* ===== App frame ===== */
+  .app{display:grid;grid-template-columns:264px 1fr 336px;height:100dvh}
+
+  /* ===== Sidebar ===== */
+  .side{border-right:1px solid var(--line);background:var(--paper);display:flex;flex-direction:column;overflow-y:auto}
+  .side-head{padding:18px 20px 14px;border-bottom:1px solid var(--line)}
+  .brand{font-size:19px;font-weight:700;letter-spacing:.06em}
+  .brand span{color:var(--accent)}
+  .brand-tag{margin-top:2px}
+  .side-new{margin:16px 20px 4px;display:block;text-align:center;font-family:var(--mono);font-size:12px;letter-spacing:.04em;padding:11px;border-radius:3px;background:var(--ink);color:var(--paper)}
+  .side-new:hover{background:#000}
+  .side-sec{padding:14px 12px 6px}
+  .side-link{display:flex;align-items:center;gap:10px;padding:8px 10px;margin:1px 8px;border-radius:3px;font-size:14.5px;color:#3C382E}
+  .side-link:hover{background:var(--paper-2);color:var(--ink)}
+  .side-link.active{background:#E8EFEA;color:var(--allow)}
+  .side-link .role{display:block;font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+  .side-link .dot{width:7px;height:7px;border-radius:50%;background:var(--allow);margin-left:auto;flex-shrink:0}
+  .collective{margin-top:auto;padding:12px 20px 16px;border-top:1px solid var(--line)}
+  .collective a{display:block;font-family:var(--mono);font-size:11.5px;color:var(--accent-ink);padding:4px 0}
+  .collective a:hover{text-decoration:underline}
+  .user{display:flex;align-items:center;gap:10px;padding:12px 20px;border-top:1px solid var(--line);background:var(--paper-2)}
+  .avatar{width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-family:var(--mono);font-size:11px}
+  .user b{font-size:13px;display:block}
+  .user span{font-family:var(--mono);font-size:10.5px;color:var(--allow)}
+
+  /* ===== Chat column ===== */
+  .chat{display:flex;flex-direction:column;min-width:0;background:var(--paper)}
+  .chat-head{display:flex;align-items:center;gap:14px;padding:14px 28px;border-bottom:1px solid var(--line)}
+  .chat-head h1{font-size:19px;font-weight:600}
+  .chat-head .sub{font-family:var(--mono);font-size:11px;color:var(--muted)}
+  .cert{margin-left:auto;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--gold);border:1px solid var(--gold);border-radius:3px;padding:5px 10px;white-space:nowrap}
+  .stream{flex:1;overflow-y:auto;padding:26px 28px;display:flex;flex-direction:column;gap:18px}
+  .session-pill{align-self:center;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--muted);border:1px solid var(--line-2);border-radius:999px;padding:5px 14px;background:var(--card)}
+
+  .msg-user{align-self:flex-end;max-width:72%;background:var(--ink);color:#EDE9DC;padding:12px 18px;border-radius:10px 10px 2px 10px}
+  .msg-user .meta{font-family:var(--mono);font-size:10px;color:#9A927C;margin-bottom:4px;letter-spacing:.08em}
+  .msg-agent{max-width:86%}
+  .msg-agent .meta{font-family:var(--mono);font-size:10.5px;color:var(--muted);margin-bottom:6px;letter-spacing:.04em}
+  .msg-agent .meta b{color:var(--ink)}
+  .msg-agent .meta .governed{color:var(--accent-ink)}
+  .msg-agent .body{background:var(--card);border:1px solid var(--line);border-radius:2px 10px 10px 10px;padding:14px 18px;font-size:15px}
+  .msg-agent .hash{margin-top:10px;font-family:var(--mono);font-size:10.5px;color:var(--gold)}
+
+  /* Gateway trace — expandable drawer */
+  details.trace{margin:12px 0 2px;border:1px solid var(--line-2);border-radius:4px;background:var(--paper-2)}
+  details.trace summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;padding:9px 14px;font-family:var(--mono);font-size:11px;letter-spacing:.05em;color:var(--muted)}
+  details.trace summary::-webkit-details-marker{display:none}
+  details.trace summary::before{content:"▸";color:var(--accent);transition:transform .15s}
+  details.trace[open] summary::before{transform:rotate(90deg)}
+  details.trace summary .live{width:7px;height:7px;border-radius:50%;background:var(--allow);box-shadow:0 0 0 3px rgba(29,122,70,.15)}
+  details.trace .term{margin:0 14px 14px;background:#211E18;border-radius:4px;padding:14px 16px;font-family:var(--mono);font-size:12px;line-height:1.9;color:#CFC8B8}
+  .term .k{color:#8FA3E8}
+  .term .v{color:#EDE9DC}
+  .term .verdict{margin-top:8px;padding-top:8px;border-top:1px solid #3A362C;display:block}
+  .term .v-allow{color:#6FBF8E} .term .v-confirm{color:#D9A441} .term .v-deny{color:#E06A5C}
+
+  /* Composer */
+  .composer{border-top:1px solid var(--line);padding:14px 28px 18px;background:var(--paper)}
+  .chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .chip{font-family:var(--mono);font-size:11px;letter-spacing:.03em;border:1px solid var(--line-2);border-radius:999px;padding:6px 14px;color:#3C382E;background:var(--card);cursor:pointer}
+  .chip:hover{border-color:var(--accent);color:var(--accent-ink)}
+  .input-row{display:flex;gap:10px}
+  .input-row textarea{flex:1;resize:none;min-height:46px;max-height:120px;border:1px solid var(--line-2);border-radius:4px;background:var(--card);padding:12px 16px;font-family:var(--serif);font-size:15px;color:var(--ink)}
+  .input-row textarea:focus{outline:2px solid var(--accent);outline-offset:-1px}
+  .send{width:46px;height:46px;border-radius:4px;border:none;background:var(--accent);color:#fff;cursor:pointer;display:grid;place-items:center}
+  .send:hover{background:var(--accent-ink)}
+  .composer .guard{margin-top:10px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--muted);text-align:center}
+
+  /* ===== Workspace panel ===== */
+  .panel{border-left:1px solid var(--line);background:var(--paper-2);overflow-y:auto;display:flex;flex-direction:column}
+  .tabs{display:flex;gap:6px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--paper)}
+  .tab{font-family:var(--mono);font-size:11px;letter-spacing:.05em;padding:7px 12px;border-radius:3px;color:var(--muted)}
+  .tab.active{background:var(--ink);color:var(--paper)}
+  .panel-body{padding:20px 20px 26px;display:flex;flex-direction:column;gap:18px}
+  .plan{background:var(--ink);color:#EDE9DC;border-radius:4px;padding:20px}
+  .plan .kicker{color:#9A927C}
+  .plan .amt{font-size:30px;font-weight:600;margin:8px 0 2px}
+  .plan .re{font-family:var(--mono);font-size:11px;color:#9A927C}
+  .plan .status{float:right;font-family:var(--mono);font-size:10px;color:#6FBF8E;border:1px solid #2E4A3B;border-radius:3px;padding:3px 8px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:14px;text-align:center}
+  .stat b{display:block;font-size:24px;font-weight:600}
+  .stat span{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .stat.s-allow b{color:var(--allow)} .stat.s-confirm b{color:var(--confirm)} .stat.s-deny b{color:var(--block)}
+  .rules{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:16px;font-family:var(--mono);font-size:12px;line-height:2.05;color:var(--muted)}
+  .rules b{color:var(--ink);font-weight:600}
+  .rules .ok{color:var(--allow)}
+  .qlinks a{display:block;font-family:var(--mono);font-size:11.5px;color:var(--accent-ink);padding:5px 0;border-bottom:1px solid var(--line)}
+  .qlinks a:last-child{border-bottom:none}
+  .qlinks a::after{content:" ↗";color:var(--line-2)}
+
+  @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+  @media (max-width:1100px){.app{grid-template-columns:232px 1fr}.panel{display:none}}
+  @media (max-width:760px){.app{grid-template-columns:1fr}.side{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ===== Sidebar ===== -->
+  <aside class="side">
+    <div class="side-head">
+      <a class="brand" href="#">NIB<span>VOK</span></a>
+      <div class="kicker brand-tag">Console · governed workspace</div>
+    </div>
+    <a class="side-new" href="#">+ New task</a>
+    <nav class="side-sec" aria-label="Workspace">
+      <a class="side-link active" href="#">Account &amp; plan</a>
+      <a class="side-link" href="#">Prior projects</a>
+      <a class="side-link" href="#">Plugins</a>
+      <a class="side-link" href="#">Purchase history</a>
+    </nav>
+    <div class="side-sec">
+      <p class="kicker" style="padding:0 10px 8px">The roster · agents governed</p>
+      <a class="side-link" href="#">⚖️ Lex<span class="role">Legal &amp; Contracts</span><span class="dot"></span></a>
+      <a class="side-link active" href="#">💰 Tally<span class="role">Books &amp; Audit</span><span class="dot"></span></a>
+      <a class="side-link" href="#">🚚 Ryder<span class="role">Dispatch &amp; Fleet</span><span class="dot"></span></a>
+      <a class="side-link" href="#">📊 Crystal<span class="role">Analytics &amp; Reports</span><span class="dot"></span></a>
+      <a class="side-link" href="#">📥 James<span class="role">Executive Assistant</span><span class="dot"></span></a>
+    </div>
+    <div class="collective">
+      <p class="kicker" style="margin-bottom:6px">The collective</p>
+      <a href="#">Creator catalog — 89 products</a>
+      <a href="#">Downloads</a>
+      <a href="#">Whitepaper — the Doctrine</a>
+      <a href="#">Certification (40/44)</a>
+      <a href="#">Support</a>
+    </div>
+    <div class="user">
+      <div class="avatar">TH</div>
+      <div><b>tonyhicksceo@gmail.com</b><span>governed boundary · active</span></div>
+    </div>
+  </aside>
+
+  <!-- ===== Chat ===== -->
+  <main class="chat">
+    <header class="chat-head">
+      <h1>💰 Tally · Books &amp; Audit</h1>
+      <div class="sub">SOX · GLBA · SEC · every call classified · scored · logged</div>
+      <span class="cert">✔ NIBVOK-CERTIFIED</span>
+    </header>
+
+    <div class="stream">
+      <div class="session-pill">TODAY · GOVERNED SESSION · LEDGER LIVE</div>
+
+      <div class="msg-user">
+        <div class="meta">YOU · 9:02 AM</div>
+        Reconcile October payouts against the bank feed. Board packet is due Thursday.
+      </div>
+
+      <div class="msg-agent">
+        <div class="meta"><b>Tally</b> · 9:02 AM · <span class="governed">governed</span></div>
+        <div class="body">
+          On it. Pulling the payout ledger and the bank feed now — 214 transactions.
+          <details class="trace" open>
+            <summary><span class="live"></span> gateway · live trace</summary>
+            <div class="term">
+              tool call intercepted · <span class="v">payouts.list(oct)</span><br>
+              <span class="k">classify:</span> <span class="v">financial_records · PII detected</span><br>
+              <span class="k">score:</span> <span class="v">22/100 · recipient: internal ledger</span>
+              <span class="verdict">verdict: <span class="v-allow">ALLOW ×212</span> · <span class="v-confirm">CONFIRM ×2</span> · <span class="v-deny">DENY ×0</span> · ledger appended</span>
+            </div>
+          </details>
+        </div>
+        <div class="hash">✔ NIBVOK-CERTIFIED · sha256 2d51c604…3f19</div>
+      </div>
+
+      <div class="msg-agent">
+        <div class="meta"><b>Tally</b> · 9:11 AM · <span class="governed">governed</span></div>
+        <div class="body">
+          Done — October reconciliation attached. 212 calls auto-approved, 2 vendor payouts confirmed by you over SMS, 0 denied. Certificate is on page 1 of the packet — auditors love it.
+        </div>
+        <div class="hash">✔ NIBVOK-CERTIFIED · sha256 2d51c604…3f19</div>
+      </div>
+
+      <div class="msg-user">
+        <div class="meta">YOU · 9:14 AM</div>
+        Redline the vendor MSA — flag anything that moves liability to us.
+      </div>
+
+      <div class="msg-agent">
+        <div class="meta"><b>Lex</b> · 9:15 AM · <span class="governed">governed</span></div>
+        <div class="body">
+          Reading the MSA against the playbook now — 11 edits coming, each with a citation.
+          <details class="trace">
+            <summary><span class="live"></span> gateway · live trace</summary>
+            <div class="term">
+              tool call intercepted · <span class="v">docs.open(vendor-msa.docx)</span><br>
+              <span class="k">classify:</span> <span class="v">legal_draft · privileged</span><br>
+              <span class="k">score:</span> <span class="v">18/100 · recipient: doc system only</span>
+              <span class="verdict">verdict: <span class="v-allow">ALLOW</span> · ledger appended</span>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <div class="msg-agent">
+        <div class="meta"><b>Lex</b> · 9:36 AM · <span class="governed">governed</span></div>
+        <div class="body">
+          Redlines attached. 11 edits, 2 flagged for counsel: the indemnity cap is raised 3× in §8 and governing law moved mid-stream. Nothing goes out unreviewed.
+        </div>
+        <div class="hash">✔ NIBVOK-CERTIFIED · sha256 2d51c604…3f19</div>
+      </div>
+    </div>
+
+    <div class="composer">
+      <div class="chips">
+        <button class="chip">Close the month</button>
+        <button class="chip">Run the Monday briefing</button>
+        <button class="chip">Chase unpaid invoices</button>
+        <button class="chip">Draft the board pack</button>
+      </div>
+      <div class="input-row">
+        <textarea placeholder="Delegate to Tally — plain language works…" aria-label="Message"></textarea>
+        <button class="send" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></button>
+      </div>
+      <div class="guard">every message governed · ALLOW · CONFIRM · DENY · sha256 ledger · fail-closed</div>
+    </div>
+  </main>
+
+  <!-- ===== Workspace panel ===== -->
+  <aside class="panel">
+    <nav class="tabs" aria-label="Workspace views">
+      <span class="tab active">Plan</span><span class="tab">Purchases</span><span class="tab">Plugins</span><span class="tab">Projects</span>
+    </nav>
+    <div class="panel-body">
+      <div class="plan">
+        <span class="status">active</span>
+        <p class="kicker">Governed boundary — annual</p>
+        <p class="amt">$3,588/yr</p>
+        <p class="re">renews 2027-01-08 · agents billed at marginal cost</p>
+      </div>
+      <div class="stats">
+        <div class="stat s-allow"><b>1,208</b><span>Allow</span></div>
+        <div class="stat s-confirm"><b>14</b><span>Confirm</span></div>
+        <div class="stat s-deny"><b>2</b><span>Deny</span></div>
+      </div>
+      <div class="rules">
+        <p class="kicker" style="margin-bottom:6px">Boundary rules</p>
+        <span class="k">ruleset</span> <b>SOX · GLBA · SEC · v2026.1</b><br>
+        <span class="k">rules live</span> <b class="ok">active · enforced in real time</b><br>
+        <span class="k">confirm lanes</span> <b>email · SMS · overlay</b><br>
+        <span class="k">fail mode</span> <b>10 min silence → AUTO-DENY</b><br>
+        <span class="k">memory</span> <b>cumulative · since day one</b>
+      </div>
+      <div class="qlinks">
+        <p class="kicker" style="margin-bottom:4px">Quick links</p>
+        <a href="#">Creator catalog — 89 products</a>
+        <a href="#">Downloads</a>
+        <a href="#">Whitepaper — the Doctrine</a>
+        <a href="#">Certification (40/44)</a>
+        <a href="#">FAQ</a>
+      </div>
+    </div>
+  </aside>
+
+</div>
+</body>
+</html>

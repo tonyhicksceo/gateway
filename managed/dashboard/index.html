@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Pro Tier — NIBVOK MCP Security</title>
+<style>
+:root {
+  --bg: #0a0c14; --surface: #111827; --border: #1e293b;
+  --text: #e2e8f0; --muted: #8899b0; --accent: #3b82f6;
+  --green: #10b981; --red: #ef4444; --amber: #f59e0b;
+  --font: system-ui, -apple-system, sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font:14px/1.6 var(--font);min-height:100vh}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:220px;background:var(--surface);border-right:1px solid var(--border);padding:20px 0}
+.sidebar h2{padding:0 20px;font-size:15px;color:var(--accent);margin-bottom:20px}
+.sidebar a{display:block;padding:10px 20px;color:var(--muted);text-decoration:none;font-size:13px}
+.sidebar a:hover,.sidebar a.active{background:rgba(59,130,246,.1);color:var(--accent)}
+.main{flex:1;padding:24px}
+.header{margin-bottom:24px}
+.header h1{font-size:20px;font-weight:600}
+.header p{color:var(--muted);font-size:13px;margin-top:4px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:20px;margin-bottom:16px}
+.card h3{font-size:14px;font-weight:600;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{text-align:left;padding:8px 12px;color:var(--muted);font-weight:500;border-bottom:1px solid var(--border)}
+td{padding:8px 12px;border-bottom:1px solid var(--border)}
+.verdict{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600}
+.verdict.allow{background:rgba(16,185,129,.15);color:var(--green)}
+.verdict.deny{background:rgba(239,68,68,.15);color:var(--red)}
+.verdict.confirm{background:rgba(245,158,11,.15);color:var(--amber)}
+.search-bar{display:flex;gap:8px;margin-bottom:16px}
+.search-bar input{flex:1;padding:8px 12px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--text);font-size:13px}
+.search-bar button{padding:8px 16px;border:none;border-radius:6px;background:var(--accent);color:#fff;font-size:13px;cursor:pointer}
+.search-bar button:hover{opacity:.9}
+.badge{display:inline-block;padding:2px 8px;border-radius:8px;font-size:10px;font-weight:600}
+.badge.active{background:rgba(16,185,129,.15);color:var(--green)}
+.badge.cancelled{background:rgba(239,68,68,.15);color:var(--red)}
+.badge.free{background:rgba(245,158,11,.15);color:var(--amber)}
+.btn{padding:8px 16px;border:none;border-radius:6px;font-size:13px;cursor:pointer}
+.btn.danger{background:var(--red);color:#fff}
+.btn.danger:hover{opacity:.9}
+.btn.secondary{background:var(--border);color:var(--text)}
+.hidden{display:none}
+#cancelConfirm{margin-top:12px;padding:16px;background:rgba(239,68,68,.1);border:1px solid var(--red);border-radius:8px}
+</style>
+</head>
+<body>
+<div class="layout">
+  <nav class="sidebar">
+    <h2>NIBVOK Pro</h2>
+    <a href="#" class="active" onclick="showTab('audit')">📋 Audit Log</a>
+    <a href="#" onclick="showTab('subscription')">💳 Subscription</a>
+    <a href="#" onclick="showTab('settings')">⚙️ Settings</a>
+  </nav>
+  <main class="main">
+    <!-- Audit Log Tab -->
+    <div id="tab-audit">
+      <div class="header">
+        <h1>Audit Log</h1>
+        <p>Every classified tool call — searchable, filterable, verifiable</p>
+      </div>
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search by tool, reason, or command..." onkeydown="if(event.key==='Enter')searchAudit()"/>
+        <button onclick="searchAudit()">Search</button>
+      </div>
+      <div class="card">
+        <div id="auditTable"><p style="color:var(--muted)">Loading...</p></div>
+      </div>
+    </div>
+    <!-- Subscription Tab -->
+    <div id="tab-subscription" class="hidden">
+      <div class="header">
+        <h1>Subscription</h1>
+        <p>Manage your plan and billing</p>
+      </div>
+      <div class="card">
+        <h3>Current Plan</h3>
+        <div id="subDetails"><p style="color:var(--muted)">Loading...</p></div>
+      </div>
+      <div class="card">
+        <h3>Cancel Subscription</h3>
+        <p style="color:var(--muted);font-size:13px;margin-bottom:12px">Instant cancellation. Your access continues until the end of the billing period.</p>
+        <button class="btn danger" onclick="showCancelConfirm()">Cancel Subscription</button>
+        <div id="cancelConfirm" class="hidden">
+          <p style="margin-bottom:12px;font-size:13px">Are you sure? This cannot be undone.</p>
+          <button class="btn danger" onclick="cancelSubscription()" style="margin-right:8px">Yes, Cancel</button>
+          <button class="btn secondary" onclick="hideCancelConfirm()">Keep Subscription</button>
+        </div>
+      </div>
+    </div>
+    <!-- Settings Tab -->
+    <div id="tab-settings" class="hidden">
+      <div class="header">
+        <h1>Settings</h1>
+        <p>API keys, team management, and integration</p>
+      </div>
+      <div class="card">
+        <h3>API Endpoint</h3>
+        <p style="color:var(--muted);font-size:13px">Use this endpoint to connect your MCP client:</p>
+        <code style="display:block;padding:12px;background:var(--bg);border-radius:6px;margin-top:8px;font-size:13px">http://localhost:8084/v1/classify</code>
+      </div>
+      <div class="card">
+        <h3>Team ID</h3>
+        <p style="color:var(--muted);font-size:13px">Your team identifier for audit log isolation:</p>
+        <code style="display:block;padding:12px;background:var(--bg);border-radius:6px;margin-top:8px;font-size:13px" id="teamDisplay">default</code>
+      </div>
+    </div>
+  </main>
+</div>
+<script>
+const API = window.location.origin;
+let teamId = localStorage.getItem('nibvok_team') || 'default';
+
+function showTab(name) {
+  document.querySelectorAll('.main > div').forEach(d => d.classList.add('hidden'));
+  document.getElementById('tab-' + name).classList.remove('hidden');
+  document.querySelectorAll('.sidebar a').forEach(a => a.classList.remove('active'));
+  document.querySelector(`.sidebar a[onclick*="'${name}'"]`).classList.add('active');
+  if (name === 'audit') loadAudit();
+  if (name === 'subscription') loadSubscription();
+}
+
+async function api(path, opts = {}) {
+  const res = await fetch(API + path, {
+    headers: { 'Content-Type': 'application/json', ...opts.headers },
+    ...opts,
+  });
+  return res.json();
+}
+
+// Audit Log
+async function loadAudit(query = '') {
+  const params = new URLSearchParams({ team: teamId, limit: '50' });
+  if (query) params.set('q', query);
+  const data = await api('/v1/audit?' + params.toString());
+  const table = document.getElementById('auditTable');
+  if (!data.entries || data.entries.length === 0) {
+    table.innerHTML = '<p style="color:var(--muted)">No audit entries yet. Make a tool call to see it here.</p>';
+    return;
+  }
+  table.innerHTML = `<table>
+    <tr><th>Time</th><th>Tool</th><th>Verdict</th><th>Reason</th><th>Latency</th></tr>
+    ${data.entries.map(e => `<tr>
+      <td style="font-size:11px;color:var(--muted)">${new Date(e.ts).toLocaleString()}</td>
+      <td><code style="font-size:11px">${e.tool}</code></td>
+      <td><span class="verdict ${e.verdict}">${e.verdict.toUpperCase()}</span></td>
+      <td style="color:var(--muted);font-size:12px">${e.reason || '-'}</td>
+      <td style="font-size:12px;color:var(--muted)">${e.latency_ms || '-'}ms</td>
+    </tr>`).join('')}
+  </table>
+  <p style="color:var(--muted);font-size:11px;margin-top:8px">${data.total} total entries</p>`;
+}
+
+async function searchAudit() {
+  const q = document.getElementById('searchInput').value;
+  await loadAudit(q);
+}
+
+// Subscription
+async function loadSubscription() {
+  const sub = await api('/v1/subscription?team=' + teamId);
+  document.getElementById('subDetails').innerHTML = `
+    <p><strong>Status:</strong> <span class="badge ${sub.status}">${sub.status}</span></p>
+    <p><strong>Plan:</strong> <span class="badge ${sub.tier}">${sub.tier}</span></p>
+    ${sub.created_at ? `<p style="color:var(--muted);font-size:12px">Since: ${new Date(sub.created_at).toLocaleDateString()}</p>` : ''}
+    ${sub.cancelled_at ? `<p style="color:var(--muted);font-size:12px">Cancelled: ${new Date(sub.cancelled_at).toLocaleDateString()}</p>` : ''}
+  `;
+  document.getElementById('teamDisplay').textContent = teamId;
+}
+
+function showCancelConfirm() { document.getElementById('cancelConfirm').classList.remove('hidden'); }
+function hideCancelConfirm() { document.getElementById('cancelConfirm').classList.add('hidden'); }
+
+async function cancelSubscription() {
+  const result = await api('/v1/subscription/cancel', {
+    method: 'POST',
+    body: JSON.stringify({ team_id: teamId }),
+  });
+  alert(result.status === 'cancelled' ? '✅ Subscription cancelled. Access continues until end of billing period.' : result.message || 'Cancellation processed');
+  loadSubscription();
+  hideCancelConfirm();
+}
+
+// Init
+loadAudit();
+</script>
+</body>
+</html>

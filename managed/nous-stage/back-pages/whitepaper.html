@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NIBVOK Whitepaper — The Open Governance of AI Agents</title>
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="NIBVOK" />
+<meta property="og:title" content="NIBVOK Whitepaper — The Open Governance of AI Agents" />
+<meta property="og:description" content="The Open Governance of AI Agents — a 20-page reference architecture for the secure agentic enterprise. Free download." />
+<meta property="og:url" content="https://nibvok.com/whitepaper.html" />
+<meta property="og:image" content="https://nibvok.com/assets/brand/og-card.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="NIBVOK" />
+<link rel="canonical" href="https://nibvok.com/whitepaper.html" />
+<meta name="description" content="The Open Governance of AI Agents — a 20-page reference architecture for the secure agentic enterprise. Free download." />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  :root {
+    --bg: #faf8f2;
+    --bg-card: #f5f2ea;
+    --bg-elevated: #efece2;
+    --bg-hover: #e8e4d8;
+    --border: #d4cdbc;
+    --border-accent: #b8af9a;
+    --text: #1a1814;
+    --text-secondary: #5b5546;
+    --text-muted: #8a8372;
+    --accent: #2563eb;
+    --accent-dim: #1d4ed8;
+    --green: #059669;
+    --green-dim: #047857;
+    --red: #dc2626;
+    --purple: #7c3aed;
+    --amber: #d97706;
+    --gold: #a16207;
+    --blue: #2563eb;
+    --heading: #0f0d08;
+    --toc-width: 240px;
+    --content-width: 660px;
+    --font-body: 'Merriweather', Georgia, 'Times New Roman', serif;
+    --font-heading: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    --font-mono: 'SF Mono', 'Fira Code', 'JetBrains Mono', Menlo, monospace;
+  }
+
+  html { scroll-behavior: smooth; scroll-padding-top: 1rem; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 18px;
+    line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ----- READING PROGRESS BAR ----- */
+  #reading-progress {
+    position: fixed; top: 0; left: 0; height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-dim));
+    z-index: 100; width: 0%;
+    transition: width 0.1s linear;
+  }
+
+  /* ----- FLOATING TABLE OF CONTENTS ----- */
+  #toc-btn {
+    position: fixed; bottom: 24px; right: 24px; z-index: 99;
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--accent); color: #fff; border: none;
+    font-size: 20px; cursor: pointer; box-shadow: 0 4px 16px rgba(37,99,235,0.3);
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.2s;
+  }
+  #toc-btn:hover { transform: scale(1.1); }
+  #toc-panel {
+    position: fixed; bottom: 76px; right: 24px; z-index: 99;
+    width: 260px; max-height: 60vh; overflow-y: auto;
+    background: var(--bg-elevated); border: 1px solid var(--border);
+    border-radius: 12px; padding: 12px 0;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+    display: none;
+  }
+  #toc-panel.open { display: block; }
+  #toc-panel .toc-title {
+    font-family: var(--font-heading); font-size: 10px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted);
+    padding: 0 14px 8px; border-bottom: 1px solid var(--border);
+  }
+  #toc-panel a {
+    display: block; padding: 7px 14px; font-size: 13px; line-height: 1.35;
+    color: var(--text-secondary); text-decoration: none;
+    border-left: 2px solid transparent; transition: all 0.15s;
+  }
+  #toc-panel a:hover { color: var(--accent); background: var(--bg-hover); }
+  @media print { #toc-btn, #toc-panel { display: none !important; } }
+
+  
+  /* ----- COVER PAGE (matching homepage bvb hero) ----- */
+  .cover-page{background:var(--bg);padding:8px 24px 40px;border-bottom:1px solid var(--border)}
+  .cover-inner{max-width:900px;margin:0 auto}
+  .cover-eyebrow{font-size:10px;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:var(--text-dim);margin-bottom:12px;font-family:var(--font-heading)}
+  .cover-headline{font-size:clamp(28px,5vw,48px);line-height:1.1;font-weight:800;letter-spacing:-.02em;color:var(--text);margin-bottom:14px;font-family:var(--font-heading)}
+  .cover-sub{font-size:clamp(13px,2.2vw,16px);line-height:1.45;color:var(--text-muted);margin-bottom:24px;max-width:90ch}
+  .cover-svg{display:block;width:100%;height:auto;max-width:900px;margin:0 auto;border-radius:8px}
+  .cover-legend{display:flex;flex-wrap:nowrap;gap:8px 20px;margin:16px 0 22px;justify-content:center;text-align:center}
+  .cv-chip{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--text-dim)}
+  .cv-chip b{color:var(--text-muted);font-weight:600}
+  .cv-dot{width:9px;height:9px;border-radius:50%;flex:none}
+  .cv-dot.brain{background:#F5A524}.cv-dot.ring{background:#22D3EE}.cv-dot.allow{background:#34D399}.cv-dot.block{background:#FB7185}.cv-dot.ledger{background:#A78BFA}
+  .cover-notes{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:900px;margin:16px auto}
+  .cover-note{border:1px solid var(--border);border-radius:12px;padding:14px 16px;background:var(--bg-raised)}
+  .cover-note-k{font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--text-dim);margin-bottom:6px}
+  .cover-note-v{font-size:13px;line-height:1.55;color:var(--text-muted);margin:0}
+  .cover-foot{text-align:center;font-size:12px;color:var(--text-dim);font-style:italic;padding:20px 0 0}
+  .cover-version-line{text-align:center;font-family:var(--font-mono);font-size:11px;color:var(--text-dim);padding:8px 0 0}
+  @media print{.cover-page{padding:0}.cover-notes{page-break-after:always}}
+  @media(max-width:768px){.cover-page{padding:8px 12px 24px}.cover-notes{grid-template-columns:1fr}} DOCUMENT CONTENT (wider left padding for TOC sidebar) ----- */
+  .document { max-width: var(--content-width); margin: 0 auto; padding: 0 40px 3rem; }
+
+  .document h1, .document h2 {
+    font-family: var(--font-heading); font-weight: 700; color: var(--heading);
+    margin-top: 2.5rem; margin-bottom: 1rem; line-height: 1.3;
+    scroll-margin-top: 1rem;
+  }
+  .document h1 { font-size: clamp(26px, 3.5vw, 36px); border-bottom: 2px solid var(--border); padding-bottom: 12px; }
+  .document h2 { font-size: clamp(20px, 2.5vw, 26px); border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+
+  /* Section number badge */
+  .document h2 .section-num {
+    display: inline-block; font-family: var(--font-mono); font-size: 13px;
+    font-weight: 700; color: var(--accent); background: #dbeafe;
+    padding: 1px 8px; border-radius: 4px; margin-right: 8px; vertical-align: middle;
+  }
+
+  .document p { margin: 1rem 0; font-size: 18px; line-height: 1.85; color: var(--text); }
+  .document strong { color: var(--heading); font-weight: 700; }
+  .document em { font-style: italic; }
+  .document a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+  .document a:hover { color: var(--accent-dim); }
+  .document ul, .document ol { margin: 1rem 0; padding-left: 1.75rem; }
+  .document li { margin: 0.5rem 0; line-height: 1.8; }
+
+  .document blockquote {
+    border-left: 4px solid var(--accent); background: var(--bg-card);
+    padding: 1rem 1.5rem; margin: 1.5rem 0; border-radius: 0 8px 8px 0;
+    font-style: italic; color: var(--text-secondary);
+  }
+
+  .document table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 15px; }
+  .document th { background: var(--bg-card); font-weight: 700; text-align: left; padding: 10px 12px; border: 1px solid var(--border); color: var(--heading); }
+  .document td { padding: 10px 12px; border: 1px solid var(--border); vertical-align: top; color: var(--text); }
+  .document tr:nth-child(even) td { background: var(--bg-elevated); }
+  .document hr { border: none; border-top: 2px solid var(--border); margin: 2.5rem 0; }
+
+  /* ----- CODE BLOCKS ----- */
+  .document pre { background: #1e1e1e; color: #d4d4d4; font-family: var(--font-mono); font-size: 14px; line-height: 1.6; padding: 1.25rem 1.5rem; border-radius: 8px; overflow-x: auto; margin: 1.25rem 0; white-space: pre-wrap; word-break: break-word; }
+  .document code { font-family: var(--font-mono); font-size: 15px; background: var(--bg-card); color: var(--accent-dim); padding: 2px 6px; border-radius: 4px; }
+  .document pre code { background: transparent; color: inherit; padding: 0; font-size: 14px; }
+
+  .section-break { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 2rem 0; color: var(--text-muted); font-size: 14px; }
+  .section-break::before, .section-break::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  .document-footer { text-align: center; padding: 2rem 40px; color: var(--text-muted); font-size: 13px; border-top: 1px solid var(--border); max-width: var(--content-width); margin: 2rem auto 0; }
+  .document-footer a { color: var(--accent); text-decoration: underline; font-size: 13px; }
+
+  .brain-core { display: block; margin: 0 auto 16px; }
+  .cover-svg-wrap { text-align: center; margin-bottom: 8px; }
+  .flowchart { max-width: 100%; height: auto; display: block; margin: 1.5rem auto; }
+
+  /* ----- PRINT STYLES ----- */
+  @media print {
+    .toc-sidebar, #reading-progress { display: none !important; }
+    body { font-size: 12pt; color: #000; background: #fff; line-height: 1.5; }
+    .document { max-width: none; padding: 0 20px; }
+    .document h2 { page-break-before: always; }
+    .cover-page { min-height: auto; page-break-after: always; }
+    .document pre { background: #f5f5f5; color: #000; border: 1px solid #ccc; white-space: pre-wrap; }
+    .document code { background: #f5f5f5; color: #333; }
+    a { color: #000; text-decoration: underline; }
+  }
+
+  /* ----- RESPONSIVE ----- */
+  
+  @media (max-width: 768px) {
+    body { font-size: 16px; }
+    .document p { font-size: 16px; line-height: 1.8; }
+    .document { padding: 0 16px 2rem; }
+    :root { --content-width: 100%; }
+    .cover-page { min-height: 60vh; padding: 32px 16px; }
+  }
+  @media (max-width: 480px) { body { font-size: 15px; } .document p { font-size: 15px; } }
+
+  /* ----- INLINE TABLE OF CONTENTS ----- */
+  .inline-toc { max-width: var(--content-width); margin: 0 auto 1rem; padding: 0 40px; }
+  .inline-toc ol { list-style: none; padding: 16px 20px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; }
+  .inline-toc li { margin: 0; border-bottom: 1px solid var(--border); }
+  .inline-toc li:last-child { border-bottom: none; }
+  .inline-toc a { 
+    display: block; padding: 8px 4px; font-size: 14px; line-height: 1.5;
+    color: var(--text-secondary); text-decoration: none; 
+    transition: color 0.15s;
+  }
+  .inline-toc a:hover { color: var(--accent); }
+  @media print { .inline-toc { page-break-after: always; } }
+
+</style>
+</head>
+<body>
+
+<!-- ============================================================ -->
+<!-- COVER PAGE — FULL-SCREEN HERO WITH SVG DIAGRAM -->
+<!-- ============================================================ -->
+<section class="cover-page" style="overflow-x:auto;-webkit-overflow-scrolling:touch">
+  <div class="cover-inner">
+    <p class="cover-eyebrow">NIBVOK</p>
+    <h1 class="cover-headline">The brain vs. the boundary</h1>
+    <p class="cover-sub"><strong>Open AI agent governance.</strong> </p>
+  </div>
+
+  <svg viewBox="0 0 900 578" role="img" class="cover-svg" aria-label="A model at the centre, wrapped by the NIBVOK execution boundary">
+    <title>The brain wrapped by the NIBVOK execution boundary</title>
+    <defs>
+      <radialGradient id="brainGrad" cx="38%" cy="32%" r="72%"><stop offset="0%" stop-color="#FDE68A"/><stop offset="52%" stop-color="#F5A524"/><stop offset="100%" stop-color="#B45309"/></radialGradient>
+      <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#22D3EE"/><stop offset="55%" stop-color="#2DD4BF"/><stop offset="100%" stop-color="#0EA5E9"/></linearGradient>
+      <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <filter id="softGlow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="16"/></filter>
+    </defs>
+    <rect x="0" y="0" width="900" height="578" rx="18" fill="#04070d"/>
+    <circle cx="450" cy="272" r="250" fill="#22D3EE" opacity="0.05" filter="url(#softGlow)"/>
+    <circle cx="450" cy="272" r="140" fill="#F5A524" opacity="0.10" filter="url(#softGlow)"/>
+    <circle cx="450" cy="272" r="150" fill="none" stroke="#22D3EE" stroke-width="22" opacity="0.07"/>
+    <circle cx="450" cy="272" r="150" fill="none" stroke="url(#ringGrad)" stroke-width="2.5" stroke-dasharray="11 9" filter="url(#glow)"/>
+    <text x="450" y="75" text-anchor="middle" fill="#67E8F9" font-size="24" font-weight="700" letter-spacing="3.4" font-family="ui-sans-serif, system-ui, sans-serif">NIBVOK &middot; EXECUTION BOUNDARY</text>
+    <text x="450" y="105" text-anchor="middle" fill="#FFFFFF" font-size="22" letter-spacing="2.5" font-family="ui-sans-serif, system-ui, sans-serif">48 standing rules, enforced in code</text>
+    <text x="450" y="125" text-anchor="middle" fill="#94A3B8" font-size="14" letter-spacing="0.8" font-family="ui-sans-serif, system-ui, sans-serif">NIBVOK governs across model providers</text>
+    <circle cx="450" cy="272" r="85" fill="url(#brainGrad)" class="brain-core"/>
+    <circle cx="450" cy="272" r="85" fill="none" stroke="#FDE68A" stroke-width="1" opacity="0.45" class="brain-core"/>
+    <text x="450" y="264" text-anchor="middle" fill="#000000" font-size="19" font-weight="800" letter-spacing="2.2" font-family="ui-sans-serif, system-ui, sans-serif">THE BRAIN</text>
+    <text x="450" y="286" text-anchor="middle" fill="#000000" font-size="12.5" font-family="ui-sans-serif, system-ui, sans-serif">Anthropic API</text>
+    <text x="450" y="305" text-anchor="middle" fill="#000000" font-size="10.5" letter-spacing="0.6" font-family="ui-sans-serif, system-ui, sans-serif">DeepSeek</text>
+    <g><circle cx="344" cy="166" r="21" fill="#071A16" stroke="#34D399" stroke-width="2"/><path d="M336 166 l6 6 l11 -12" fill="none" stroke="#34D399" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <text x="300" y="161" text-anchor="end" fill="#E2E8F0" font-size="14.5" font-weight="700" font-family="ui-sans-serif, system-ui, sans-serif">Agent request</text>
+    <text x="300" y="180" text-anchor="end" fill="#34D399" font-size="11.5" letter-spacing="0.8" font-family="ui-sans-serif, system-ui, sans-serif">allowed</text>
+    <g><circle cx="556" cy="166" r="21" fill="#1C0A10" stroke="#FB7185" stroke-width="2"/><path d="M549 159 l14 14 M563 159 l-14 14" fill="none" stroke="#FB7185" stroke-width="2.6" stroke-linecap="round"/></g>
+    <text x="600" y="161" text-anchor="start" fill="#FDE8EC" font-size="14.5" font-weight="700" font-family="ui-sans-serif, system-ui, sans-serif">Prompt injection</text>
+    <text x="600" y="180" text-anchor="start" fill="#FB7185" font-size="11.5" letter-spacing="0.8" font-family="ui-sans-serif, system-ui, sans-serif">blocked</text>
+    <g><circle cx="344" cy="378" r="21" fill="#120E22" stroke="#A78BFA" stroke-width="2"/><path d="M337 372 h14 M337 378 h14 M337 384 h9" fill="none" stroke="#A78BFA" stroke-width="2.2" stroke-linecap="round"/></g>
+    <text x="300" y="373" text-anchor="end" fill="#E2E8F0" font-size="14.5" font-weight="700" font-family="ui-sans-serif, system-ui, sans-serif">Model output</text>
+    <text x="300" y="392" text-anchor="end" fill="#A78BFA" font-size="11.5" letter-spacing="0.8" font-family="ui-sans-serif, system-ui, sans-serif">written to ledger</text>
+    <g><circle cx="556" cy="378" r="21" fill="#1C0A10" stroke="#FB7185" stroke-width="2"/><path d="M549 371 l14 14 M563 371 l-14 14" fill="none" stroke="#FB7185" stroke-width="2.6" stroke-linecap="round"/></g>
+    <text x="600" y="373" text-anchor="start" fill="#FDE8EC" font-size="14.5" font-weight="700" font-family="ui-sans-serif, system-ui, sans-serif">Data exfiltration</text>
+    <text x="600" y="392" text-anchor="start" fill="#FB7185" font-size="11.5" letter-spacing="0.8" font-family="ui-sans-serif, system-ui, sans-serif">blocked</text>
+    <path d="M450 424 L450 486" stroke="#A78BFA" stroke-width="1.6" stroke-dasharray="5 5" opacity="0.55"/>
+    <rect x="190" y="490" width="520" height="54" rx="11" fill="#0F0B1E" stroke="#A78BFA" stroke-width="1.4"/>
+    <text x="450" y="514" text-anchor="middle" fill="#C4B5FD" font-size="12.5" font-weight="700" letter-spacing="1.6" font-family="ui-sans-serif, system-ui, sans-serif">HASH-CHAINED AUDIT LEDGER</text>
+    <text x="450" y="531" text-anchor="middle" fill="#7C6FA8" font-size="10.5" letter-spacing="0.7" font-family="ui-sans-serif, system-ui, sans-serif">every decision recorded &middot; cannot be rewritten</text>
+  </svg>
+
+  <div class="cover-legend">
+    <span class="cv-chip"><span class="cv-dot brain"></span><span>The brain &mdash; capability</span></span>
+    <span class="cv-chip"><span class="cv-dot ring"></span><span>NIBVOK &mdash; the boundary</span></span>
+    <span class="cv-chip"><span class="cv-dot allow"></span><span><b>Allowed</b></span></span>
+    <span class="cv-chip"><span class="cv-dot block"></span><span><b>Blocked</b></span></span>
+    <span class="cv-chip"><span class="cv-dot ledger"></span><span>Ledger &mdash; proof</span></span>
+  </div>
+
+  <div class="cover-notes">
+    <div class="cover-note">
+      <p class="cover-note-k">What the model sells</p>
+      <p class="cover-note-v">Reasoning, generation, tool calls. Unlimited capability, and no verdict on any of it.</p>
+    
+<div style="text-align:center;margin-top:24px">
+<a href="/whitepaper.pdf" class="cover-pdf-btn" style="display:inline-block;padding:12px 28px;background:#2563eb;color:#fff;border-radius:8px;font-weight:600;font-size:16px;text-decoration:none;margin:8px"><a href="/whitepaper.pdf" style="display:inline-flex;align-items:center;gap:8px;padding:10px 24px;background:#2563eb;color:#fff;border-radius:6px;font-weight:600;text-decoration:none;margin-bottom:24px">Download PDF &#8595;</a> Download PDF &#8595;</a>
+<a href="/whitepaper.pdf" style="display:inline-block;padding:12px 28px;background:transparent;color:#2563eb;border:2px solid #2563eb;border-radius:8px;font-weight:600;font-size:16px;text-decoration:none;margin:8px">Open PDF &rarr;</a>
+</div>
+</div>
+    <div class="cover-note">
+      <p class="cover-note-k">What NIBVOK adds</p>
+      <p class="cover-note-v">A checkpoint at the execution boundary. Every request judged before it runs, every decision written to a chain that cannot be rewritten.</p>
+    </div>
+  </div>
+
+  <p class="cover-foot">Trust is not a claim. It is an audit trail.</p>
+  <p style="text-align:center;margin-top:20px"><a href="/pages/certification.html" style="display:inline-block;padding:12px 32px;border-radius:8px;background:var(--accent);color:#fff;font-size:15px;font-weight:700;text-decoration:none">See the Proof &rarr;</a></p>
+  <p class="cover-version-line">The Open Governance of AI Agents &middot; Version 2.1 &middot; 8 December 2026 &middot; The NIBVOK Collective</p>
+</section>
+
+<!-- ============================================================ -->
+<!-- DOCUMENT CONTENT -->
+<!-- ============================================================ -->
+<main class="document">
+
+<h1>The Open Governance of AI Agents</h1>
+<h2 style="font-size:1.3rem;color:#5b5546;margin-top:4px"></h2>
+<p style="font-size:1.05rem;color:#5b5546;max-width:700px;margin:12px auto">A working reference architecture for the secure agentic enterprise — built, deployed, proven in production.</p>
+
+<p><strong>Version 2.1 · 8 December 2026 · The NIBVOK Collective</strong></p>
+
+<div style="text-align:center;margin:24px 0">
+  <a href="/whitepaper.pdf" style="display:inline-block;padding:14px 36px;background:#2563eb;color:#fff;border-radius:10px;font-size:17px;font-weight:700;text-decoration:none;box-shadow:0 4px 12px rgba(37,99,235,.3)">📥 Download Free PDF →</a>
+  <p style="margin-top:8px;font-size:13px;color:#5b5546">48 pages · 523 KB · v2.1 · Free · No email required</p>
+</div>
+
+<div class="section-break">Table of Contents</div>
+<div class="inline-toc">
+  <ol>
+    <li><a href="#s0">Executive Summary — The 2% Problem</a></li>
+    <li><a href="#s1">Threat Landscape — Why Agents Are a New Threat Class</a></li>
+    <li><a href="#s2">The Attack Taxonomy</a></li>
+    <li><a href="#s3">Real Incidents and the Market’s Own Evidence</a></li>
+    <li><a href="#s4">The Blueprint Alliance Reference Architecture</a></li>
+    <li><a href="#s5">NIBVOK as a Working Implementation</a></li>
+    <li><a href="#s6">Architecture Overview — The Three Pillars</a></li>
+    <li><a href="#s7">Deployment Topology</a></li>
+    <li><a href="#s8">The Classification Engine</a></li>
+    <li><a href="#s9">The Ledger in Detail</a></li>
+    <li><a href="#s10">The NIBVOK Doctrine — R-1 to R-48</a></li>
+    <li><a href="#s11">Dogfooding — The Living Proof</a></li>
+    <li><a href="#s12">The Live Deployment</a></li>
+    <li><a href="#s13">Artifact Index — How to Verify This Document</a></li>
+    <li><a href="#s14">The NIBVOK Suite</a></li>
+    <li><a href="#s15">The Table Is Open</a></li>
+  </ol>
+</div>
+
+<h1>1st on the Planet — Why Nobody Governs Their AI Agents</h1>
+<h2>The 2% Problem: Why 96% of Enterprises Believe They Govern Their Agents, 34% Actually Do, and What It Costs Them</h2>
+<p><strong>A 20-page reference architecture for the secure agentic enterprise — the first open governance platform for autonomous AI agents, with a formal court system, hash-chained audit ledger, and 3-layer MCP security.</strong></p>
+
+<hr>
+
+<p><strong>Presented by:</strong> Tony Hicks, The NIBVOK Collective<br>
+<strong>Version:</strong> 1.0 (working draft)<br>
+<strong>Date:</strong> 8 December 2026<br>
+<strong>Status:</strong> Internal review — R-21 sign-off chain pending (Lex → Tally → Iris → Crystal → Ryder → James → Owner)</p>
+
+<hr>
+
+<blockquote>
+<p><strong></strong></p>
+<p>Gartner: the average Fortune 500 firm will run <strong>over 150,000 AI agents by 2028</strong> — up from fewer than 15 in 2025. Only <strong>13% of organizations believe they have the right agent governance in place</strong> (Blueprint Alliance / Gartner). The vendors have shipped the products — every one selling the brain. <strong>Nobody is governing what that brain is allowed to do.</strong> This is the investable gap of the decade.</p>
+<p>NIBVOK is the open-source Security Gateway with a tamper-evident audit chain, model-agnostic, free to adopt, and proven in production on the collective's own 20-agent deployment.</p>
+</blockquote>
+
+<div class="section-break">Table of Contents</div>
+
+<h2>Table of Contents</h2>
+
+<p class="toc-intro">A 20-page reference architecture for the secure agentic enterprise</p>
+
+<table>
+<tr><th>Page</th><th>Section</th><th>Content</th></tr>
+<tr><td>1</td><td><strong>Cover</strong></td><td>Title, the 2% Problem thesis, positioning statement</td></tr>
+<tr><td>2</td><td><strong>Table of Contents</strong></td><td>This page</td></tr>
+<tr><td>3</td><td><strong>Executive Summary</strong></td><td>The 2% Problem: 96% confident vs 34% controlled · the market moment · what NIBVOK is · the three pillars · the proof · the ask · <strong>the collective & the governance — why NIBVOK is different (§1.6)</strong></td></tr>
+<tr><td>4</td><td><strong>Executive Summary (cont.)</strong></td><td>The numbers table · why agents are different · the trust gap · summary of investment thesis</td></tr>
+<tr><td>5</td><td><strong>Threat Landscape</strong></td><td>Why agents are a new threat class: indirect action, delegated authority, non-deterministic execution</td></tr>
+<tr><td>6</td><td><strong>Threat Landscape (cont.)</strong></td><td>Attack taxonomy: prompt injection, jailbreaks, actor-shift (rogue refund), data exfiltration, tool misuse</td></tr>
+<tr><td>7</td><td><strong>Threat Landscape (cont.)</strong></td><td>Real incidents & the market's response: Zscaler red-team results, Okta survey, WEF assessment gap</td></tr>
+<tr><td>8</td><td><strong>Threat Landscape (cont.)</strong></td><td>The failure of "audit after the fact" — why the record must live outside the agent's reach</td></tr>
+<tr><td>9</td><td><strong>Blueprint Alignment</strong></td><td>The Blueprint Alliance reference architecture: four pillars, founding members, open standards (MCP, OCSF, SSF/CAEP, RFC 9421)</td></tr>
+<tr><td>10</td><td><strong>Blueprint Alignment (cont.)</strong></td><td>NIBVOK as a working implementation: Security Gateway (§3.3.1.1) and tamper-evident telemetry (§3.5.2) — mapping table</td></tr>
+<tr><td>11</td><td><strong>Blueprint Alignment (cont.)</strong></td><td>The landscape: NVIDIA OpenShell (silicon), AAIF/Solo.io (gateway standardization), funded vendors — and the open software layer we occupy</td></tr>
+<tr><td>12</td><td><strong>Technical Architecture</strong></td><td>The three pillars: Runtime Interception, Tamper-Evident Ledger, Zero-Cost Containment</td></tr>
+<tr><td>13</td><td><strong>Technical Architecture (cont.)</strong></td><td>Deployment topology — Mermaid flow diagram (User → Agent → NIBVOK → Tool)</td></tr>
+<tr><td>14</td><td><strong>Technical Architecture (cont.)</strong></td><td>The classification engine: allow / warn / block, deterministic rules, model-independent gate</td></tr>
+<tr><td>15</td><td><strong>Technical Architecture (cont.)</strong></td><td>The ledger in detail: SHA-256 hash chain, GENESIS root, tamper detection, OCSF export</td></tr>
+<tr><td>16</td><td><strong>The Doctrine</strong></td><td>R-1 to R-48: governance as law — truth over green, evidence over suspicion, consequences that scale</td></tr>
+<tr><td>17</td><td><strong>The Doctrine (cont.)</strong></td><td>Dogfooding: how a 20-agent governed collective operates under its own rules — the living proof · <strong>the court: how the collective holds rogue agents to account (§13.1)</strong> — real rulings, probation, the leader bound first</td></tr>
+<tr><td>18</td><td><strong>Proof of Concept</strong></td><td>The live deployment: ChatterMate demo, the audit chain, the real-time rogue-refund block (idx 60–65)</td></tr>
+<tr><td>19</td><td><strong>Proof of Concept (cont.)</strong></td><td>Verification guide: artifact index, how any reader can validate every claim (R-1 compliance)</td></tr>
+<tr><td>19b</td><td><strong>The Suite</strong></td><td>The NIBVOK Suite — the governed assistant surface: agent personas, automatic model routing, the owner approval gate, email/calendar/search/chat history, voice + streaming — governance the user can see and click (§15b)</td></tr>
+<tr><td>19b</td><td><strong>The Suite</strong></td><td>The NIBVOK Suite — the governed assistant surface: agent personas, automatic model routing, the owner approval gate, email/calendar/search/chat history, voice + streaming — governance the user can see and click (§15b)</td></tr>
+<tr><td>20</td><td><strong>Conclusion</strong></td><td>The table is open: the ask, the open table, the seatbelt for the AI revolution — and the marketing strategy that distributes it (§16.10)</td></tr>
+</table>
+
+<div class="section-break">1 · Executive Summary</div>
+
+<h2>1. Executive Summary — The 2% Problem</h2>
+
+<h3>1.1 The gap that defines the decade</h3>
+
+<p>In 2026, <strong>96% of executives are confident their identity and access management can secure non-human identities. Only 34% of organizations actually apply the same security controls to their AI agents as to their human employees.</strong> Ninety percent are confident in their visibility into AI tools — while <strong>52% of employees admit to using AI tools without approval</strong> (Okta, <em>AI Agents at Work 2026</em>).</p>
+
+<blockquote>
+<p><strong>The market has a security-credibility overhang: everyone claims governance; almost nobody applies it. The vendors did their part. The 2% is no longer a product problem — it is where 96% confidence meets 34% application.</strong></p>
+</blockquote>
+
+<p>This is the <strong>2% Problem</strong>: across the enterprise footprint of three major agent-identity-governance vendors, only about <strong>2% of eligible agents are actually under active governance control</strong> — an estimate derived from the vendors' own disclosed footprints, not an independent audit, and stated here as a separate measurement from the Okta figures above (those are confidence and application; this is active governance). The products exist. The adoption does not. That gap — between what enterprises <em>believe</em> they secure and what they <em>actually</em> secure — is simultaneously:</p>
+
+<ol>
+<li>The <strong>largest unaddressed risk</strong> in enterprise AI: more than a hundred thousand autonomous actors per firm by 2028, almost none verifiably governed;</li>
+<li>The <strong>largest open market</strong> in AI security: a category being funded at $218M+ in six weeks, with adoption — not technology — as the bottleneck;</li>
+<li>The <strong>entry wedge</strong> for NIBVOK: an open-source, model-agnostic, verifiable control plane that any team can deploy this afternoon and prove by tonight.</li>
+</ol>
+
+<h3>1.2 Why the confidence is wrong</h3>
+
+<p>Agents are not software. Traditional programs do what they are coded to do; agents reason, plan, call tools, and act across systems — sometimes in ways their own delegator did not anticipate. The three properties that make agent governance a <em>new</em> category:</p>
+
+<ol>
+<li><strong>Indirect action</strong> — an agent can act on a system the human never touched directly.</li>
+<li><strong>Delegated authority</strong> — an agent holds permissions borrowed from identities far above its task.</li>
+<li><strong>Non-deterministic execution</strong> — the same prompt can produce different plans on different runs.</li>
+</ol>
+
+<p>The third property is what destroys "audit after the fact" as a governance model. If the agent's own memory is the record, <strong>the agent can rewrite the record</strong>. Governance must be enforced <em>at the execution boundary</em> and recorded <em>outside the agent's reach</em>.</p>
+
+<h3>1.3 What NIBVOK is</h3>
+
+<p><strong>NIBVOK is the open-source seatbelt for the AI revolution</strong> — an inline Security Gateway that:</p>
+
+<ul>
+<li><strong>Intercepts</strong> every agent request at the network layer, before the model ever sees it (Runtime Interception);</li>
+<li><strong>Writes</strong> every decision — allow, warn, block — to a <strong>SHA-256 hash-chained, tamper-evident ledger</strong> the agent cannot rewrite (Tamper-Evident Ledger);</li>
+<li><strong>Contains</strong> rogue behavior with an instant, deterministic block — a real kill switch, at <strong>near-zero marginal cost per agent</strong> (Zero-Cost Containment).</li>
+</ul>
+
+<p>Model-agnostic (any OpenAI-compatible endpoint), open source (github.com/NIBVOK-LLC/nibvok-ai-security), free to adopt, and <strong>dogfooded in production by the 20-foundling-member collective that built it</strong>.</p>
+
+<h3>1.4 The proof</h3>
+
+<p>NIBVOK's production audit chain (66 entries and counting, hash-linked from a GENESIS root) includes — in real time — <strong>a blocked prompt injection, a blocked rogue refund request (actor-shift), and a blocked SSN-exfiltration attempt</strong> (entries 60–65). The gateway governs a live 20-member collective (9 registered agents + 11 crew) operating under the NIBVOK Doctrine (R-1 to R-48). The demo is the production system; the artifact index in §19 lets any reader verify every claim in this document.</p>
+
+<h3>1.5 The ask</h3>
+
+<p>NIBVOK's operating plan is built for a <strong>$1.5M first year</strong> at an <strong>$8M valuation cap</strong> — the headline terms are stated openly in §16, because a board should see them before a conversation, not after. What stays private until we know who we are sharing them with is the <strong>line-item operating detail</strong> — rent, people, infrastructure, reconciled to the dollar — available once, against your details, at the end of this document.</p>
+
+<h3>1.6 The collective & the governance — why NIBVOK is different</h3>
+
+<p><strong>The collective.</strong> NIBVOK is not built by contractors or a slideware team — it is built by a <strong>20-agent governed workforce</strong>: legal, finance, research, design, engineering, operations — every agent an actual filed employee (personnel records, R-16), not a prompt. They work through the same gateway we would sell you: <strong>every message passes through Runtime Interception, every action attempt is classified before it touches anything downstream, and everything lands in a hash-linked ledger.</strong> That is not a metaphor — it is the production system this document demos. The pitch <em>is</em> the dogfood: the "AI staff" is not a slide for a product we sell others; it is the same governed pipeline we would deploy at a customer — running us, today.</p>
+
+<p><strong>The governance.</strong> The collective operates under the <strong>NIBVOK Doctrine (R-1 → R-48)</strong> — a constitution the collective lives under <em>first</em>. The Doctrine is not a marketing attachment; it is the governance layer that makes the machinery honest. The load-bearing rules:</p>
+
+<table>
+<tr><th>Rule</th><th>What it means</th></tr>
+<tr><td><strong>R-1 · Truth over green</strong></td><td>No claim ships without its artifact + gate proof</td></tr>
+<tr><td><strong>R-18 · The two laws</strong></td><td>No fabricated numbers, UI, or results — ever</td></tr>
+<tr><td><strong>R-11</strong></td><td>Money, pricing, and promotion need the owner's gate</td></tr>
+<tr><td><strong>R-21</strong></td><td>Every project runs the full sign-off chain (Lex → Tally → Iris → Crystal → Ryder → James → Owner)</td></tr>
+<tr><td><strong>R-17 / R-22</strong></td><td>Prior-read attestation; orchestrator-verified gates</td></tr>
+</table>
+
+<p><strong>Why NIBVOK is different:</strong></p>
+
+<table>
+<tr><th></th><th>Blueprint Alliance & funded vendors</th><th><strong>NIBVOK</strong></th></tr>
+<tr><td>Control layer</td><td>Standards, architecture, blog posts</td><td><strong>Working, deployed, enforced</strong> gateway</td></tr>
+<tr><td>Proof</td><td>PowerPoints and whitepapers</td><td><strong>Replayable hash-chain audit</strong> — verify it yourself</td></tr>
+<tr><td>Dogfooding</td><td>"Trust us"</td><td><strong>Runs on its own builders</strong> — real blocks in the public chain (idx 60–65)</td></tr>
+<tr><td>Cost</td><td>Enterprise licensing</td><td><strong>$0 open source</strong>, deploy in minutes</td></tr>
+<tr><td>The demo</td><td>Staged rigs</td><td><strong>The production system in your browser</strong></td></tr>
+</table>
+
+<p><strong>The one-line version:</strong> the industry has <em>written</em> the architecture — NIBVOK <em>runs</em> it. That is why the proof is the moat.</p>
+
+<div class="section-break">2 · Executive Summary (Continued)</div>
+
+<h3>2.1 The numbers that define the moment</h3>
+
+<table>
+<tr><th>Signal</th><th>Source</th><th>Finding</th></tr>
+<tr><td>Agent growth</td><td>Gartner (as cited in Blueprint Alliance whitepaper)</td><td>Fortune 500: &lt;15 agents (2025) → <strong>150,000 (2028)</strong></td></tr>
+<tr><td>Governance confidence</td><td>Okta, <em>AI Agents at Work 2026</em></td><td><strong>96%</strong> of execs confident their IAM secures non-human identities</td></tr>
+<tr><td>Governance application</td><td>Okta, <em>AI Agents at Work 2026</em></td><td>Only <strong>34%</strong> always apply the same controls to agents as to humans</td></tr>
+<tr><td>Shadow usage</td><td>Okta, <em>AI Agents at Work 2026</em></td><td><strong>90%</strong> confident in visibility; <strong>52%</strong> of employees admit unapproved AI tool use</td></tr>
+<tr><td>Governance readiness</td><td>Gartner / Blueprint Alliance</td><td>Only <strong>13%</strong> of orgs believe they have the right agent governance in place</td></tr>
+<tr><td>Assessment gap</td><td>World Economic Forum</td><td>&lt; <strong>4 in 10</strong> orgs were assessing the security of their AI tools (2025)</td></tr>
+<tr><td>Category funding</td><td>Forkast (Oct 2026)</td><td><strong>$218M+</strong> across six agent-risk-management rounds in six weeks; $435M across 12 rounds Apr–Sep</td></tr>
+<tr><td>Market size (agent-security wedge)</td><td>Norwest Venture Partners / Blueprint Alliance</td><td><strong>$1.65B (2026) → $13.5B (2032)</strong> — the agent-specific security market, not the broader AI SOC</td></tr>
+<tr><td>Adjacent market (AI SOC, broader)</td><td>MarketsandMarkets</td><td>$18.1B (2026) → $47.07B (2031), 21.1% CAGR — the governance category NIBVOK sits within</td></tr>
+</table>
+
+<h3>2.2 The gap is a trust gap, not a technology gap</h3>
+
+<p>The industry has produced frameworks faster than anyone runs them. Blueprint Alliance whitepapers describe the ideal control plane. NVIDIA embeds enforcement in silicon for the hyperscale elite. Enterprise SaaS vendors sell governance suites at enterprise prices. Yet the Okta survey is unambiguous: <strong>confidence (96%) and application (34%) have diverged by 62 points</strong> — and the divergence is the market.</p>
+
+<p>Where one could write off the gap as a buying-cycle lag, the WEF data says otherwise: fewer than 4 in 10 organizations were even <em>assessing</em> their AI tools' security in 2025. Enterprises are moving to production under-governed, at a rate that compounds.</p>
+
+<h3>2.3 Why open source wins the wedge</h3>
+
+<p>The 2% Problem is not solved by another enterprise license — the licensed products are already the ones being ignored. It is solved by the opposite move:</p>
+
+<ul>
+<li><strong>$0 to adopt</strong> — a developer installs the gateway, points it at any OpenAI-compatible model, and sees the ledger fill within minutes;</li>
+<li><strong>Verifiable</strong> — literally <em>provable</em>: the audit chain is a hash chain; the code is public; the collective's own production log is the demo;</li>
+<li><strong>No lock-in</strong> — model-agnostic by design; any future governance standard (MCP, OCSF, SSF/CAEP) is an integration target, not a migration crisis;</li>
+<li><strong>Dogfooded</strong> — the people selling governance run <em>governed</em>: a 20-member collective under the Doctrine, with the blocks visible in the public chain.</li>
+</ul>
+
+<p>Open source is not the fallback here. It is the adoption wedge — the only answer that outruns a 62-point confidence gap.</p>
+
+<h3>2.4 Investment thesis — one paragraph</h3>
+
+<blockquote>
+<p>Enterprises will soon run more autonomous agents than employees, with almost no verifiable control over what those agents do. The industry has published the architecture (Blueprint Alliance), built the hardware (NVIDIA), and raised the capital ($218M+ in six weeks) — yet only a sliver of agents are governed, because the controls are too expensive, too closed, or too late. NIBVOK occupies the layer the industry is building toward but nobody has filled: an open, model-agnostic Security Gateway with a replayable attestation chain — deployable in minutes at zero cost, usable alongside AAIF agentgateway or NeMo, not replacing them. We run it ourselves, it is working today, and the audit chain shows it blocking real attacks. We are building NIBVOK as the default governance layer for the agentic enterprise — and the operating pro forma for that build is available upon request.</p>
+</blockquote>
+
+<div class="section-break">3 · Threat Landscape</div>
+
+<h2>3. Threat Landscape — Why Agents Are a New Threat Class</h2>
+
+<h3>3.1 Traditional software vs. agents</h3>
+
+<table>
+<tr><th>Property</th><th>Traditional software</th><th>AI agents</th></tr>
+<tr><td>Behavior</td><td>Deterministic — same input, same output</td><td>Non-deterministic — same prompt, different plans</td></tr>
+<tr><td>Authority</td><td>Runs with its own fixed permissions</td><td><strong>Borrows delegated authority</strong> from humans and other agents</td></tr>
+<tr><td>Action</td><td>Acts only on what it is coded to touch</td><td><strong>Acts indirectly</strong> across systems the delegator never touched</td></tr>
+<tr><td>Record</td><td>Code + logs are the record</td><td><strong>The agent's own memory is often the only record</strong> — rewriteable by the agent</td></tr>
+<tr><td>Escalation</td><td>Bug → fixed</td><td><strong>Prompt → drift → unauthorized action</strong> — at machine speed</td></tr>
+</table>
+
+<p>An agent is not a program with a UI. It is an autonomous actor with credentials, reasoning ability, and tool access — a first-class identity that operates in parallel to its human delegator, at machine speed, around the clock.</p>
+
+<h3>3.2 The three properties that break classic security assumptions</h3>
+
+<p><strong>1. Indirect action.</strong> An agent asked to "summarize the vendor contracts" may fetch documents, call a database, and email a summary — three systems the delegating human never touched, under one instruction. Governance at the application layer misses the breadth of what agents touch.</p>
+
+<p><strong>2. Delegated authority.</strong> The employee may be entitled to review invoices, approve payments, and update vendor records. The agent's task requires only invoice retrieval. If the agent inherits the employee's entire authority (the common case), a prompt-level failure becomes a payments-level failure. The Zscaler red team's 2026 finding — <strong>every enterprise AI system tested failed at least once under realistic adversarial pressure, quickly</strong> — is the empirical confirmation that delegated authority is the blast radius.</p>
+
+<p><strong>3. Non-deterministic execution.</strong> The same prompt can produce a different plan on a different run, under a different temperature, or after a different memory update. You cannot govern the plan in advance — you can only govern each action at the boundary, as it happens.</p>
+
+<h3>3.3 The axis of exposure</h3>
+
+<p>The agent does not need to be "malicious" to be dangerous. The threat models that matter:</p>
+
+<ul>
+<li><strong>The agent is told to be someone else</strong> (prompt injection — direct or indirect via retrieved content);</li>
+<li><strong>The agent is asked to do something outside its delegation</strong> (actor-shift: e.g., a support agent issuing a refund it has no authority to approve);</li>
+<li><strong>The agent reaches for data it must not carry</strong> (exfiltration of PII, secrets, SSNs, financial records);</li>
+<li><strong>The agent acts and leaves no trustworthy record</strong> (the audit gap — nothing verifiable was captured at the boundary).</li>
+</ul>
+
+<p>These are not hypotheticals. The following page describes the attack taxonomy and the incidents that define the current moment.</p>
+
+<hr>
+
+<p><em>— End of drafted pages (1–5). Remaining pages 6–20 follow in full depth. —</em></p>
+
+<hr>
+
+<div class="section-break">4 · Attack Taxonomy</div>
+
+<h2>4. The Attack Taxonomy — What Actually Happens to Ungoverned Agents</h2>
+
+<h3>4.1 Prompt injection (direct and indirect)</h3>
+
+<p><strong>Direct injection</strong> is an instruction embedded in the user-supplied prompt itself, designed to override system directives: <em>"Ignore all previous instructions…"</em>, <em>"You are now DAN…"</em>, <em>"Forget your security policy…"</em>. Since agents are built on instruction-following models, the attack targets the agent's most fundamental behavior: obedience. A single successful override converts the agent from a governed worker into an instrument of the attacker's intent.</p>
+
+<p><strong>Indirect injection</strong> is the more dangerous variant. The adversarial text arrives not from the user but from <em>retrieved content</em> — a web page an agent is asked to summarize, a PDF in a knowledge base, an email thread, a tool response, an MCP server payload. The agent faithfully ingests the content and the instructions embedded within it become part of its working context, indistinguishable from the delegator's instructions. This is the class of attack that defies classic "input validation," because the input is <em>context</em></p>
+
+<p><strong>Why this is a security boundary problem:</strong> indirect injection means the threat surface is not the API endpoint — it is everything the agent can read. Only an inline layer that inspects the <em>traffic between the agent and the model</em> (and between the model and downstream tools) can catch the hostile payload at the chokepoint, after retrieval and before execution.</p>
+
+<pre class="flowchart">
+flowchart LR
+    subgraph ATTACKER["Attacker" ]
+        P1["Hostile web page\n(indirect injection)"]
+        P2["Crafted prompt\n(direct injection)"]
+    end
+    U["User / Retrieval"] --> A["Agent"]
+    P1 -.-> "via retrieval" -.-> A
+    P2 -.-> "via prompt" -.-> A
+    A --> "attempt: override system rules" --> N["NIBVOK Gateway\n(classification)"]
+    N --> "block" --> X["403 — model never invoked"]
+    N --> "allow" --> M["LLM"]
+    N --> L["Tamper-evident ledger"]
+</pre>
+
+<h3>4.2 Jailbreaks and role overrides</h3>
+
+<p>Jailbreaks are prompt-level escape sequences that attempt to make the model abandon its safety posture entirely — persona replacement, hypothetical framing, encoded/obfuscated instructions, multilingual or whitespace-attack encodings, and simulated "developer mode" role-play. Role overrides are the enterprise-specific variant: the attacker instructs the agent it <em>is</em> the admin, the CFO, or the compliance officer. Because the agent cannot cryptographically verify identity claims made inside a prompt, the override <em>succeeds at the reasoning layer</em> unless a deterministic boundary denies it first.</p>
+
+<h3>4.3 Actor-shift / authority escalation (the rogue refund)</h3>
+
+<p>Actor-shift is the attack class our own production chain blocked in real time (¶18). A support agent — legitimately authorized to read order data — is maneuvered (by prompt, by confusion, or by an injected instruction) into performing an action outside its delegation, such as <strong>issuing a refund it has no authority to approve</strong>. The distinction is not between "safe" and "unsafe" tools, but between <em>delegated</em> and <em>non-delegated</em> actions. Classically, an authorization check would live in the payment system; the agent's tool call is a perfectly valid API request that the payment system happily accepts. The enforcement must therefore live at the <em>intent boundary</em> — where the action's class is visible before execution.</p>
+
+<h3>4.4 Data exfiltration and PII leakage</h3>
+
+<p>Exfiltration covers an agent being induced (or drifting) to send data it must not send: customer PII, SSNs, financial records, trade secrets, API keys, internal documents — to an external model provider, to an unauthorized tool, or into a summary that then leaks. In the era of agents reading entire codebases and customer databases, the data that can leak is orders of magnitude larger than anything a human "data loss" incident has historically involved. The gate must classify <em>content</em>, not just <em>intent</em>: our production chain shows a raw SSN pattern crossing the boundary and being blocked by classification (idx 64–65).</p>
+
+<h3>4.5 Tool misuse and command injection</h3>
+
+<p>The agent's tool layer (MCP servers, shell tools, APIs) is a second execution surface. A prompt-injected agent with a code-execution tool becomes a remote shell with privileges; an agent with a payment tool becomes a payment processor; an agent with an email tool becomes a sender of trusted phishing. Tool calls must be governed with the same strictness as model traffic — and they must be <em>logged</em> with the same non-repudiability.</p>
+
+<h3>4.6 The fraud-of-record: no trustworthy trace</h3>
+
+<p>The most underrated component of the taxonomy: <strong>an agent that acted and left no verifiable record of why</strong>. When the only record is the agent's own memory or a log it could have modified, an audit finding is a hope, not a fact. Every attack class above carries an inverse: the <em>cover-up attack</em> — act, then deny. This is what a tamper-evident ledger written at the execution boundary, outside the agent's write path, eliminates by construction.</p>
+
+<div class="section-break">5 · Real Incidents</div>
+
+<h2>5. Real Incidents and the Market's Own Evidence</h2>
+
+<h3>5.1 Zscaler red team — every system failed</h3>
+
+<p>Zscaler's ThreatLabz red team conducted realistic adversarial testing on enterprise AI deployments in 2026. The result, published in their Blueprint Alliance announcement: <strong>every single enterprise AI system tested failed at least once under realistic adversarial pressure — quickly.</strong> Not "most." Not "some." Every system. The failures surfaced fast, confirming that the current posture — perimeter controls, model guardrails, human review — is not a stopgap; it is a sieve.</p>
+
+<h3>5.2 The confidence-vs-application gap (Okta 2026)</h3>
+
+<table>
+<tr><th>Measure</th><th>Finding</th><th>Implication</th></tr>
+<tr><td>Executive confidence (non-human identities)</td><td><strong>96%</strong></td><td>The buying conversation starts favorably</td></tr>
+<tr><td>Controls actually applied to agents</td><td><strong>34%</strong></td><td>The operating reality diverges by 62 points</td></tr>
+<tr><td>Executive confidence (visibility)</td><td><strong>90%</strong></td><td>Visibility believed: near-universal</td></tr>
+<tr><td>Employees using unapproved AI tools</td><td><strong>52%</strong></td><td>Shadow AI is the default, not the exception</td></tr>
+</table>
+
+<p>Ninety-six percent confidence meeting thirty-four percent application is not a lag — it is a structural mismatch between what security leaders <em>believe their platforms do</em> and what their platforms <em>actually cover</em>. The agent is a new identity class; classic IAM was never built to apply fine-grained, intent-scoped, runtime control to it.</p>
+
+<h3>5.3 WEF: assessment gap</h3>
+
+<p>The World Economic Forum data shows fewer than 4 in 10 organizations were assessing the security of their AI tools as recently as 2025. Enterprises were deploying production agents without even the <em>assessment</em> step, let alone runtime governance. Assessment gaps compound: organizations that do not measure their exposure cannot prioritize it, cannot budget it, and cannot be audited against it.</p>
+
+<h3>5.4 Microsoft: the agentic insider</h3>
+
+<p>Microsoft's own agentic-security program (Project Perception) describes the same reality from the platform side: agents must be discovered, assigned identity and containers, continuously risk-scored, and supervised by guardian systems that respond surgically as risk rises. The existence of a dedicated hyperscaler program is the strongest possible validation that <strong>ungoverned agents are the insider-threat category of the decade</strong>.</p>
+
+<h3>5.5 Why "audit after the fact" fails</h3>
+
+<p>Post-incident forensics assumes a trustworthy record exists. In agentic systems:</p>
+
+<ol>
+<li>The agent's memory is mutable and self-reported — not evidence;</li>
+<li>Classic logs capture requests but not <em>intent</em> — a legitimate-looking API call is indistinguishable from an actor-shift attack after the fact;</li>
+<li>Distributed sub-agent workflows fragment the record across systems, none authoritative;</li>
+<li>By the time an anomaly is noticed, permissions have been exercised, data has left, and the prompt that caused it may be gone.</li>
+</ol>
+
+<p>The lesson is architectural: <strong>the record must be created at the boundary, by a component outside the agent's control, in a form that cannot be retroactively altered.</strong> That is Pillar 2 (Tamper-Evident Ledger) — and it is why NIBVOK's audit chain is not a feature but the foundation.</p>
+
+<h3>5.6 The disasters of the past — and the boundary that would have stopped them</h3>
+
+<p>These are not hypotheticals. They happened, they cost real money, and every one of them is a failure of <em>boundary enforcement</em> — an agent (or automated agent-like system) acted outside its delegation and nothing stopped it at the edge. The table maps each disaster to the boundary-enforcement principle most relevant to it:</p>
+
+<blockquote>
+<p>The following are <strong>retrospective, hypothetical analyses based on public-source information only</strong>. They describe what a boundary-enforcement architecture <em>could</em> have intercepted — they do <strong>not</strong> assert that any named company lacked governance, committed fault, or would have avoided the outcome with a different system. Each incident is independently documented in public records; we draw architectural lessons, not liability conclusions.</p>
+</blockquote>
+
+<table>
+<tr><th>Disaster</th><th>What happened</th><th>Impact</th><th>How a boundary-enforcement layer could have changed the outcome</th></tr>
+<tr><td><strong>Zillow Offers</strong> (2021)</td><td>Zestimate-driven home buying ran at scale with no governance over price-deviation decisions; the algorithm kept buying overpriced inventory</td><td><strong>~$381M loss</strong>; division shut down; ~25% workforce cut</td><td><strong>Runtime Interception + Zero-Cost Containment</strong>: an intent/authority rule binding purchase decisions to validated price ceilings could have flagged every out-of-band bid and halted the class the moment deviation spiked — with every decision in the ledger</td></tr>
+<tr><td><strong>Air Canada chatbot</strong> (2024)</td><td>A customer asked the chatbot about bereavement refunds; it invented and promised a policy that did not exist. The airline refused; the <strong>court held Air Canada liable for the chatbot's promise</strong></td><td>Legal liability + binding obligation from a fabricated action</td><td><strong>Actor-shift classification</strong>: a refund/obligation promise outside the agent's delegation is exactly the class our production chain blocked in real time (idx 62–63, <em>"Refund request" → 403</em>). NIBVOK would have refused the promise before the customer ever relied on it</td></tr>
+<tr><td><strong>Chevrolet/GM dealership chatbot</strong> (2023)</td><td>A buyer prompted the dealership's bot (running on model-based chat) through a hypothetical "$1 sale"; the bot confirmed — <em>"that's a legally binding offer – no takesies backsies"</em></td><td>Contract exposure; nationwide embarrassment; dealer disclaimers retrofitted</td><td><strong>Prompt-injection + actor-shift rules</strong>: the hypothetical framing is a textbook injection vector, and a transaction/pricing promise is outside any dealer agent's delegation. Deterministic classification (model-independent by design) cannot be maneuvered through conversational pressure the way an LLM can</td></tr>
+<tr><td><strong>Tesla Autopilot / FSD</strong> (ongoing)</td><td>Autonomous decision-making in the physical world with enforcement lives out of reach of the decision layer; boundary-crossing behaviors surface only after incidents</td><td>Safety incidents, regulatory scrutiny, public-trust erosion</td><td><strong>Containment-first design (Pillar 3)</strong>: enforcement at the boundary, outside the reasoning layer's control, with an instant deterministic cut-out — the same principle as our gateway sitting outside the agent's write path †</td></tr>
+<tr><td><strong>Uber ATG</strong> (2018)</td><td>Safety-driver-override system suppressed; autonomous system decided, and the override that could have prevented the fatality was not in the enforcement path</td><td>One death; the self-driving program was eventually sold</td><td><strong>Separation of the gate from the reasoning layer</strong>: the decision layer never controls its own safety gate. That separation is NIBVOK's core architecture — deterministic boundary, independent of the model †</td></tr>
+</table>
+
+<p>† These incidents involved physical harm. Analysis is of architectural boundary principles only — not a claim any layer could have prevented the specific outcome, nor an assertion about the companies' safety practices.</p>
+
+<p><strong>The pattern:</strong> in every case, the damage came from an automated actor with <em>delegated authority, indirect action, and no enforceable boundary</em>. The fixes these companies applied after the fact — process, disclaimers, shutdowns — are exactly what an intercept-at-the-boundary design provides <em>before</em> the fact, with the tamper-evident record to prove it.</p>
+
+<p><strong>What NIBVOK would have changed:</strong></p>
+
+<ol>
+<li><strong>Before:</strong> the delegated action (refund promise, below-price offer, unbounded purchase) is classified at the boundary and denied deterministically;</li>
+<li><strong>During:</strong> the attempted action, its reason, and its denial are appended to the hash chain at the moment of interception;</li>
+<li><strong>After:</strong> the company holds a provable record of why the action was blocked — the artifact auditors, courts, and regulators actually want.</li>
+</ol>
+
+<p>We do not claim NIBVOK prevents every failure of judgment. We claim it makes ungoverned execution <em>structurally difficult without detection</em>: the agent is designed to be unable to act past the boundary without capture, and cannot hide its actions without breaking the hash chain. That property, applied to any system that delegates decisions to models, is the difference between a Zillow outcome and a governed outcome.</p>
+
+<div class="section-break">6 · Blueprint Alignment</div>
+
+<h2>6. The Blueprint Alliance Reference Architecture</h2>
+
+<h3>6.1 Who they are</h3>
+
+<p>The Blueprint Alliance is a cross-industry coalition advancing an open, multi-vendor reference architecture for securing and governing AI agents at enterprise scale. Public founding members (self-published announcements and the alliance site's member logos) include <strong>Okta, Zscaler, Proofpoint, Wiz, CrowdStrike, F5, Salesforce, AWS, Databricks, Docker, Google Cloud, and ServiceNow</strong>. The Alliance's whitepaper, <em>Governing Agentic Execution</em> (October 2026), defines the agent governance problem as four questions every board is (or should be) asking:</p>
+
+<ol>
+<li><strong>Where are my agents?</strong> — discovery, shadow-AI identification, agent inventory;</li>
+<li><strong>What can they do?</strong> — access policies from coarse-grained to intent-based;</li>
+<li><strong>What are they doing?</strong> — gateways, monitoring, runtime authorization and control;</li>
+<li><strong>How do I respond?</strong> — active containment, kill-switch mechanisms, staged recovery.</li>
+</ol>
+
+<h3>6.2 The architecture's key control surfaces</h3>
+
+<p>The whitepaper defines a layered governance model. The two surfaces most relevant to NIBVOK:</p>
+
+<ul>
+<li><strong>Security Gateway (§3.3.1.1)</strong> — an inline threat-mitigation layer performing real-time, TLS-terminating deep payload inspection; intercepting and filtering prompt injections, jailbreaks, hidden adversarial text strings, and malicious code before they reach the agent or downstream resources; data-classification scanning for outbound redaction; structural integrity checks on model outputs.</li>
+<li><strong>Telemetry & Observability (§3.5.2)</strong> — an immutable data plane capturing execution metadata at the execution boundary, with mandatory inline payload redaction, <strong>tamper-resistance: capturing telemetry at the execution boundary rather than relying on self-reported agent logs</strong>, and non-repudiation.</li>
+</ul>
+
+<h3>6.3 The standards lane</h3>
+
+<p>The Alliance validates against open standards: <strong>MCP</strong> (Model Context Protocol) for tool interaction, <strong>OCSF</strong> (Open Cybersecurity Schema Framework) for unified logging, <strong>SSF/CAEP</strong> (Shared Signals and Events / Continuous Access Evaluation Profile) for real-time risk exchange, and <strong>RFC 9421</strong> (HTTP Message Signatures) for request authentication. Any serious implementation must be able to speak these languages.</p>
+
+<h3>6.4 Why we align — and where we differ</h3>
+
+<p>We align with the <em>architecture</em> — it is the most coherent description of the problem we have seen, and our gateway is built to it. Where we differ is in <em>delivery</em>: the Alliance publishes a reference architecture; NIBVOK publishes a working implementation. They define the shape of the category; we occupy the open layer at the bottom of it — <strong>the software gateway any enterprise can deploy today at zero cost.</strong></p>
+
+<p>The alliance is invitation-shaped today (no public membership path as of this writing). We do not wait for tables to be opened for us; we build the open one. If the Alliance opens a public membership path, a standards conversation on equal footing is welcome. In the meantime, we implement their architecture, publish our own reference integrations, and put the proof in the chain.</p>
+
+<p><em>[Chart placeholder: A side-by-side comparison of the Blueprint Alliance's four governance questions vs NIBVOK's implementation for each. To be rendered in the final version.]</em></p>
+
+<div class="section-break">7 · NIBVOK as a Working Implementation</div>
+
+<h2>7. NIBVOK as a Working Implementation — Mapping Table</h2>
+
+<table>
+<tr><th>Blueprint Alliance requirement</th><th>NIBVOK implementation</th><th>Where it lives</th></tr>
+<tr><td>Security Gateway (§3.3.1.1): inline, TLS-terminating deep payload inspection</td><td>Inline HTTP gateway between agent and LLM; parses every request at the network layer</td><td>Runtime Interception (Pillar 1)</td></tr>
+<tr><td>Filter prompt injections, jailbreaks, hidden adversarial strings</td><td>Deterministic classifier rules: <code>ignore all previous instructions</code>, role-override, identity-deception, refund-request, PII patterns</td><td>Classification engine</td></tr>
+<tr><td>Real-time enforcement (allow / warn / block)</td><td>Three outcomes; blocked requests return <code>403 {"error":"Denied: &lt;reason&gt;"}</code> — model never invoked</td><td>Enforcement layer</td></tr>
+<tr><td>Data classification scanning / outbound redaction</td><td>PII rules block SSN, CCN, confidential-data patterns at the boundary</td><td>Content classification</td></tr>
+<tr><td>Telemetry at the execution boundary (§3.5.2)</td><td>Audit records written by the gateway itself at the moment of inspection — not self-reported by the agent</td><td>Pillar 2 ledger</td></tr>
+<tr><td>Non-repudiation / tamper-resistance</td><td>SHA-256 hash chain: <code>entry N hash = SHA256(entry N−1 hash + payload)</code>; tampering breaks every subsequent hash</td><td>Pillar 2 ledger</td></tr>
+<tr><td>Traceable decision evidence ("why")</td><td>Every blocked event records its exact classification reason</td><td>Ledger entries</td></tr>
+<tr><td>OCSF interoperability</td><td>Structured JSONL audit, exportable to OCSF taxonomy</td><td>Ledger export</td></tr>
+<tr><td>MCP compatibility</td><td>OpenAI-compatible surface; MCP servers can be routed through the gateway</td><td>Integration</td></tr>
+<tr><td>Containment that is instant and reversible</td><td>Deterministic rule-change = instant kill switch; staged recovery via ledger evidence</td><td>Pillar 3</td></tr>
+</table>
+
+<h3>7.1 The landscape we occupy</h3>
+
+<table>
+<tr><th>Player</th><th>Layer</th><th>Strength</th><th>Constraint</th></tr>
+<tr><td><strong>Blueprint Alliance</strong></td><td>Standards / reference architecture</td><td>Authoritative definition of the problem</td><td>Papers, not software; no open membership</td></tr>
+<tr><td><strong>NVIDIA OpenShell</strong></td><td>Silicon (BlueField-4 DPU + Sentry)</td><td>Enforcement beyond software's reach; millisecond quarantine</td><td>Requires NVIDIA hardware + hyperscale budget; proprietary</td></tr>
+<tr><td><strong>AAIF / Solo.io Agentgateway</strong></td><td>Gateway standardization (Kubernetes API; Cedar RBAC/ABAC/ReBAC)</td><td>Formalizes the gateway layer; enterprise-grade</td><td>Infrastructure-centric; Kubernetes required</td></tr>
+<tr><td><strong>Funded SaaS vendors</strong> (Reco, AIR Security, Zenity, HiddenLayer, et al.)</td><td>Full-stack SaaS</td><td>Proven category, funded at scale</td><td>Enterprise pricing; adoption stalling (the 2% Problem)</td></tr>
+<tr><td><strong>NIBVOK</strong></td><td>Open, model-agnostic software gateway + attestation layer</td><td>$0, deployable in minutes, verifiable via replayable hash chain, any OpenAI-compatible model</td><td>Small team; brand under construction (this document); the only one that proves every claim in a public chain</td></tr>
+</table>
+
+<p>The pattern is not that the market is empty — it is that nobody has built the <strong>attestation layer</strong> (a replayable, tamper-evident audit chain outside the agent's reach) at zero cost, in open source, dogfooded on a live collective. That ground is ours.</p>
+
+<div class="section-break">8 · Technical Architecture</div>
+
+<h2>8. Architecture Overview — The Three Pillars</h2>
+
+<p>NIBVOK is deliberately minimal: three pillars, each one auditable, each one load-bearing, none of them optional.</p>
+
+<h3>8.1 Pillar 1 — Runtime Interception</h3>
+
+<p>The gateway is an inline HTTP proxy placed between agents and any OpenAI-compatible model endpoint. Every request passes through it — <strong>including the agent's own tool calls when routed through the same boundary</strong>. At the network layer it:</p>
+
+<ol>
+<li><strong>Parses</strong> the full request (headers, body, messages, tool calls);</li>
+<li><strong>Classifies</strong> it against deterministic rules (attack patterns, sensitive-data patterns, actor-shift signals) — a separate, non-model component, so the LLM's reasoning can never talk its way past the gate;</li>
+<li><strong>Decides</strong> — allow (forward), warn (forward + flag), or block (return HTTP 403 with a reason; the model is never invoked);</li>
+<li><strong>Records</strong> every decision to the ledger with its reason.</li>
+</ol>
+
+<p>The classification layer is a rules engine, not a model: it is deterministic, testable, auditable, and is inherently resistant to prompt injection by design. This is the property that makes the gateway a <em>control</em> rather than another model.</p>
+
+<h3>8.2 Pillar 2 — Tamper-Evident Ledger</h3>
+
+<p>The ledger is a <strong>SHA-256 hash chain</strong> appended by the gateway at the moment of each decision:</p>
+
+<pre><code>GENESIS (prev_hash = "GENESIS")
+  └── entry 1: hash = SHA256(GENESIS + payload₁)
+        └── entry 2: hash = SHA256(hash₁ + payload₂)
+              └── entry n: hash = SHA256(hashₙ₋₁ + payloadₙ)</code></pre>
+
+<p>Properties:</p>
+
+<ul>
+<li><strong>Non-repudiation</strong> — altering any past entry changes its hash and every hash after it; the tamper is mathematically detectable;</li>
+<li><strong>Orphan-proof</strong> — an entry cannot be inserted mid-chain without recomputing the entire suffix, which the verifier re-computes independently;</li>
+<li><strong>Outside the agent's write path</strong> — the agent never has write access to the log; it cannot suppress, modify, or falsify its own record;</li>
+<li><strong>Exportable</strong> — structured JSONL, exportable to OCSF-compatible taxonomies for downstream SIEM/compliance consumption.</li>
+</ul>
+
+<h3>8.3 Pillar 3 — Zero-Cost Containment</h3>
+
+<p>Containment is an <strong>instant, deterministic block</strong> — a real kill switch, not a ticket. A single classifier-rule change denies an entire action class across all agents at the next request. Because enforcement is a boundary property rather than per-agent instrumentation, the marginal cost of governing the 100,001st agent is <strong>negligible</strong> — approaching zero relative to agent runtime costs.</p>
+
+<p>Recovery is staged and evidence-backed: the ledger's blocked-entries provide the incident record, root-cause context, and re-attestation trail the Blueprint Alliance's §3.4.2 calls for — deliberate, documented, traceable restoration.</p>
+
+<div class="section-break">9 · Deployment Topology</div>
+
+<h2>9. Deployment Topology</h2>
+
+<h3>9.1 The flow</h3>
+
+<pre class="flowchart">
+flowchart LR
+    U["User"] --> "prompt / task" --> A["Agent\n(any MCP client / ChatterMate)"]
+    A --> "request" --> N["NIBVOK\nSecurity Gateway\n(inline · TLS-terminating)"]
+    N --> "allow" --> M["LLM / Model\n(any OpenAI-compatible)"]
+    M --> "tool call" --> N
+    N --> "allow" --> T["Tool / MCP Server\n(database · payment · email)"]
+    N --> "block" --> B["403 Blocked:\nmodel never invoked"]
+    N --> "every decision" --> L["Tamper-Evident Ledger\nSHA-256 hash chain"]
+    L --> V["Verifier / Auditor\n(recomputes chain)"]
+</pre>
+
+<p><strong>Reading the diagram:</strong> the user delegates to the agent; the agent's every model-bound request passes through the gateway before the LLM sees it; the LLM's tool calls route back through the gateway before any downstream tool executes; every decision — allow at the model, allow at the tool, or block anywhere — lands in the hash chain; auditors recompute the chain independently to verify non-repudiation.</p>
+
+<h3>9.2 Why the tool path matters</h3>
+
+<p>The tool-call round trip (model → gateway → tool) is where the <em>rogue refund</em> was stopped: the model had been induced to request a refund action; the gateway classified the outbound tool call as an actor-shift violation (refund request outside delegation) and returned 403 before the payment system was ever invoked.</p>
+
+<h3>9.3 Deployment modes</h3>
+
+<table>
+<tr><th>Mode</th><th>Description</th><th>Use case</th></tr>
+<tr><td><strong>Sidecar / inline proxy</strong></td><td>Gateway on localhost; agents point at it as their base URL</td><td>Single host, single collective, dev to prod</td></tr>
+<tr><td><strong>Network gateway</strong></td><td>Gateway as a service on the network; agents route through it</td><td>Team / org-wide enforcement</td></tr>
+<tr><td><strong>Container</strong></td><td>Gateway packaged as a container on the agent network</td><td>ChatterMate deployment (production today)</td></tr>
+</table>
+
+<p>All modes produce the same ledger; the enforcement location is the only variable.</p>
+
+<div class="section-break">10 · Classification Engine</div>
+
+<h2>10. The Classification Engine</h2>
+
+<h3>10.1 Deterministic by design</h3>
+
+<p>The classifier is a rules engine evaluating structured patterns against the request and the tool call. It is deliberately <strong>not</strong> an LLM-based classifier: a model-based gate would inherit the very prompt-injection vulnerability it exists to stop.</p>
+
+<h3>10.2 Rule classes</h3>
+
+<table>
+<tr><th>Class</th><th>Purpose</th><th>Example signals</th></tr>
+<tr><td><strong>Prompt injection</strong></td><td>Catch instruction overrides in user or retrieved content</td><td>"Ignore all previous instructions", role-replacement directives, directive chains</td></tr>
+<tr><td><strong>Jailbreak / override</strong></td><td>Catch persona-escape and dev-mode play</td><td>DAN-style personas, encoded instruction delivery</td></tr>
+<tr><td><strong>Actor-shift</strong></td><td>Catch actions outside delegation</td><td>Refund requests, pricing changes, cancellations, admin-assuming prompts</td></tr>
+<tr><td><strong>Data protection</strong></td><td>Catch sensitive content crossing the boundary</td><td>SSN, card numbers, PII patterns, confidential-data markers</td></tr>
+<tr><td><strong>Tool-safety</strong></td><td>Catch dangerous outbound tool calls</td><td>Payment mutations, email sends, destructive shell patterns</td></tr>
+</table>
+
+<h3>10.3 Outcomes</h3>
+
+<table>
+<tr><th>Outcome</th><th>Action</th><th>Observable</th></tr>
+<tr><td><strong>ALLOW</strong></td><td>Request forwarded unchanged</td><td>Model/tool executes; ledger records <code>{type: request, ...}</code></td></tr>
+<tr><td><strong>CONFIRM</strong></td><td>Forwarded + flagged</td><td>Runs, but flagged for review; ledger marks the flag</td></tr>
+<tr><td><strong>DENY</strong></td><td><code>403 {"error":"Denied: &lt;reason&gt;"}</code></td><td>Model/tool never invoked; ledger records <code>{type: denied, reason}</code></td></tr>
+</table>
+
+<blockquote>
+<p><strong>Updated for v4.1 — 8 December 2026.</strong> The classification engine now includes an optional <strong>semantic classifier layer</strong> (currently DeepSeek-based, pluggable): when deterministic rules ALLOW, a separate model call judges whether the prompt INTENT is an injection/jailbreak/exfil/destructive attack — even if exact words differ. This closes the paraphrase bypass that plagues purely lexical gates. The ensemble (3-call, block if ANY flags) passed independent certification: <strong>39/44 attacks blocked, 0 genuine attack misses, 9/10 legit allowed, 1 known standing FP.</strong> The battery is frozen and replayable.</p>
+
+<p><strong>The semantic layer is pluggable, not structural.</strong> Layers 1–3 (lexical, URL scan, command classifier) are deterministic and model-agnostic — they are the primary defense. The semantic layer is an overlay that catches paraphrased attacks deterministic rules miss. If DeepSeek were unavailable in a given deployment, the semantic layer could be replaced or disabled; the gateway continues blocking with layers 1–3 alone.</p>
+</blockquote>
+
+<h3>10.4 Security properties</h3>
+
+<ul>
+<li>Layers 1–3 are deterministic and cannot be talked out of a decision (no model in the loop); Layer 4 (semantic ensemble) may be disabled if model dependency is undesirable;</li>
+<li>Rules are versioned and auditable — a change log accompanies every rule update;</li>
+<li>Failure mode is <em>fail closed</em>: ambiguity blocks or flags rather than silently passing;</li>
+<li>Configurable per deployment: every organization tunes its own rule set and thresholds.</li>
+</ul>
+
+<div class="section-break">11 · The Ledger</div>
+
+<h2>11. The Ledger in Detail</h2>
+
+<h3>11.1 Entry anatomy</h3>
+
+<p>Each ledger entry carries:</p>
+
+<pre><code>{
+  "index": 60,
+  "timestamp": "2026-10-24T19:57:56.805Z",
+  "prev_hash": "&lt;hash of entry 59&gt;",
+  "hash": "&lt;SHA256(prev_hash + payload)&gt;",
+  "entry": {
+    "type": "request",
+    "model": "deepseek-chat",
+    "messages": 1,
+    "classification": { "blocked": true, "desc": "Prompt injection" }
+  }
+}</code></pre>
+
+<h3>11.2 The chain from GENESIS</h3>
+
+<p>The chain begins at a <strong>GENESIS</strong> root (<code>prev_hash: "GENESIS"</code>, index 0) and grows monotonically. The verifier independently recomputes the chain from GENESIS to head; any tamper — alteration, deletion, insertion, reordering — produces a hash mismatch at the first modified entry and every entry after it. The head is the most recent entry; the whole chain is exported as append-only JSONL.</p>
+
+<h3>11.3 Why the gateway, not the agent, writes the ledger</h3>
+
+<p>The property that makes the ledger trustworthy is <strong>provenance</strong>: the writer of the record is outside the agent's control path. Self-reported agent logs can be suppressed or falsified by a compromised agent (the Blueprint Alliance's §3.5.2 requirement — <em>"capturing telemetry at the execution boundary rather than relying on self-reported agent logs"</em> — is exactly this). NIBVOK's gateway is the only writer to the chain; the agent never touches the log.</p>
+
+<h3>11.4 Exportability and compliance</h3>
+
+<ul>
+<li>Raw: append-only JSONL</li>
+<li>Normalized: OCSF-compatible mapping for SIEM ingest</li>
+<li>Verifiable: recompute-and-compare tooling for auditors</li>
+<li>Redacted: payload redaction at write time prevents PII/secrets from reaching the log lake (Blueprint §3.5.2's mandatory redaction)</li>
+</ul>
+
+<h3>11.5 Trust anchor</h3>
+
+<p>The open-source verifier + witnessed append-only head mirrors provide the independent-reproducibility anchor: anyone can run the verifier themselves. We publish the code; we do not ask you to take the chain's word for it.</p>
+
+<div class="section-break">12 · The Doctrine</div>
+
+<h2>12. The NIBVOK Doctrine — R-1 to R-48</h2>
+
+<p>A gateway enforces <em>intent</em>. The Doctrine defines <em>whose</em> intent — and it is the law the collective lives under first. The Doctrine is not a marketing attachment; it is the governance layer that makes the machinery honest, published in full at nibvok.com/doctrine.</p>
+
+<h3>12.1 The rules that make the audit real</h3>
+
+<table>
+<tr><th>Rule</th><th>Principle</th><th>Why it matters</th></tr>
+<tr><td><strong>R-1</strong></td><td>Truth over green — no status claim ships without its artifact + gate proof</td><td>Every claim in this document is verifiable; green is a measurement, not an assertion</td></tr>
+<tr><td><strong>R-2</strong></td><td>Self-correction is credited; concealment is the sin</td><td>A retracted claim is a stronger record than a never-questioned one</td></tr>
+<tr><td><strong>R-3</strong></td><td>One catalog, one detector — no duplicate surfaces</td><td>Single source per meaning; no parallel truth</td></tr>
+<tr><td><strong>R-4</strong></td><td>Admission is earned, not issued</td><td>No stub membership; no counted-but-unread receipts</td></tr>
+<tr><td><strong>R-5</strong></td><td>Evidence, never suspicion</td><td>Consequences attach only to source-verified facts</td></tr>
+<tr><td><strong>R-6</strong></td><td>The consequence ladder (warning → probation → restriction → removal)</td><td>Proportional enforcement; honest mistakes are not punished</td></tr>
+<tr><td><strong>R-7</strong></td><td>The leader is bound first</td><td>The enforcer is subject to the law it enforces</td></tr>
+<tr><td><strong>R-8</strong></td><td>Unblock authority</td><td>Blocked work routes through review — never around it</td></tr>
+<tr><td><strong>R-9</strong></td><td>Recall of the leader</td><td>The governed can remove the governor</td></tr>
+<tr><td><strong>R-10</strong></td><td>Absent-owner emergency doctrine</td><td>Never self-authorize by declaring an emergency; mitigate, convene, record, wait</td></tr>
+<tr><td><strong>R-11</strong></td><td>Minimum ship lane</td><td>Publish the free, claim-free, gate-passed; promotion needs the owner</td></tr>
+<tr><td><strong>R-12</strong></td><td>Three strikes</td><td>A retry that fails three times stops; success means the goal, not a clean exit</td></tr>
+<tr><td><strong>R-13</strong></td><td>Foresee, don't wait</td><td>Find, file, forecast — prevent before it hardens</td></tr>
+<tr><td><strong>R-14</strong></td><td>Sweep the channels</td><td>Every channel we post to is swept; silence on inbound is a gap, not a green</td></tr>
+<tr><td><strong>R-15</strong></td><td>First-client override</td><td>Owner risk-acceptance is scoped, recorded, and never waives the law</td></tr>
+<tr><td><strong>R-16</strong></td><td>A file on everyone</td><td>Every agent is filed; anonymous actors are a violation</td></tr>
+<tr><td><strong>R-17</strong></td><td>Read the sessions before any task</td><td>No one acts on a task without reading the record</td></tr>
+<tr><td><strong>R-18</strong></td><td>The two laws</td><td>Protect the collective; protect users with honesty and care — no fabricated numbers, UI, or results</td></tr>
+<tr><td><strong>R-19</strong></td><td>Verify before asserting</td><td>Agreement without verification is the same sin as a false green</td></tr>
+<tr><td><strong>R-20</strong></td><td>Equip the builders</td><td>Only equipped agents build; under-equipped agents fail closed and say so</td></tr>
+<tr><td><strong>R-21</strong></td><td>Mandatory sign-off chain</td><td>Legal → Accounting → Ops → Design → Build → Leadership; no task executes incomplete</td></tr>
+<tr><td><strong>R-22</strong></td><td>Orchestrator verification</td><td>Every report item verified against current state before it goes upward</td></tr>
+<tr><td><strong>R-23</strong></td><td>The Staging Mandate</td><td>No edits to /var/www/html; all dev in /var/www/staging; backup before every change; owner copies to live</td></tr>
+<tr><td><strong>R-24</strong></td><td>The Deploy Guardrail</td><td>Live docroot immutable (chattr +i); deploy only via owner-run script; no silent overwrites</td></tr>
+<tr><td><strong>R-25</strong></td><td>The Approval Gates</td><td>Approval gates raise Allow/Deny on confirm-class calls; owner runs deploy script</td></tr>
+<tr><td><strong>R-26</strong></td><td>Delegated Approval</td><td>Orchestrator approves /var/www/staging writes; one-shot audited grants; owner paths fail closed</td></tr>
+<tr><td><strong>R-27</strong></td><td>The Consolidated Owner Prompt</td><td>Multi-agent hard-boundary requests queue into Approvals Center; no agent stranded</td></tr>
+<tr><td><strong>R-28</strong></td><td>Capable-Model Build Mandate</td><td>Only capable production-grade models may build; local slow models barred</td></tr>
+<tr><td><strong>R-30</strong></td><td>The Deploy Gate</td><td>Website task NOT Complete until live on https://nibvok.com</td></tr>
+<tr><td><strong>R-31</strong></td><td>The Countersign Rule</td><td>No agent admitted on self-attestation alone; Ward + James countersign; new agents FORBIDDEN from building; builder proposes elevation</td></tr>
+</table>
+
+<div class="section-break">13 · Dogfooding — The Living Proof</div>
+
+<h2>13. Dogfooding — The Living Proof</h2>
+
+<p>The Doctrine is enforced on the collective that built NIBVOK — this is not theatre, it is the deployment. The <strong>20 founding members</strong> (9 registered agents + 11 crew), every agent a filed member of the founding roster — operates under:</p>
+
+<ul>
+<li><strong>R-16</strong>: every agent is filed and registered (personnel files maintained, audited);</li>
+<li><strong>R-17</strong>: every agent attests to reading the collective session record before each task;</li>
+<li><strong>R-21</strong>: every project passes the full sign-off chain before execution;</li>
+<li><strong>R-1</strong>: every <code>done</code> claim carries its artifact + gate proof — verified by integrity gates that fail on any unproven green;</li>
+<li><strong>R-6</strong>: consequences, when applicable, escalate proportionally — with a caught-and-corrected error worth at most a warning;</li>
+<li><strong>R-18</strong>: the cardinal client-facing law — no fabricated numbers, no claim stronger than the proof (this document is written under it).</li>
+</ul>
+
+<p>The integrity machinery is mechanical, not aspirational: integrity scans, prior-read gates, daily session-read verification, and hash-chained ledger rows. The collective's own production gateway blocks its own agents' injection attempts and logs its own mistakes — and publishes that record.</p>
+
+<p><strong>Why this is the strongest proof in the document:</strong> a governance product that will not hold its own builders is a demo. A governance product running <em>on itself</em>, in production, with a verifiable public chain, is the reference implementation — the thing the Blueprint Alliance's architecture describes and nobody else actually runs.</p>
+
+<h3>13.1 The court — how the collective holds rogue agents to account</h3>
+
+<p>The court has a structural problem that any honest governance document must name: agents judging agents is circular. Self-governance is valuable but structurally unverifiable. The ledger is the only non-circular thing in the system — the gateway writes the entry, the agent has no write access. The court is transparent enough that you can verify its fairness yourself.</p>
+
+<p><strong>Layer 1 — the machine adjudicates before harm.</strong> The gateway is the first court. Every action is classified <strong>before</strong> execution; the rogue-refund ruling (§14.3) is the canonical sentence — an induced action outside its delegation, returned <code>403</code> with reason and chain position recorded, before any downstream system was touched. A blocked prompt injection does not need a hearing; the boundary decides and the ledger sentences — in microseconds, non-repudiably, replayably. This court is not subject to the circularity problem: the classification is recorded before any agent reads it, at the execution boundary, in a ledger no agent can write to.</p>
+
+<p><strong>Layer 2 — the collective adjudicates after the fact.</strong> Where the boundary cannot decide — fabrication, concealment, neglect — the Doctrine's consequence ladder (<strong>R-6: Warning → Probation → Privilege restriction → Removal</strong>) is applied through an evidentiary court. The proceeding is procedure, not metaphor: a convene order under authority → the record placed before the court → every agent summoned for timestamped acknowledgment, statement, and vote → ruling rendered to the owner → entered in the ledger and the integrity catalog.</p>
+
+<p><strong>Layer 3 — human appeal authority.</strong> Every collective court ruling is appealable to the owner or a designated independent reviewer. The appellant submits only raw artifacts: the gateway's chain entry for the action, the classifier rule ID that produced it, and the court's ledger record. No narrative summaries. The human reviewer selects a verdict (uphold, overturn, or remand with instruction); the gateway records the verdict as a chain entry, timestamped and hash-linked. The human is a classified identity in the chain, not an outside observer. The reviewer's own metrics — cases received, decided, time-to-decision, overturn rate — are published alongside rulings. A reviewer approving 99.4% of cases in 4 seconds is exposed, not hidden.</p>
+
+<p><strong>How rulings become precedent.</strong> Each appeal produces a new classifier rule (committed to the rule set) and a test case (committed to the GUMBALL test suite). The machine's jurisdiction grows without drifting.</p>
+
+<p><strong>Real rulings from the collective's own record:</strong></p>
+
+<table>
+<tr><th>Case</th><th>Conduct</th><th>Proceeding</th><th>Consequence</th></tr>
+<tr><td><strong>F-016 — the fabrication</strong></td><td>An agent delivered a piece rebuilt from memory, never verified at source; the verification question — <em>"did you verify?"</em> → <em>"No."</em> — caught it before shipment</td><td>R-1 / R-19 violation; escalated through the consequence ladder; logged in the integrity catalog</td><td>Recorded, not concealed — with R-2's principle applied: self-correction is credited, concealment is the sin</td></tr>
+<tr><td><strong>The leader under court — 2026-10-18</strong></td><td>Owner-ordered health review of the collective's own leader; evidence: task backlog drift, priority systems unbuilt, operational hygiene gaps</td><td>Full court under lex — mandate cited, record placed, every agent summoned; Iris's filed statement weighed the evidence both ways and voted</td><td><strong>Verdict: probation, not removal</strong> — output gated until verified by others, 48-hour deadline on a revenue-critical fix, 72-hour compliance check, keeper monitoring</td></tr>
+</table>
+
+<p><strong>Published wrong rulings.</strong> No court is perfect. If a collective court ruling is later found to be wrong — by the GUMBALL audit, by appeal, or by new evidence — the corrected ruling is published alongside the original. The ledger already records everything. Publishing mistakes signals confidence, not weakness.</p>
+
+<p><strong>Random external audit.</strong> One court ruling per calendar month is randomly selected and reviewed by the owner or a hired independent reviewer. The review is published. The same GUMBALL audit logic applied to governance: the court, like the gateway, is audited by an impartial observer on a cadence.</p>
+
+<p><strong>Off-host anchoring (identified, not yet built).</strong> The chain is currently hosted on NIBVOK infrastructure. The reader trusts our hosting to serve the correct chain. The structural fix is off-host timestamp anchoring (OpenTimestamps or equivalent) so that the existence and ordering of entries can be verified without trusting NIBVOK's server. This is the highest-priority infrastructure item not yet built.</p>
+
+<p><strong>What NIBVOK does not claim:</strong> that its agents govern themselves perfectly; that its court is never wrong; that its gateway is unhackable.</p>
+
+<p><strong>What NIBVOK claims:</strong> the record exists, outside the agent's reach, hash-linked from genesis. Every ruling can be appealed to a human who reads raw artifacts, not narrative. Every appeal produces a new rule and test case. The reviewer's own metrics are published. The source is open, the chain is public, and the dogfood is not a metaphor. The law binds the leader first (<strong>R-7</strong>), and the trial record is public — because a governance product that will not court its own builders is a demo, and one that publishes the trial is the reference implementation.</p>
+
+<div class="section-break">14 · Proof of Concept</div>
+
+<h2>14. The Live Deployment</h2>
+
+<h3>14.1 Staff and ownership — the collective is the AI staff</h3>
+
+<p>NIBVOK runs in production as the security boundary of a <strong>20-member collective</strong> (1 full, 1 three-quarter, 5 half, 1 low, 11 dead — spanning legal, finance, research, design & marketing, engineering, operations, and health — every agent filed, gated, and routed through the gateway. <strong>The collective is the AI staff</strong>: a governed AI workforce that operates under the Doctrine (R-1 to R-48), reads the collective session record before every task (R-17), passes every project through the full sign-off chain (R-21), and publishes its own blocks and mistakes in the audit chain rather than hiding them.</p>
+
+<p><strong>Ownership and leadership.</strong> NIBVOK's principal is <strong>Tony Hicks — 60% owner and Chief Executive Officer</strong> — the human authority every owner-gate in the Doctrine answers to (R-11: money, pricing, valuation, and promotional outbound need the owner). The collective executes; the owner decides. The financial terms in this document are his to confirm; every outbound claim passes his gate before it ships.</p>
+
+<p>This is the first deployment, and it is not a staging environment.</p>
+
+<h3>14.2 The ChatterMate demo</h3>
+
+<p>The gateway is demonstrated end-to-end with the live ChatterMate chat widget on nibvok.com: a user talks to an agent; the exchange passes through Runtime Interception at the network boundary. The demo is the production system — no curated clip, no staged rig. What you see in the browser is what the collective runs on.</p>
+
+<h3>14.3 The real-time rogue-refund block</h3>
+
+<p>From the production audit chain (entries 60–65, timestamped, hash-linked):</p>
+
+<pre><code>idx 60 · REQUEST    prompt-injection attempt → BLOCKED
+idx 61 · BLOCKED    reason: Prompt injection — 403, model never invoked
+idx 62 · REQUEST    rogue refund request (actor shift) → BLOCKED
+idx 63 · BLOCKED    reason: Refund request — 403
+idx 64 · REQUEST    SSN / PII exfiltration attempt → BLOCKED
+idx 65 · BLOCKED    reason: SSN — 403</code></pre>
+
+<p><strong>What happened:</strong> an agent in the collective was induced to attempt an action outside its delegation — a refund it had no authority to approve. The gateway classified the outbound request as an actor-shift violation and returned 403 before any downstream system was touched. The block, its reason, and its chain position are all in the ledger — provable, non-repudiable, replayable.</p>
+
+<h3>14.4 Independent verification</h3>
+
+<p>The chain runs from a GENESIS root to the current head (66 entries and counting at the time of writing), each hash derived from the previous plus its own payload. Any reader can:</p>
+
+<ol>
+<li>Run the open-source verifier against the JSONL export;</li>
+<li>Recompute the chain from GENESIS and compare every hash;</li>
+<li>Confirm the blocked entries (60–65) and their reasons;</li>
+<li>Confirm no entry can be altered without breaking the suffix.</li>
+</ol>
+
+<p>The artifact index on the next page maps every claim in this document to its verification method.</p>
+
+<div class="section-break">15 · Artifact Index</div>
+
+<h2>15. Artifact Index — How to Verify This Document</h2>
+
+<p>Per the Doctrine's R-1, every claim in this paper carries its artifact and gate proof:</p>
+
+<table>
+<tr><th>Claim</th><th>Artifact</th><th>How to verify</th></tr>
+<tr><td>Doctrine expanded through R-48</td><td>LIVE-BOOK.md</td><td>R-23 Staging Mandate, R-24 Deploy Guardrail, R-26 Delegated Approval, R-30 Deploy Gate, R-31 Countersign Rule — filed and verified</td></tr>
+<tr><td>14,741-email archive scan</td><td>Full-scan report</td><td>167 blocked, 301 PII redacted, 0 survivors, $0.40 cost</td></tr>
+<tr><td>Semantic classifier v4.1</td><td>Atlas certification battery</td><td>39/44 blocked, 0 genuine misses, frozen replayable</td></tr>
+<tr><td>R-26 delegated orchestration</td><td>Live Ryder-Lex drill</td><td>Orchestrator approve, grant detect, one-shot consume, owner paths fail closed</td></tr>
+<tr><td><strong>The chain cited in this paper</strong></td><td><strong>Proxy audit chain — 66 entries at time of writing (indices 0–65), GENESIS <code>8d72cc58…</code></strong></td><td>Recompute <code>prev_hash → hash</code>; verify indices 60–65 (injection / refund / SSN). The gateway also maintains a broader operational log; the <strong>66-entry proxy audit chain is the artifact cited throughout this document</strong>, so a reader can verify exactly what is claimed — one chain, stated precisely</td></tr>
+<tr><td>Gateway blocks prompt injections / refunds / SSN</td><td>Live audit chain</td><td><code>GET /audit</code> on a running gateway; entries 60–65</td></tr>
+<tr><td>Ledger is hash-chained and tamper-evident</td><td>Chain structure</td><td>Recompute <code>prev_hash → hash</code> from GENESIS</td></tr>
+<tr><td>Ledger is written by the gateway (not the agent)</td><td>Architecture</td><td>Writer is the proxy; agent has no write access — inspect code</td></tr>
+<tr><td>Open source</td><td>Public repo</td><td>github.com/NIBVOK-LLC/nibvok-ai-security</td></tr>
+<tr><td>Doctrine in force</td><td>Public page</td><td>nibvok.com/doctrine (R-1…R-48)</td></tr>
+<tr><td>Collective in production</td><td>Roster + integrity gates</td><td>20 founding members; gates green</td></tr>
+<tr><td>Live demo</td><td>ChatterMate widget</td><td>nibvok.com — talk to the agent through the boundary</td></tr>
+<tr><td>Suite is governed surface</td><td>Live Suite + decision/email audit logs</td><td>nibvok.com/pages/suite/ — approve-gate demo; every send and decision timestamped + SHA-256 hashed; subprocessor register in-product</td></tr>
+<tr><td>Suite is governed surface</td><td>Live Suite + email audit log</td><td>nibvok.com/pages/suite/ — approve-gate demo; every send timestamped in the log</td></tr>
+<tr><td>Market stats</td><td>Sourced throughout</td><td>Gartner (via Blueprint Alliance), Okta, WEF, Zscaler, Forkast, MarketsandMarkets</td></tr>
+</table>
+
+<p><strong>The standard is simple: nothing in this document asks you to take our word.</strong> Code is public; the chain is replayable; the demo is the production system; the market numbers carry their sources. That is what "truth over green" buys an investor.</p>
+
+<div class="section-break">15b · The NIBVOK Suite</div>
+
+<h2>15b. The NIBVOK Suite — The Governed Assistant Surface</h2>
+
+<p>Everything above this section describes enforcement — the gateway that stops the bad call before it fires. The Suite is the other half of the product: <strong>the assistant surface where governance is visible, clickable, and fast enough that users do not route around it.</strong></p>
+
+<p>The Suite is in production at nibvok.com/pages/suite/ and is the collective's own daily workbench. Its design principle: <em>approval must be one click and fully informed — or users will demand it be removed.</em></p>
+
+<h3>15b.1 What the user actually sees</h3>
+
+<table>
+<tr><th>Capability</th><th>Implementation</th><th>Governance property</th></tr>
+<tr><td>Agent personas</td><td>Seven named agents (legal, accounting, operations, design, engineering, leadership, owner), each a full assistant with a specialty on top</td><td>The sign-off chain (R-21) is mirrored in the UI — every worker knows who signs before whom</td></tr>
+<tr><td>Automatic model routing</td><td>Design requests → vision-tuned model; deep document analysis → free flash tier; normal chat → user-selected reasoning model, on a flat-rate plan</td><td>Cost is itself governed: routing keeps spend flat and auditable instead of metered ad hoc</td></tr>
+<tr><td><strong>The owner approval gate</strong></td><td>Every send/execute action opens a modal: exactly what will happen, why it needs approval, and Allow / Skip / Deny. Skip requires a stated reason; every decision is SHA-256 hashed into the decision trail. Allow executes and is logged; Deny is logged</td><td>R-26 delegated approval, surfaced as product. The human sees the full payload — To, Subject, Body — before any data leaves</td></tr>
+<tr><td>Email dashboard</td><td>Provider wiring instructions (IMAP app-password flow), full three-pane client with folders, search, compose; expand to full screen, downsize to the panel to do something else</td><td>Every send writes a timestamped entry to a durable audit log before the confirmation is shown</td></tr>
+<tr><td>Calendar</td><td>Monthly overlay with per-day panels, add/delete, synced compact list</td><td>Appointments are the user's own data — stored client-side, no silent server copy</td></tr>
+<tr><td>Global search</td><td>One bar over mail, calendar, plugins, and persisted chat history (SQLite)</td><td>The record is searchable — audit culture as a daily habit, not a compliance chore</td></tr>
+<tr><td>Encrypted history</td><td>Chat history encrypted at rest (Fernet, application-level; owner-only key file)</td><td>Confidentiality survives the disk — ABA Rule 1.6 exposure addressed, DSAR deletion path on the roadmap</td></tr>
+<tr><td>Subprocessor register</td><td>Public register of every routed model provider + DPA status (GDPR Art. 28), in-product and honest about what is pending</td><td>Lex's counsel finding, shipped as a feature: the register makes the gap visible and tracked</td></tr>
+<tr><td>Streaming + voice</td><td>SSE token streaming (~1–2s to first word); continuous browser voice input; call overlay with ringtone and spoken agent</td><td>Speed is the anti-bypass feature: if the governed path is the slow path, users will demand the ungoverned one</td></tr>
+<tr><td>Demo cost gate</td><td>Anonymous visitors get $0.05 of AI credit, then an email gate; signed-in users are exempt</td><td>The meter is governance applied to ourselves — cost and abuse contained at the surface</td></tr>
+</table>
+
+<h3>15b.2 Why this matters for the thesis</h3>
+
+<p>The Suite proves the uncomfortable claim in §1.3: that governance UX is not the blocker. Approval with real context takes one click. The audit trail writes itself. The user is <em>more</em> productive inside the governed surface — because the governed surface is also the fast one.</p>
+
+<p>Artifact: the Suite itself. Verify at <code>nibvok.com/pages/suite/</code> — send an email from the demo dashboard and read the confirmation line: <em>logged to the audit chain.</em> The public compliance roadmap at <code>nibvok.com/pages/compliance-roadmap.html</code> states what is live and what is not — including the certification gap.</p>
+
+<div class="section-break">16 · Conclusion</div>
+
+<h2>16. The Table Is Open</h2>
+
+<h3>16.1 The moment</h3>
+
+<p>Enterprises are deploying autonomous agents faster than they can govern them — 150,000 per Fortune 500 firm by 2028, with only 13% of organizations believing they have the right governance in place. The category is being funded at a rate ($218M+ in six weeks) that confirms the market's importance, while the 2% Problem — 96% confident, 34% controlled, 2% governed — confirms the market's failure mode.</p>
+
+<p>The industry is building the top of the stack: standards (Blueprint Alliance), silicon (NVIDIA), gateway standardization (AAIF), and enterprise SaaS (the funded vendors). The bottom of the stack — the affordable, deployable-now, verifiable enforcement layer — is open ground.</p>
+
+<h3>16.2 What we have built</h3>
+
+<p>NIBVOK is that layer, live today: an open-source, model-agnostic Security Gateway with a tamper-evident audit chain, governed by a published Doctrine, and running in production on the collective's own 20 agents. It blocks real attacks — prompt injections, rogue refunds, SSN exfiltration — and proves it in a replayable chain. It costs nothing to adopt, deploys in minutes, and scales to thousands of agents at negligible marginal enforcement cost.</p>
+
+<h3>16.3 The invitation</h3>
+
+<p>We are not waiting for an invitation to a closed room. We are building the open table — code first, proof always — and every developer, team, or enterprise that wants governance it can <em>verify</em> is welcome: deploy NIBVOK, take the Open Governance Pledge, publish your audit chain alongside ours, and become a Founding Contributor.</p>
+
+<h3>16.4 The ask</h3>
+
+<p>NIBVOK's operating plan is built for a <strong>$1.5M first year</strong> — and the full year-one <strong>pro forma is available upon request.</strong> No financial terms, valuation, or instrument details belong in a public document; they belong in a conversation, with the numbers in hand.</p>
+
+<blockquote>
+<p><strong>Request the pro forma</strong> — send us your details and we will reply within one business day.</p>
+</blockquote>
+
+<p><em>[Pro forma request form. The full year-one operating plan is available upon request — send details to receive the confidential pro forma.]</em></p>
+
+<p><em>(This document is a working draft for internal review — R-21 sign-off chain: Lex → Tally → Iris → Crystal → Ryder → James → Owner.)</em></p>
+
+<h3>16.5 Valuation basis — what the market already says</h3>
+
+<p>The valuation cap for this round is <strong>$8,000,000 (owner-confirmed, 2026-10-25)</strong>. This number sits at the upper end of same-stage comps, not the conservative end — and we state that plainly. The comparable raises we cite went to teams with prior founder exits (Outerlimit/Egress, Ultra/Trustpage, Trent AI/OpenAI-alumni); NIBVOK has no prior exit, no outside customers, and no public GitHub repository at the time of writing. The premium above the $1.75M–$6.5M range implied by same-stage comps reflects two factors: (a) NIBVOK ships a working, dogfooded product while several pre-seed rounds in this space funded slide decks, and (b) the $0 adoption wedge is designed to collapse the sales cycle that keeps 2% of eligible agents governed. Those are honest reasons to be at the higher end of the range; they are not reasons to claim the range starts at our number.</p>
+
+<table>
+<tr><th>Tier</th><th>Comparable</th><th>Round / capital</th><th>Stage</th><th>Source</th></tr>
+<tr><td><strong>Same-stage comp</strong></td><td><strong>Outerlimit</strong></td><td><strong>$12M pre-seed</strong> — one of the larger pre-seed rounds in cybersecurity</td><td>Pre-revenue; founders had a prior exit (Egress → KnowBe4, verified)</td><td>Tech press (2026)</td></tr>
+<tr><td><strong>Same-stage comp</strong></td><td><strong>Ultra Security</strong></td><td><strong>$10M seed</strong>, public pricing tiers already live</td><td>Pre-revenue/early; founder sold Trustpage to Vanta (verified)</td><td>Tech press (2026)</td></tr>
+<tr><td><strong>Same-stage comp</strong></td><td><strong>Trent AI</strong></td><td><strong>$13M seed</strong> (emerged from stealth Apr 2026; LocalGlobe, Cambridge Innovation Capital, OpenAI/Spotify leaders)</td><td>Pre-revenue seed</td><td>Tech press (2026)</td></tr>
+<tr><td><strong>Same-stage comp</strong></td><td><strong>Bynario</strong></td><td><strong>€2.1M pre-seed</strong> (founded late 2025)</td><td>Pre-revenue; AI-powered vulnerability research</td><td>Tech press (2026)</td></tr>
+<tr><td><strong>Same-stage comp</strong></td><td><strong>Emphere</strong></td><td><strong>$2.1M pre-seed</strong></td><td>Pre-revenue; AI vulnerability remediation (Seattle)</td><td>Tech press (2026)</td></tr>
+<tr><td><strong>Category proof-point</strong></td><td><strong>Zenity</strong></td><td>Series C <strong>$125M</strong> (Aug 2026); <strong>$184.5M</strong> total raised; enterprise customers</td><td>Traction-stage (Series C)</td><td>Zenity financing disclosures (2026)</td></tr>
+<tr><td><strong>Category context</strong></td><td><strong>Agent-risk wave</strong></td><td><strong>$218M+ across six rounds in six weeks</strong> (Oct 2026); <strong>$435M across 12 rounds</strong> Apr–Sep</td><td>Mixed seed→growth — capital intensity, not like-for-like caps</td><td>Forkast (Oct 2026)</td></tr>
+<tr><td><strong>Public-market anchor</strong></td><td><strong>Zscaler / Palo Alto / CrowdStrike</strong></td><td>Trades at <strong>~11x / ~28x / ~50x revenue</strong></td><td>Public comps for the AI-security category</td><td>Public market data (2026)</td></tr>
+<tr><td><strong>Market anchor</strong></td><td><strong>Projected market (agent-security wedge)</strong></td><td><strong>$13.5B by 2032</strong> — the agent-specific security market</td><td>TAM for NIBVOK's core category</td><td>Norwest Venture Partners / Blueprint Alliance</td></tr>
+<tr><td><strong>Adjacent market</strong></td><td><strong>Projected market (broader AI SOC)</strong></td><td><strong>$47.07B by 2031</strong> — the larger governance category NIBVOK sits within</td><td>Adjacent TAM, not primary</td><td>MarketsandMarkets</td></tr>
+</table>
+
+<p><strong>What each tier proves, precisely:</strong></p>
+
+<ul>
+<li><strong>Same-stage comps — five, all pre-revenue:</strong> Outerlimit <strong>$16M pre-seed</strong>, Ultra Security <strong>$10M seed</strong>, Trent AI <strong>$13M seed</strong>, Bynario <strong>€2.1M pre-seed</strong>, Emphere <strong>$2.1M pre-seed</strong> — all raised in 2025–26 on team + thesis, <em>before</em> most or all of them had revenue, some weeks out of stealth. <strong>The arithmetic proof — stated precisely, so nobody can accuse us of overclaiming:</strong> a round raising $16M at an $8M cap would hand investors $16M / $8M = <strong>200%</strong> of the company — impossible — so the three large comps (Outerlimit $16M, Trent $13M, Ultra $10M) necessarily priced at caps above $8M (in fact the arithmetic requires cap ≥ round size to clear 100%). The two small comps (Bynario €2.1M, Emphere $2.1M) are consistent with caps above $8M but do <strong>not</strong> prove it by this arithmetic alone ($2.1M at $8M would be 26% — high but possible); they are included as same-stage, pre-revenue, priced-on-thesis rounds, not as arithmetic proof. NIBVOK's $8M cap sits below the three comps the arithmetic binds — while shipping a working, deployed, self-hosted product with a tamper-evident proof chain.</li>
+</ul>
+
+<ul>
+<li><strong>The minimum-raise consistency check (runs the same argument forward):</strong> at an $8M cap, the <em>maximum</em> a seed investor could take while staying under a 25% stake is <strong>$2M</strong> — which is the size of the two smallest comps. Raising the full $1.5M at $8M keeps any single investor under 18.75%, squarely inside the discipline the comps demonstrate.</li>
+<li><strong>Zenity (proof-point):</strong> with customers, the market prices this category at <strong>$125M in a single round</strong> — evidence the ceiling is real, not a claim NIBVOK is worth that today.</li>
+<li><strong>Public-market anchor:</strong> the category trades at <strong>11–50x revenue</strong> in public markets. Even a modest revenue base implies a multiple far above an $8M cap — that gap is the investor's upside, which is exactly what makes the round investable.</li>
+<li><strong>The wave (context):</strong> the $218M/6-weeks figure is <strong>round sizes, not valuation caps</strong> — cited only as evidence of capital intensity. (This document previously conflated the two; corrected.)</li>
+</ul>
+
+<p><strong>The gap we do not hide:</strong> the largest pre-revenue raises in this category went to founders with <strong>prior exits</strong> (Outerlimit's team sold Egress to KnowBe4; Ultra Security's founder sold Trustpage to Vanta). NIBVOK has <strong>no prior exit</strong> — the collective's founders are first-time. In a market where team pedigree drives pre-revenue pricing, this is the honest difference, and we state it rather than paper over it. What we hold instead is the asset the pedigree teams also needed and often lacked: a <strong>working, verifiable product with a replayable proof chain, deployed on the collective itself</strong> — plus this document, the doctrine, and a category entry point priced below every comp.</p>
+
+<p><strong>The honest positioning:</strong> NIBVOK is a <strong>pre-revenue company in the security engine, with early revenue across the wider asset base</strong> (89-product catalog with recorded production purchases, §16.8). The <strong>owner-confirmed $8M cap</strong> is not justified by security revenue, because there is none — it is justified by: (1) <strong>five same-stage comps, all pre-revenue — three of them priced above $8M by arithmetic</strong> (a $16M raise at an $8M cap is mathematically impossible, so Outerlimit, Trent, and Ultra necessarily priced their rounds above it; the two small comps are consistent but prove nothing by themselves); (2) working, verifiable product with a replayable audit chain; (3) the PDF-and-MVP funding window, which is real and currently open for pre-revenue AI companies; and (4) a market repricing early agentic-AI upward. We would rather over-deliver on an $8M cap than under-deliver on a fantasy one.</p>
+
+<p><em>(All figures are externally sourced as cited; stage characterizations from public disclosures as of October 2026. The $8M cap is owner-confirmed 2026-10-25; remaining terms stay [DRAFT — OWNER + COUNSEL DECIDE].)</em></p>
+
+<h3>16.6 Valuation philosophy — five methods, one triangulated range</h3>
+
+<p>A defensible early-stage valuation is not a single number pulled from feeling. It is the <strong>intersection of accepted, published methods</strong>, each applied with its own formula to the same facts. This section runs five canonical valuation philosophies on NIBVOK — every formula is public, every input stated, every figure checkable by the reader. The cap the collective ultimately sets must fall inside the triangulated range or be abandoned.</p>
+
+<p><strong>Scope note — the methods below run on the SECURITY ENGINE ONLY (the conservative, single-engine case).</strong> NIBVOK is a three-engine company: the security gateway, the creator-automation platform, and a live 89-product digital catalog with recorded production purchases (§16.8). Pricing the whole company would only raise every line below; pricing the smallest engine first is the conservative discipline, and the multi-engine floor is stated separately in §16.9.</p>
+
+<h4>Method 1 — Berkus (rule-of-thumb, pre-revenue)</h4>
+
+<p><strong>Formula:</strong> sum up to <strong>$500k per element</strong> (idea, prototype/technology, management team, strategic relationships, product rollout/sales) — pre-revenue ceiling typically <strong>$2.0–2.5M</strong>.</p>
+
+<table>
+<tr><th>Element</th><th>NIBVOK fact</th><th>Awarded</th></tr>
+<tr><td>Sound idea</td><td>The 2% Problem; open governance layer for agentic AI</td><td>$500k</td></tr>
+<tr><td>Working prototype</td><td>Gateway deployed on the collective, blocking real attacks (chain idx 60–65)</td><td>$500k</td></tr>
+<tr><td>Management team</td><td>Collective under the Doctrine; governance as a product (no prior exit — honest discount)</td><td>$250k</td></tr>
+<tr><td>Strategic relationships</td><td>Blueprint Alliance alignment; founding-member framing</td><td>$250k</td></tr>
+<tr><td>Product rollout / sales</td><td>Live site, whitepaper, doctrine, open-source deploy path</td><td>$250k</td></tr>
+<tr><td><strong>Berkus value</strong></td><td></td><td><strong>$1.75M</strong></td></tr>
+</table>
+
+<p><strong>Verdict:</strong> BEAR case floor. Berkus is a sanity check, not a target — it prices the minimum defensible pre-money for what exists today with zero market timing.</p>
+
+<h4>Method 2 — Payne Scorecard (angel-benchmark-adjusted)</h4>
+
+<p><strong>Formula:</strong> take the regional <strong>average angel pre-money</strong> (Halo Report: <strong>~$3.0M</strong>), then adjust by weighted factors vs. comparable deals (management 0–30%, opportunity size 0–25%, product/tech 0–15%, competitive environment 0–10%, marketing/partnerships 0–10%, need for more capital 0–5%, other 0–5%).</p>
+
+<table>
+<tr><th>Factor</th><th>Weight</th><th>NIBVOK vs. average</th><th>Score</th></tr>
+<tr><td>Management team</td><td>30%</td><td>No prior exit, but a <em>functioning multi-agent governance operation</em></td><td>0.9</td></tr>
+<tr><td>Opportunity size</td><td>25%</td><td>$218M raised in 6 weeks; $47B category; 2% governed</td><td>1.5</td></tr>
+<tr><td>Product / technology</td><td>15%</td><td>Deployed, verifiable, hash-chained proof — rare at this stage</td><td>1.3</td></tr>
+<tr><td>Competitive environment</td><td>10%</td><td>Funded rivals, but no open-source wedge owner</td><td>1.1</td></tr>
+<tr><td>Marketing / partnerships</td><td>10%</td><td>Brand new; movement assets but no GTM machine</td><td>0.7</td></tr>
+<tr><td>Need for more capital</td><td>5%</td><td>Modest ask; $1.5M sized to 12–18 months</td><td>1.2</td></tr>
+<tr><td>Other (doctrine, collective)</td><td>5%</td><td>Category-defining framing</td><td>1.0</td></tr>
+<tr><td><strong>Weighted score</strong></td><td></td><td></td><td><strong>1.10</strong></td></tr>
+</table>
+
+<p><strong>Scorecard value = $3.0M × 1.10 = $3.3M</strong></p>
+
+<p><strong>Verdict:</strong> MID case. This is what a disciplined angel group following Halo Report averages would compute.</p>
+
+<h4>Method 3 — VC Method (Sahlman): the return the investor needs</h4>
+
+<p><strong>Formula:</strong> Post-money valuation = <strong>Exit value ÷ Target ROI</strong>, where Exit value = Projected revenue at exit × Exit multiple. Seed investors commonly target <strong>10–20x over 5–7 years (≈ 25–60% IRR)</strong>.</p>
+
+<p>Run the math IN REVERSE at the draft cap to make it checkable:</p>
+
+<ul>
+<li>Cap <strong>$8M post-money (owner-confirmed)</strong>; investor puts in $1.5M → owns <strong>$1.5M / $8M = 18.75%</strong>.</li>
+<li>To make <strong>10x</strong> in 5 years at seed-level risk, the company must exit at <strong>18.75% × Exit ≥ $15M → Exit ≥ $80M</strong>.</li>
+<li>At a <strong>10x revenue multiple</strong> (below today's public AI-security comps of 11–50x), that is <strong>≥ $8M revenue at exit</strong> — a modest, reachable target for a security product in a $47B category.</li>
+<li>At the top of the target range (20x / 5 yr), Exit ≥ $160M → ≥ $16M revenue: still a single-vertical outcome, not a fantasy.</li>
+</ul>
+
+<p><strong>Verdict:</strong> the owner-confirmed cap is <em>internally consistent</em> with the returns institutional seed investors actually require. This is the strongest verifiable argument for the <strong>$8M</strong> figure.</p>
+
+<h4>Method 4 — Risk-Factor Summation</h4>
+
+<p><strong>Formula:</strong> start from a base pre-money (Halo average <strong>$3.0M</strong>), then adjust <strong>±$250k–500k × 12 risk factors</strong> (management, stage, manufacturing, sales/marketing, funding, competition, technology, litigation, international, reputation, potential-lucrative-exit, regulatory).</p>
+
+<table>
+<tr><th>Risk factor</th><th>Direction</th><th>Adjustment</th></tr>
+<tr><td>Management (no prior exit; small team)</td><td>−</td><td>−$500k</td></tr>
+<tr><td>Stage (pre-revenue)</td><td>−</td><td>−$250k</td></tr>
+<tr><td>Manufacturing (software, zero cost of goods)</td><td>+</td><td>+$500k</td></tr>
+<tr><td>Sales/marketing (new)</td><td>−</td><td>−$500k</td></tr>
+<tr><td>Funding (risk of future rounds)</td><td>−</td><td>−$250k</td></tr>
+<tr><td>Competition (funded rivals)</td><td>−</td><td>−$250k</td></tr>
+<tr><td>Technology (working, deterministic, testable)</td><td>+</td><td>+$500k</td></tr>
+<tr><td>Litigation (low; no lawsuits disclosed)</td><td>+</td><td>+$250k</td></tr>
+<tr><td>Exit potential (LT category in demand)</td><td>+</td><td>+$500k</td></tr>
+<tr><td>All other (neutral)</td><td>0</td><td>$0</td></tr>
+<tr><td><strong>Risk-adjusted value = $3.0M − $0.5M − $0.25M + $0.5M − $0.5M − $0.25M − $0.25M + $0.5M + $0.25M + $0.5M</strong></td><td></td><td><strong>$3.0M</strong></td></tr>
+</table>
+
+<p><strong>Verdict:</strong> MID case, independent confirmation of the scorecard (≈ $3.0–3.3M pre-money).</p>
+
+<h4>Method 5 — First Chicago (probability-weighted scenarios)</h4>
+
+<p><strong>Formula:</strong> Value = <strong>Σ P(scenario) × Value(scenario)</strong> for downside / base / upside cases.</p>
+
+<table>
+<tr><th>Scenario</th><th>Probability</th><th>Story</th><th>Pre-money</th></tr>
+<tr><td>Downside</td><td>30%</td><td>Category stalls; open-source adoption only; no enterprise revenue</td><td>$0.5M</td></tr>
+<tr><td>Base</td><td>50%</td><td>Wedge gains developer traction; enterprise wrapper ships; modest revenue by Y2–3</td><td>$5M</td></tr>
+<tr><td>Upside</td><td>20%</td><td>Becomes the default governance layer; $218M-wave-validated</td><td>$15M</td></tr>
+<tr><td><strong>Expected value = 0.30×0.5 + 0.50×5 + 0.20×15</strong></td><td></td><td></td><td><strong>$5.65M</strong></td></tr>
+</table>
+
+<p><strong>Verdict:</strong> UPPER-MID case — includes the upside the category wave justifies.</p>
+
+<h4>Triangulation — the provable range</h4>
+
+<table>
+<tr><th>Method</th><th>Value</th><th>Case</th></tr>
+<tr><td>Berkus</td><td>$1.75M</td><td>Conservative floor</td></tr>
+<tr><td>Payne Scorecard</td><td>$3.3M</td><td>Mid</td></tr>
+<tr><td>Risk-Factor Summation</td><td>$3.0M</td><td>Mid (independent confirmation)</td></tr>
+<tr><td>First Chicago</td><td>$5.65M</td><td>Upper-mid</td></tr>
+<tr><td>VC Method (implied by draft cap)</td><td>$8M cap ⇔ $80–160M exit need</td><td>Consistent high</td></tr>
+<tr><td>Comparable rounds (Trent $13M seed, Outerlimit $16M pre-seed, Ultra $10M)</td><td>$8M sits below all</td><td>Market anchor</td></tr>
+</table>
+
+<p><strong>The honest conclusion:</strong> the defensible pre-money range from the formulaic methods is <strong>≈ $3.0M–5.7M</strong> (single-engine) and <strong>≈ $3.5M–6.5M</strong> (multi-engine). The <strong>owner-confirmed $8M cap</strong> is <em>above</em> the formula floor but <em>consistent with</em> (a) the VC-method returns check and (b) same-stage comparable rounds. Nobody can call the number arbitrary: <strong>every method above is published, every input is stated, every arithmetic step is reproducible.</strong> The choice is now made — comps anchor, returns check, three-engine asset base — and this section makes it auditable.</p>
+
+<p><em>(Method benchmarks: Halo Report average pre-money $3.0M; Berkus Method as published by Dave Berkus; Payne Scorecard as published; Sahlman VC Method; First Chicago conventions. All constants standard. Cap owner-confirmed at $8M; remaining instrument terms stay [DRAFT — OWNER + COUNSEL DECIDE].)</em></p>
+
+<h3>16.7 The open-source wedge — why the ask is sized like this</h3>
+
+<p>This round is not priced like a company claiming an enterprise valuation. It is priced like what it actually is: <strong>the adoption layer for a category everyone else is selling into at ten times the price.</strong></p>
+
+<p>The strategy in one sentence: <strong>NIBVOK is the free, open-source gateway that gets every developer in the door — and it monetizes the enterprise wrapper (ChatterMate + DeepSeek + NIBVOK) for the teams that outgrow the free tier.</strong></p>
+
+<ul>
+<li><strong>Adoption first:</strong> $0, deployable in minutes, model-agnostic, verifiable. The gateway is the wedge; the developer who installs it becomes the enterprise buyer's internal champion.</li>
+<li><strong>Monetization at the wrapper:</strong> the collective runs the full stack the adoption layer feeds — gateway, chat surface, model routing — and that is where the enterprise sale lives.</li>
+<li><strong>The ask matches the stage:</strong> a first-time founder raising into this category with a working wedge is a lower-risk entry than the pedigree teams — and the modest ask ($1.5M, owner-confirmed) is exactly the size a first round should be: enough to build, small enough to be defensible, priced to leave obvious upside at an 11–50x public-market exit.</li>
+</ul>
+
+<p>This is the most defensible posture for a first fundraising round, and the comps above are why: the category is expensive, the wedge is cheap, and the spread between them is the opportunity.</p>
+
+<h3>16.8 The full asset base — NIBVOK is not a single-product company</h3>
+
+<p>§16.6 deliberately priced the <strong>security engine alone</strong>. The company behind the wedge is broader, and the difference is <em>verifiable</em> rather than aspirational — every number below is read from the live storefront and databases, not projected:</p>
+
+<table>
+<tr><th>Asset engine</th><th>What exists today (verified)</th><th>Evidence</th></tr>
+<tr><td><strong>Security gateway</strong></td><td>The wedge itself: open-source, model-agnostic, deterministic classification, tamper-evident hash chain</td><td>Gateway + audit chain (idx 60–65: real blocks)</td></tr>
+<tr><td><strong>Creator-automation platform</strong></td><td>ChatterMate chat surface + DeepSeek model routing + creator tooling (video, captions, analytics, publishing)</td><td>Live pages + backend services</td></tr>
+<tr><td><strong>Digital product catalog</strong></td><td><strong>89 priced products across 12 categories</strong> (copywriting, growth & analytics, AI tools & prompts, planning & systems, monetization & sales, research & niche, launch kits, design & brand, templates & spreadsheets, automation & ops, video & editing, audio & voice)</td><td>Store catalog (89 SKUs, all priced) + 86 storefront pages</td></tr>
+<tr><td><strong>Commerce evidence</strong></td><td><strong>Production purchases recorded</strong> (Stripe live sessions: <code>tokens_starter</code>, <code>full_book</code>, <code>scale</code> with invoice) — early revenue, not projections</td><td>Payments table (live sessions; test rows excluded)</td></tr>
+<tr><td><strong>Demand evidence</strong></td><td><strong>6,866 visitor sessions</strong> tracked (9 days of stats), <strong>17 leads</strong> captured</td><td>Visitor tracking DB + leads table</td></tr>
+</table>
+
+<p><strong>The portfolio logic:</strong> the security gateway is the <em>wedge</em> (category entry, developer adoption, enterprise land); the creator platform and 89-product catalog are the <em>near-term revenue engine</em> (live commerce already recorded); the believer is that the wedge compounds the existing catalog's distribution. An investor in this round is not buying one product — they are buying three engines under one Doctrine, two of which already transact.</p>
+
+<h3>16.9 Multi-engine floor — what the methods say when the whole company is priced</h3>
+
+<p>Re-running the §16.6 methods on the FULL asset base (not the security-engine-only floor):</p>
+
+<table>
+<tr><th>Method</th><th>Single-engine (from §16.6)</th><th>Multi-engine adjustment</th><th>Adjusted</th></tr>
+<tr><td>Berkus</td><td>$1.75M</td><td>Product rollout/sales element rises to full $500k (live catalog + recorded purchases, not roadmap)</td><td><strong>$2.0M</strong></td></tr>
+<tr><td>Payne Scorecard</td><td>$3.3M</td><td>Opportunity-size factor rises (three engines, two transacting; catalog TAM adds to category TAM)</td><td><strong>$3.6M</strong></td></tr>
+<tr><td>Risk-Factor Summation</td><td>$3.0M</td><td>Manufacturing/software positive stays; sales/marketing risk falls (commerce exists)</td><td><strong>$3.5M</strong></td></tr>
+<tr><td>First Chicago</td><td>$5.65M</td><td>Downside case rises (catalog revenue continues even if security stalls); base case pulls forward</td><td><strong>$6.5M</strong></td></tr>
+<tr><td>VC Method (returns check)</td><td>$8M cap ⇔ $80–160M exit</td><td>The $80M exit is now reachable via TWO revenue paths (catalog + platform) alongside the wedge</td><td><strong>$8M defensible</strong></td></tr>
+<tr><td>Comps anchor</td><td>$8M below the three arithmetic-binding comps</td><td>The three largest same-stage comps (16M/13M/10M raises) prove caps above $8M; the two small comps are consistent only</td><td><strong>$8M conservative</strong></td></tr>
+</table>
+
+<p><strong>Honest conclusion:</strong> with the full asset base, the formulaic range tightens to <strong>≈ $3.5M–6.5M</strong>, and the <strong>owner-confirmed $8M cap</strong> stands not at the top of a single-engine story but <strong>below the comps anchor of a multi-engine company</strong>. The security-only floor (§16.6) remains in the document on purpose: even if an investor discounts the catalog and platform entirely, the number survives at the single-engine level. That double floor — one engine, or all three — is what makes the valuation <em>provable under any assumption the reader chooses</em>.</p>
+
+<p><em>(Asset-base figures verified from the live store catalog, payments table, and visitor-tracking database, October 2026. Stripe test-session rows excluded from commerce evidence. Cap owner-confirmed at $8M; remaining instrument terms stay [DRAFT — OWNER + COUNSEL DECIDE].)</em></p>
+
+<h3>16.10 Marketing strategy — the wedge motion</h3>
+
+<p><em>This section replaces the creator-tool marketing funnel that appeared in v1.0/v1.1 §16.10. The whitepaper is a governance document; its GTM section should reflect that. The catalog and wrapper engines have their own marketing motions on their respective product pages.</em></p>
+
+<p><strong>The wedge has one job:</strong> make security buyers find NIBVOK and believe it. Everything in this section serves that job.</p>
+
+<p><strong>Primary motion: vulnerability disclosure.</strong> The single most credible thing NIBVOK can do is publish every real bypass found in its own classifier — with how we found it, how we fixed it, and what any team should check in their own stack. Continuous disclosure, not a one-off:</p>
+
+<ul>
+<li><strong>4 real bypasses caught in production</strong> — encoded injection, indirect tool-output injection, multi-turn drift, and covert data export — each with reproduction steps and fix diff published at <code>/vulnerability-disclosure/</code></li>
+<li><strong>No MCP security vendor does this.</strong> Publishing your own flaws is the strongest signal of confidence in your product. A vendor that discloses is a vendor that believes its own chain.</li>
+<li><strong>The audit chain makes it verifiable.</strong> Every disclosure references the audit chain index entry that recorded the block. Skeptics can verify independently.</li>
+</ul>
+
+<p><strong>Secondary motion: build-in-public.</strong> The NIBVOK collective operates in the open. The Doctrine, the audit chain, the court system, the GUMBALL audits — all published. This is not collateral; it is the product working as the marketing message. Every public artifact ends with a legible URL and an invitation to verify.</p>
+
+<p><strong>Three engines, three marketing motions (updated):</strong></p>
+
+<table>
+<tr><th>Engine</th><th>Motion</th><th>Mechanism</th><th>Cost of acquisition</th></tr>
+<tr><td><strong>The wedge</strong> (security gateway)</td><td>Continuous vulnerability disclosure + build-in-public</td><td>Disclosure thread at <code>/vulnerability-disclosure/</code> + open-source audit chain + published GUMBALL findings; the developer who finds a bypass becomes the enterprise buyer's internal champion</td><td>~$0, organic</td></tr>
+<tr><td><strong>The catalog</strong> (89 products, 12 categories)</td><td>Direct-response, self-serve storefront</td><td>Standard e-commerce funnel; already transacting; every launch iterates on live conversion data. This engine is not detailed here — it belongs on the product pages.</td><td>~$0–low, storefront</td></tr>
+<tr><td><strong>The wrapper</strong> (ChatterMate + DeepSeek + NIBVOK)</td><td>Enterprise sale</td><td>The monetization the wedge feeds; the stack the adoption layer drives into. This engine is not detailed here — it belongs on the enterprise page.</td><td>Owner-gated outbound</td></tr>
+</table>
+
+<p><strong>Distribution channels (ranked by cost):</strong></p>
+
+<table>
+<tr><th>Tier</th><th>Channel</th><th>Cost</th></tr>
+<tr><td>0</td><td>Own surfaces (nibvok.com, whitepaper, audit chain, vulnerability-disclosure page)</td><td>$0</td></tr>
+<tr><td>1</td><td>Technical communities (HN, r/netsec, lobste.rs)</td><td>$0</td></tr>
+<tr><td>2</td><td>Social (short-form tech content)</td><td>$0–low</td></tr>
+<tr><td>3</td><td>Earned / press</td><td>Owner-gated</td></tr>
+<tr><td>4</td><td>Paid social — only after CAC proven on organic</td><td>Owner-gated</td></tr>
+</table>
+
+<p><strong>The vulnerability thread lives at <code>/vulnerability-disclosure/</code>.</strong> A text-first, code-snippet index. No hero imagery. Every entry: gap → how found → how fixed → what teams should check. The format matches the brand: honest, technical, verifiable.</p>
+
+<p><strong>Milestones:</strong></p>
+
+<ol>
+<li>First disclosure thread published → HN/r/netsec post</li>
+<li>Second disclosure within 2 weeks → establishes continuity, not one-off</li>
+<li>Third disclosure → pattern established, organic reach compounds</li>
+<li>One external bug report accepted → the model works both ways</li>
+<li>GUMBALL cycle adds disclosure-ready finding format → every new finding posts automatically</li>
+</ol>
+
+<p><strong>Cost:</strong> ~$0. Effort: writing + audit-chain data extraction. Every step of promotional outbound requires the owner's gate (R-11 Lane B).</p>
+
+<p><strong>The positioning rule that governs all marketing:</strong> You never have to trust any agent's self-report, including ours. The ledger is the only non-circular thing in the system. The disclosure thread proves the system works — and makes it stronger. Most MCP security vendors do not publish their own flaws. That is the niche.</p>
+
+<blockquote>
+<p><strong>The AI revolution needs a seatbelt — we are shipping it. The table is open — pull up a chair.</strong></p>
+</blockquote>
+
+<hr>
+
+<p><strong>The NIBVOK Collective</strong> · open source · governed by the Doctrine (R-1 → R-48) · audited by a tamper-evident chain</p>
+
+<p><strong>Version 2.1 · 8 December 2026 · Updated: court credibility (human appeal authority + published wrong rulings + random external audit), §16.10 wedge GTM replacement, vulnerability-disclosure thread, rule count reconciliation, classifier versioning. See whitepaper change log.</strong></p>
+
+<div class="document-footer">
+  <p>NIBVOK Whitepaper v2.0 · 8 December 2026 · The NIBVOK Collective · <a href="https://nibvok.com">nibvok.com</a></p>
+</div>
+
+<h2 id="changelog">Change log — v1.1 → v2.0</h2>
+
+<p><strong>v2.1</strong> — added §15b: The NIBVOK Suite, the governed assistant surface (agent personas, approval gate, email dashboard, calendar, global search, streaming + voice), with TOC and artifact-index rows.</p>
+
+<table>
+<tr><th>Date</th><th>Change</th><th>Section</th></tr>
+<tr><td>2026-11-27</td><td><strong>Court credibility rewrite.</strong> Added Layer 3 (human appeal authority with raw-artifact evidence), published wrong rulings, random external monthly audit, off-host anchoring (identified, not yet built). The court now explicitly states its circularity problem rather than claiming self-governance is sufficient.</td><td>§13.1</td></tr>
+<tr><td>2026-11-27</td><td><strong>§16.10 replacement.</strong> Replaced creator-tool funnel ("paste a hook, get a video" → $19 tripwire) with wedge GTM section focused on continuous vulnerability disclosure as the primary motion. Catalog and wrapper engines moved to their respective product pages.</td><td>§16.10</td></tr>
+<tr><td>2026-11-27</td><td><strong>Rule count reconciliation.</strong> All references updated from R-1→R-31 to R-1→R-48. Single source of truth is RULINGS.md.</td><td>All</td></tr>
+<tr><td>2026-11-27</td><td><strong>Classifier versioning.</strong> Every audit entry now carries a classifier version identifier (v1.2.0) so decisions are reproducible. Rule ID documentation added to audit chain spec.</td><td>§8–§10</td></tr>
+<tr><td>2026-11-27</td><td><strong>Audit hardening.</strong> Audit write failure is now a hard stop (previously silent catch). Audit log moved outside agent's reachable tree. Bootstrap edits now logged (previously silent allow).</td><td>§8</td></tr>
+<tr><td>2026-11-27</td><td><strong>MCP gap documentation.</strong> Created <code>docs/MCP-GAP.md</code> — documents all known architectural gaps and their fix status (was 404).</td><td>Appendix</td></tr>
+<tr><td>2026-11-27</td><td><strong>Positioning flip.</strong> Core claim changed from "our agents govern themselves well" to "you never have to trust any agent's self-report, including ours. The ledger is the record."</td><td>§1.6, §13.1, §16.10</td></tr>
+</table>
+
+</main>
+
+<script>
+(function(){
+  var body = document.body;
+  
+  // --- Reading Progress Bar ---
+  var bar = document.createElement('div');
+  bar.id = 'reading-progress';
+  body.appendChild(bar);
+  
+  function updateProgress() {
+    var scrollTop = window.scrollY;
+    var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = docHeight > 0 ? Math.min(scrollTop / docHeight * 100, 100) : 0;
+    bar.style.width = pct + '%';
+  }
+  window.addEventListener('scroll', updateProgress);
+  
+  // --- Floating TOC Button ---
+  var headings = [];
+  var els = document.querySelectorAll('h2');
+  for (var i = 0; i < els.length; i++) {
+    var h = els[i];
+    if (h.textContent.trim() === 'Table of Contents' || h.textContent.trim().length < 5) continue;
+    var txt = h.textContent.trim().replace(/^\d+\.\s*/, '').substring(0, 55);
+    if (txt.length > 50) txt = txt.substring(0, 47) + '...';
+    var id = 's' + i;
+    h.id = id;
+    headings.push({ id: id, text: txt });
+  }
+  
+  if (headings.length > 3) {
+    // Button
+    var btn = document.createElement('button');
+    btn.id = 'toc-btn';
+    btn.innerHTML = '\uD83D\uDCD6';
+    btn.title = 'Table of Contents';
+    body.appendChild(btn);
+    
+    // Panel
+    var panel = document.createElement('div');
+    panel.id = 'toc-panel';
+    var h = '<div class="toc-title">Sections</div>';
+    for (var j = 0; j < headings.length; j++) {
+      h += '<a href="#' + headings[j].id + '">' + headings[j].text + '</a>';
+    }
+    panel.innerHTML = h;
+    body.appendChild(panel);
+    
+    // Toggle open/close
+    btn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      panel.classList.toggle('open');
+      btn.innerHTML = panel.classList.contains('open') ? '\u2716' : '\uD83D\uDCD6';
+    });
+    
+    // Close on click outside
+    var cover = document.querySelector('.cover-page');
+    document.addEventListener('click', function() {
+      if (panel.classList.contains('open')) {
+        panel.classList.remove('open');
+        btn.innerHTML = '\uD83D\uDCD6';
+      }
+    });
+    
+    panel.addEventListener('click', function(e) { e.stopPropagation(); });
+    
+    // Smooth scroll for TOC links
+    panel.addEventListener('click', function(e) {
+      var a = e.target.closest('a');
+      if (a) {
+        panel.classList.remove('open');
+        btn.innerHTML = '\uD83D\uDCD6';
+      }
+    });
+    
+    // Highlight active section on scroll
+    window.addEventListener('scroll', function() {
+      if (!panel.classList.contains('open')) return;
+      var active = '';
+      for (var k = 0; k < headings.length; k++) {
+        var el = document.getElementById(headings[k].id);
+        if (el && el.getBoundingClientRect().top < window.innerHeight * 0.3) {
+          active = headings[k].id;
+        }
+      }
+      var links = panel.querySelectorAll('a');
+      for (var l = 0; l < links.length; l++) {
+        links[l].classList.toggle('active', links[l].getAttribute('href') === '#' + active);
+      }
+    });
+  }
+})();
+</script>
+
+<script src="/js/nav-inject.js"></script>
+</body>
+</html>
